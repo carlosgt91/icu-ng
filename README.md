@@ -54,7 +54,7 @@ Pre-built APKs are available under [GitHub Releases](https://github.com/carlosgt
 
 | Package | File | Description |
 | :--- | :--- | :--- |
-| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.2/ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk) | Native ATAK-CIV 5.8+ plugin package |
+| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.3/ATAK-Plugin-IcuNg-1.2.3--5.8.0-civ-release.apk) | Native ATAK-CIV 5.8+ plugin package |
 | **Companion App** | [ICU-NG-Capture-1.2.1-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.1/ICU-NG-Capture-1.2.1-release.apk) | Standalone background service for screen-off streaming |
 
 ### SHA-256 Checksums
