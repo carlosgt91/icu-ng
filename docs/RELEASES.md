@@ -23,11 +23,11 @@ next version exists. A resubmission is always a new version.
 
 ## 1.2.3 — not yet submitted
 
-- The camera cone on the map is 60 m long at most instead of 200 m: 200 m filled
-  a squad-scale map for a phone in hand or a body camera. With camera pointing
-  the cone still ends at the frame centre when that is nearer. New `.pref`/MDM
-  key `icung.fov_range_m` (10–500 m, default 60); only the drawing changes, the
-  KLV keeps the real frame centre.
+- Without camera pointing (SRT, USB camera, KLV off, no attitude sensor) the
+  camera cone is 60 m long instead of 200 m: 200 m filled a squad-scale map for a
+  phone in hand or a body camera. New `.pref`/MDM key `icung.fov_range_m`
+  (10–500 m, default 60). With pointing the cone still ends at the real frame
+  centre, which is also what the SA's `<sensor>` tells the network.
 
 ## 1.2.2 — signed 2026-11-12, released 2026-11-13
 

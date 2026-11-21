@@ -62,7 +62,7 @@ public final class StreamSettings {
     private static final String KEY_SERVER_FEED = "icung.server_feed";
     private static final String KEY_FOV_RANGE = "icung.fov_range_m";
 
-    /** Longest camera cone drawn on the map, in metres (.pref/MDM only, no pane control). */
+    /** Camera cone length without camera pointing, in metres (.pref/MDM only, no pane control). */
     public static final int DEFAULT_FOV_RANGE_M = 60;
     static final int MIN_FOV_RANGE_M = 10;
     static final int MAX_FOV_RANGE_M = 500;
@@ -97,9 +97,8 @@ public final class StreamSettings {
     /** list the stream in the TAK Server's Video Feed Manager */
     public boolean serverFeed = true;
     /**
-     * Longest camera cone on the map: the cone length without camera
-     * pointing, and a cap on the distance to the frame centre with it.
-     * Only the drawing - the KLV keeps the real frame centre.
+     * Camera cone length without camera pointing (SRT, USB camera, KLV off,
+     * no attitude sensor). With pointing the cone ends at the real frame centre.
      */
     public int fovRangeM = DEFAULT_FOV_RANGE_M;
 

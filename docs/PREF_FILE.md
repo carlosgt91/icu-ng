@@ -36,7 +36,7 @@ delete the entries you do not want to set. In XML, write `&` in a URL as `&amp;`
 | `icung.microphone` | Boolean | false sends silence | true |
 | `icung.record` | Boolean | also keep an MP4 of every stream on the phone (Movies/ICU NG); needs ICU NG Capture, ignored without it | false |
 | `icung.server_feed` | Boolean | list the stream in the Video Feed Manager of every connected TAK Server (TLS connections) | true |
-| `icung.fov_range_m` | Integer | 10–500: longest camera cone drawn on the map, in metres (the cone length without camera pointing, and a cap on the distance to the frame centre with it; the KLV keeps the real distance). Not in the pane | 60 |
+| `icung.fov_range_m` | Integer | 10–500: camera cone length in metres when there is no camera pointing (SRT, USB camera, KLV off, no attitude sensor); with pointing the cone ends at the real frame centre. Not in the pane | 60 |
 | `icung.klv` | Boolean | MISB ST 0601 KLV track (RTSP/RTSPS only) | true |
 | `icung.klv_classification` | Integer | 0 UNCLASSIFIED, 1 RESTRICTED, 2 CONFIDENTIAL, 3 SECRET, 4 TOP SECRET | 0 |
 | `icung.klv_country` | String | GENC three-letter code of the classifying country, e.g. `ESP` | the phone's region |
