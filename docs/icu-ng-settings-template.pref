@@ -36,6 +36,7 @@
     <entry key="icung.record" class="class java.lang.Boolean">false</entry>
     <!-- list the stream in the Video Feed Manager of the connected TAK Server -->
     <entry key="icung.server_feed" class="class java.lang.Boolean">true</entry>
+    <entry key="icung.fov_range_m" class="class java.lang.Integer">60</entry>
     <!-- empty = callsign-UTC date -->
     <entry key="icung.klv_mission" class="class java.lang.String"></entry>
   </preference>

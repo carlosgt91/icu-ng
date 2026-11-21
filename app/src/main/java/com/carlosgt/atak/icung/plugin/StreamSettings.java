@@ -60,6 +60,12 @@ public final class StreamSettings {
     private static final String KEY_MISSION = "icung.klv_mission";
     private static final String KEY_RECORD = "icung.record";
     private static final String KEY_SERVER_FEED = "icung.server_feed";
+    private static final String KEY_FOV_RANGE = "icung.fov_range_m";
+
+    /** Longest camera cone drawn on the map, in metres (.pref/MDM only, no pane control). */
+    public static final int DEFAULT_FOV_RANGE_M = 60;
+    static final int MIN_FOV_RANGE_M = 10;
+    static final int MAX_FOV_RANGE_M = 500;
 
     // Empty until the operator types one or reads a QR: there is no server
     // address that could be right by default.
@@ -90,6 +96,12 @@ public final class StreamSettings {
     public boolean record;
     /** list the stream in the TAK Server's Video Feed Manager */
     public boolean serverFeed = true;
+    /**
+     * Longest camera cone on the map: the cone length without camera
+     * pointing, and a cap on the distance to the frame centre with it.
+     * Only the drawing - the KLV keeps the real frame centre.
+     */
+    public int fovRangeM = DEFAULT_FOV_RANGE_M;
 
     public static StreamSettings load(Context atakContext) {
         return load(prefs(atakContext));
@@ -128,6 +140,8 @@ public final class StreamSettings {
         s.missionId = getString(prefs, KEY_MISSION, "");
         s.record = getBoolean(prefs, KEY_RECORD, false);
         s.serverFeed = getBoolean(prefs, KEY_SERVER_FEED, true);
+        s.fovRangeM = inRange(getInt(prefs, KEY_FOV_RANGE, DEFAULT_FOV_RANGE_M),
+                MIN_FOV_RANGE_M, MAX_FOV_RANGE_M, DEFAULT_FOV_RANGE_M);
         return s;
     }
 
@@ -145,7 +159,7 @@ public final class StreamSettings {
                 && klv == o.klv && resolutionIndex == o.resolutionIndex && fpsIndex == o.fpsIndex
                 && classificationIndex == o.classificationIndex && country.equals(o.country)
                 && missionId.equals(o.missionId) && record == o.record
-                && serverFeed == o.serverFeed;
+                && serverFeed == o.serverFeed && fovRangeM == o.fovRangeM;
     }
 
     /** The options a running stream takes on the fly. */
@@ -207,6 +221,7 @@ public final class StreamSettings {
                 .putString(KEY_MISSION, missionId)
                 .putBoolean(KEY_RECORD, record)
                 .putBoolean(KEY_SERVER_FEED, serverFeed)
+                .putInt(KEY_FOV_RANGE, fovRangeM)
                 .apply();
     }
 

@@ -19,6 +19,15 @@ next version exists. A resubmission is always a new version.
 | 1.2.0 | 102005080 | 2026-11-11 | Signed (2026-11-11), **not distributed** |
 | 1.2.1 | 102015080 | 2026-11-11 | Signed (2026-11-11) |
 | 1.2.2 | 102025080 | 2026-11-12 | Signed (2026-11-12) |
+| 1.2.3 | 102035080 | — | Not yet submitted |
+
+## 1.2.3 — not yet submitted
+
+- The camera cone on the map is 60 m long at most instead of 200 m: 200 m filled
+  a squad-scale map for a phone in hand or a body camera. With camera pointing
+  the cone still ends at the frame centre when that is nearer. New `.pref`/MDM
+  key `icung.fov_range_m` (10–500 m, default 60); only the drawing changes, the
+  KLV keeps the real frame centre.
 
 ## 1.2.2 — signed 2026-11-12, released 2026-11-13
 

@@ -31,7 +31,6 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
         KlvTelemetry.PointingListener {
 
     private static final double FOV_DEGREES = 60d;
-    private static final double RANGE_METERS = 200d;
     // Shortest cone drawn, so a camera pointing at its own feet still shows.
     private static final double MIN_RANGE_METERS = 10d;
     // Camera pointing older than this (two missed KLV ticks) is not trusted.
@@ -41,6 +40,11 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
     private final Marker selfMarker;
     private boolean streaming;
     private boolean frontCamera;
+    /**
+     * Longest cone drawn (icung.fov_range_m). 200 m filled a squad-scale map
+     * for a phone in hand or a body camera; the KLV keeps the real distance.
+     */
+    private double maxRange = StreamSettings.DEFAULT_FOV_RANGE_M;
     private SensorFOV fov;
 
     private double pointingAzimuth = Double.NaN;
@@ -70,6 +74,9 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
     /** The front camera looks back from where the phone faces: the cone turns 180 degrees. */
     public void refresh(boolean streaming, int camera) {
         this.frontCamera = camera == StreamSettings.CAMERA_FRONT;
+        if (streaming) {
+            maxRange = StreamSettings.load(MapView.getMapView().getContext()).fovRangeM;
+        }
         refresh(streaming);
     }
 
@@ -99,12 +106,12 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
                 && SystemClock.elapsedRealtime() - pointingTime <= POINTING_MAX_AGE_MS) {
             azimuth = pointingAzimuth;
             width = pointingFov;
-            range = pointingRange;
+            range = Math.min(pointingRange, maxRange);
         } else {
             azimuth = selfMarker.getTrackHeading();
             if (frontCamera) azimuth += 180d;
             width = FOV_DEGREES;
-            range = RANGE_METERS;
+            range = maxRange;
         }
         azimuth = ((azimuth % 360d) + 360d) % 360d;
         selfMarker.setMetaBoolean(SensorDetailHandler.SENSOR_FOV, true);

@@ -70,4 +70,16 @@ public class StreamSettingsPrefFileTest {
         assertFalse(StreamSettings.isOwnKey("locationCallsign"));
         assertFalse(StreamSettings.isOwnKey(null));
     }
+
+    @Test
+    public void coneRangeDefaultsToSixtyMetresAndStaysInRange() {
+        Map<String, Object> p = new HashMap<>();
+        assertEquals(60, StreamSettings.load(p).fovRangeM);
+        p.put("icung.fov_range_m", "75");
+        assertEquals(75, StreamSettings.load(p).fovRangeM);
+        p.put("icung.fov_range_m", 5000); // out of range -> default
+        assertEquals(StreamSettings.DEFAULT_FOV_RANGE_M, StreamSettings.load(p).fovRangeM);
+        p.put("icung.fov_range_m", 5);
+        assertEquals(StreamSettings.DEFAULT_FOV_RANGE_M, StreamSettings.load(p).fovRangeM);
+    }
 }
