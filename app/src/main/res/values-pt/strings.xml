@@ -65,4 +65,6 @@
     <string name="record_checkbox">Gravar também no telemóvel (Movies/ICU NG)</string>
     <string name="record_checkbox_needs_capture">Gravar também no telemóvel (requer o ICU NG Capture)</string>
     <string name="server_feed_checkbox">Publicar no gestor de vídeo do TAK Server</string>
+    <string name="status_error_source_url">Erro: a fonte de rede necessita de um endereço rtsp://</string>
+    <string name="source_url_hint">Fonte de rede: rtsp://óculos:8554/hdzero</string>
 </resources>

@@ -65,6 +65,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
     Pane templatePane;
     SurfaceView previewView;
     EditText urlInput;
+    EditText sourceUrlInput;
     Button streamToggleButton;
     Button qrButton;
     Spinner protocolSpinner;
@@ -326,6 +327,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
     private void setInputsEnabled(boolean enabled) {
         if (urlInput == null) return;
         urlInput.setEnabled(enabled);
+        sourceUrlInput.setEnabled(enabled);
         protocolSpinner.setEnabled(enabled);
         qrButton.setEnabled(enabled);
         trustAllCertsCheckbox.setEnabled(enabled);
@@ -348,6 +350,15 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         mainPage.setVisibility(page == mainPage ? View.VISIBLE : View.GONE);
         qualityPage.setVisibility(page == qualityPage ? View.VISIBLE : View.GONE);
         settingsPage.setVisibility(page == settingsPage ? View.VISIBLE : View.GONE);
+        updateSourceRow();
+    }
+
+    // The network source's address, under the main controls only.
+    private void updateSourceRow() {
+        if (sourceUrlInput == null || mainPage == null || cameraSpinner == null) return;
+        boolean show = mainPage.getVisibility() == View.VISIBLE
+                && cameraSpinner.getSelectedItemPosition() == StreamSettings.CAMERA_NETWORK;
+        sourceUrlInput.setVisibility(show ? View.VISIBLE : View.GONE);
     }
 
     // Recording is done by ICU NG Capture only (see StreamController): without
@@ -368,6 +379,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
             suppressProtocolListener = false;
             lastValidProtocolPosition = s.protocol;
             urlInput.setText(s.url);
+            sourceUrlInput.setText(s.sourceUrl);
             trustAllCertsCheckbox.setChecked(s.trustAllCerts);
             klvCheckbox.setChecked(s.klv);
             klvClassificationSpinner.setSelection(s.classificationIndex);
@@ -376,6 +388,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
             srtPassphraseInput.setText(s.srtPassphrase);
             srtEncryptionSpinner.setSelection(s.srtEncryptionIndex);
             cameraSpinner.setSelection(s.camera);
+            updateSourceRow();
             if (codecSpinner != null) codecSpinner.setSelection(s.codec);
             resolutionSpinner.setSelection(s.resolutionIndex);
             fpsSpinner.setSelection(s.fpsIndex);
@@ -413,6 +426,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         if (settings == null || urlInput == null || streamController.isStreaming()) return;
         settings.protocol = protocolSpinner.getSelectedItemPosition();
         settings.url = urlInput.getText().toString().trim();
+        settings.sourceUrl = sourceUrlInput.getText().toString().trim();
         settings.trustAllCerts = trustAllCertsCheckbox.isChecked();
         settings.klv = klvCheckbox.isChecked();
         settings.classificationIndex = klvClassificationSpinner.getSelectedItemPosition();
@@ -550,6 +564,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         streamController.detachPreview(previewView);
         previewView = null;
         urlInput = null;
+        sourceUrlInput = null;
         statusText = null;
         streamToggleButton = null;
         mainPage = null;
@@ -568,6 +583,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
 
             previewView = paneView.findViewById(R.id.preview_view);
             urlInput = paneView.findViewById(R.id.rtsp_url_input);
+            sourceUrlInput = paneView.findViewById(R.id.source_url_input);
             streamToggleButton = paneView.findViewById(R.id.stream_toggle_button);
             qrButton = paneView.findViewById(R.id.qr_button);
             protocolSpinner = paneView.findViewById(R.id.protocol_spinner);
@@ -640,6 +656,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
             cameraSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    updateSourceRow();
                     if (position == settings.camera) return;
                     settings.camera = position;
                     settings.save(atakContext);
@@ -697,6 +714,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
                 }
             };
             urlInput.addTextChangedListener(saveOnEdit);
+            sourceUrlInput.addTextChangedListener(saveOnEdit);
             srtPassphraseInput.addTextChangedListener(saveOnEdit);
             klvCountryInput.addTextChangedListener(saveOnEdit);
             klvMissionInput.addTextChangedListener(saveOnEdit);

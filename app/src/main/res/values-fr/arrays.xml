@@ -26,5 +26,6 @@
         <item>Arrière</item>
         <item>Avant</item>
         <item>USB</item>
+        <item>Réseau (RTSP)</item>
     </string-array>
 </resources>
