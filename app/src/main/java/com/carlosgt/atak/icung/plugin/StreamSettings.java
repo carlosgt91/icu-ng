@@ -29,6 +29,8 @@ public final class StreamSettings {
     public static final int CAMERA_BACK = 0;
     public static final int CAMERA_FRONT = 1;
     public static final int CAMERA_USB = 2;
+    /** another device's RTSP stream (e.g. HDZero goggles over WiFi), see NetworkRtspSource */
+    public static final int CAMERA_NETWORK = 3;
 
     // mismo orden que R.array.resolution_entries
     static final int[][] RESOLUTIONS = { { 640, 480 }, { 1280, 720 }, { 1920, 1080 } };
@@ -61,6 +63,7 @@ public final class StreamSettings {
     private static final String KEY_RECORD = "icung.record";
     private static final String KEY_SERVER_FEED = "icung.server_feed";
     private static final String KEY_FOV_RANGE = "icung.fov_range_m";
+    private static final String KEY_SOURCE_URL = "icung.source_url";
 
     /** Camera cone length without camera pointing, in metres (.pref/MDM only, no pane control). */
     public static final int DEFAULT_FOV_RANGE_M = 60;
@@ -101,6 +104,8 @@ public final class StreamSettings {
      * no attitude sensor). With pointing the cone ends at the real frame centre.
      */
     public int fovRangeM = DEFAULT_FOV_RANGE_M;
+    /** where the network source reads from (rtsp://...), only with CAMERA_NETWORK */
+    public String sourceUrl = "";
 
     public static StreamSettings load(Context atakContext) {
         return load(prefs(atakContext));
@@ -124,7 +129,7 @@ public final class StreamSettings {
         s.srtPassphrase = getString(prefs, KEY_SRT_PASSPHRASE, "");
         s.srtEncryptionIndex = inRange(getInt(prefs, KEY_SRT_ENCRYPTION, 0),
                 0, SRT_ENCRYPTION_TYPES.length - 1, 0);
-        s.camera = inRange(getInt(prefs, KEY_CAMERA, CAMERA_BACK), 0, 2, CAMERA_BACK);
+        s.camera = inRange(getInt(prefs, KEY_CAMERA, CAMERA_BACK), 0, CAMERA_NETWORK, CAMERA_BACK);
         s.klv = getBoolean(prefs, KEY_KLV, true);
         s.resolutionIndex = inRange(getInt(prefs, KEY_RESOLUTION, 0),
                 0, RESOLUTIONS.length - 1, 0);
@@ -141,6 +146,7 @@ public final class StreamSettings {
         s.serverFeed = getBoolean(prefs, KEY_SERVER_FEED, true);
         s.fovRangeM = inRange(getInt(prefs, KEY_FOV_RANGE, DEFAULT_FOV_RANGE_M),
                 MIN_FOV_RANGE_M, MAX_FOV_RANGE_M, DEFAULT_FOV_RANGE_M);
+        s.sourceUrl = getString(prefs, KEY_SOURCE_URL, "").trim();
         return s;
     }
 
@@ -158,7 +164,8 @@ public final class StreamSettings {
                 && klv == o.klv && resolutionIndex == o.resolutionIndex && fpsIndex == o.fpsIndex
                 && classificationIndex == o.classificationIndex && country.equals(o.country)
                 && missionId.equals(o.missionId) && record == o.record
-                && serverFeed == o.serverFeed && fovRangeM == o.fovRangeM;
+                && serverFeed == o.serverFeed && fovRangeM == o.fovRangeM
+                && sourceUrl.equals(o.sourceUrl);
     }
 
     /** The options a running stream takes on the fly. */
@@ -221,6 +228,7 @@ public final class StreamSettings {
                 .putBoolean(KEY_RECORD, record)
                 .putBoolean(KEY_SERVER_FEED, serverFeed)
                 .putInt(KEY_FOV_RANGE, fovRangeM)
+                .putString(KEY_SOURCE_URL, sourceUrl)
                 .apply();
     }
 
@@ -283,10 +291,30 @@ public final class StreamSettings {
                 && (srtPassphrase.length() < 10 || srtPassphrase.length() > 79)) {
             return R.string.status_error_srt_passphrase_length;
         }
+        if (camera == CAMERA_NETWORK && !isRtspUrl(sourceUrl)) {
+            return R.string.status_error_source_url;
+        }
         if (klv && protocol != PROTOCOL_SRT && !isCountryCode(country)) {
             return R.string.status_error_klv_country;
         }
         return null;
+    }
+
+    /** rtsp:// or rtsps:// with a host: what the network source can read. */
+    static boolean isRtspUrl(String url) {
+        if (url == null) return false;
+        String scheme = parseUrlScheme(url);
+        if (!scheme.equals("rtsp") && !scheme.equals("rtsps")) return false;
+        String rest = url.substring(scheme.length() + 3);
+        int at = rest.lastIndexOf('@', indexOfPathStart(rest));
+        String host = rest.substring(at + 1, indexOfPathStart(rest));
+        return !host.isEmpty() && !host.startsWith(":");
+    }
+
+    private static int indexOfPathStart(String rest) {
+        int end = 0;
+        while (end < rest.length() && "/?#".indexOf(rest.charAt(end)) < 0) end++;
+        return end;
     }
 
     static String parseUrlScheme(String url) {

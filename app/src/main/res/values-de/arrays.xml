@@ -26,5 +26,6 @@
         <item>Rückkamera</item>
         <item>Frontkamera</item>
         <item>USB</item>
+        <item>Netzwerk (RTSP)</item>
     </string-array>
 </resources>

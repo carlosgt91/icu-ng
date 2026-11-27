@@ -26,5 +26,6 @@
         <item>Traseira</item>
         <item>Frontal</item>
         <item>USB</item>
+        <item>Rede (RTSP)</item>
     </string-array>
 </resources>

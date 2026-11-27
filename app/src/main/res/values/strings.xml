@@ -68,4 +68,7 @@
     <string name="record_checkbox">Also record on the phone (Movies/ICU NG)</string>
     <string name="record_checkbox_needs_capture">Also record on the phone (needs ICU NG Capture)</string>
     <string name="server_feed_checkbox">List in the TAK Server\'s Video Feed Manager</string>
+    <string name="status_error_source_url">Error: the network source needs an rtsp:// address</string>
+    <string name="source_url_hint">Network source: rtsp://goggles:8554/hdzero</string>
+    <string name="mode_network">Streaming via plugin · network source</string>
 </resources>

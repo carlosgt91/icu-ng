@@ -52,5 +52,6 @@
         <item>Back</item>
         <item>Front</item>
         <item>USB</item>
+        <item>Network (RTSP)</item>
     </string-array>
 </resources>
