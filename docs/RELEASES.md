@@ -25,6 +25,12 @@ next version exists. A resubmission is always a new version.
 
 ## 1.2.5 — not yet submitted
 
+- New video source *Network (RTSP)*: ICU NG plays another device's RTSP stream on
+  the local network (e.g. the WiFi live view of HDZero FPV goggles) and streams it
+  like a camera, with the video on the self marker and the server feed. The plugin
+  streams it itself, also with ICU NG Capture installed. No KLV. Keys
+  `icung.camera` = 3 and `icung.source_url`. Uses AndroidX Media3 1.8.0 (Apache-2.0).
+
 - Without a fix since ATAK started, the KLV, the CoT video detail and the camera
   cone claimed position 0,0: ATAK leaves its self marker there and calls it valid.
   They now wait for a real position, GNSS or set by hand.

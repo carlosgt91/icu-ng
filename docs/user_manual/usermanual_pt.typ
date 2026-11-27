@@ -74,7 +74,7 @@ Estados:
 ][
 - *Pré-visualização* da câmara (também durante a transmissão).
 - *Estado* e componente emissor (ICU NG Capture ou o plugin).
-- *Câmara*: traseira, frontal ou USB. Pode ser alterada durante a transmissão, sem cortes.
+- *Câmara*: traseira, frontal, USB ou *Rede (RTSP)*. Pode ser alterada durante a transmissão, sem cortes.
 - *Qualidade*: resolução, fps, taxa de bits, microfone, gravação.
 - *Definições*: ligação ao servidor e KLV.
 - *Transmitir / Parar*.
@@ -148,7 +148,7 @@ volta a transmitir automaticamente assim que houver ligação.
   compatíveis (o próprio ATAK, entre outros) apresentam estes dados sobre o vídeo
   e no mapa, e podem projetar o vídeo no mapa.
 - O KLV é transmitido por RTSP/RTSPS. Por SRT não é enviado.
-- Com *câmara USB* não é enviado KLV: não se sabe para onde está apontada.
+- Com *câmara USB* ou com a *fonte de rede* não é enviado KLV: não se sabe para onde está apontada.
 - *STANAG 4609*: o KLV inclui o conjunto mínimo completo de metadados MISB ST 0902, com a marcação de segurança (MISB ST 0102: classificação e país), o ID da missão e um identificador estável da câmara e do telemóvel (MISB ST 1204), e cada fotograma contém a sua hora UTC (MISB ST 0604), para que os recetores possam associar imagem e telemetria.
 ]
 
@@ -173,6 +173,30 @@ pelo servidor de vídeo) e preenche o protocolo, o URL e, em SRT, a palavra-pass
 `srt://host:porta?streamid=publish:caminho`
 
 Um QR de visualização (`read:`) também serve: o ICU NG publica sempre.
+]
+]
+
+#tak-slide[
+= Fonte de rede (RTSP)
+#toolbox.side-by-side(columns: (1fr, 1fr))[
+*Vídeo de outro dispositivo*
+
+Selecione _Rede (RTSP)_ no painel e introduza o endereço de um fluxo RTSP na rede
+local, por exemplo a transmissão Wi-Fi de uns óculos FPV:
+
+`rtsp://192.168.43.20:8554/hdzero`
+
+O ICU NG reproduz esse fluxo e transmite-o para o seu servidor como se fosse uma
+câmara: o vídeo surge no seu próprio marcador e na lista de vídeos do servidor.
+][
+*A ter em conta*
+
+- Configuração mais simples: o dispositivo liga-se ao hotspot do telemóvel. O
+  telemóvel acede-lhe diretamente e continua a utilizar os dados móveis para o servidor.
+- Se a fonte ainda não estiver disponível ou falhar, o ICU NG tenta novamente a cada
+  poucos segundos.
+- O plugin transmite diretamente, mesmo com o ICU NG Capture instalado.
+- Sem KLV: a posição apresentada é a do operador.
 ]
 ]
 

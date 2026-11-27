@@ -98,6 +98,7 @@ fe45a88370637aff1553ff80a8f2bb91d2969c48e9504885748a3f939dff4f99  ATAK-Plugin-Ic
 * Кодеки: **H.264 (AVC) Main Profile** та **H.265 (HEVC)**.
 * Постійна частота кадрів (CFR) та адаптивний бітрейт.
 * Повна підтримка вбудованих об'єктивів і зовнішніх камер **USB UVC / OTG**.
+* **Мережеве джерело (RTSP)**: ретранслює RTSP-потік іншого пристрою в локальній мережі (наприклад, пряму трансляцію через Wi-Fi з FPV-окулярів) так, ніби це камера.
 
 ---
 
@@ -158,6 +159,7 @@ fe45a88370637aff1553ff80a8f2bb91d2969c48e9504885748a3f939dff4f99  ATAK-Plugin-Ic
 * Розповсюджується за ліцензією **[Apache License 2.0](LICENSE)**.
 * Конвеєр трансляції побудовано на модифікованому [RootEncoder](https://github.com/pedroSG94/RootEncoder) (Apache-2.0) з ін'єкцією доріжки KLV RFC 6597 (`rootencoder-rtsp/`).
 * Підтримка USB-камер через [UVCAndroid](https://github.com/herohan/UVCAndroid) (Apache-2.0).
+* Мережеве джерело через [AndroidX Media3](https://github.com/androidx/media) (Apache-2.0).
 * Сканування QR-кодів через [ZXing](https://github.com/zxing/zxing) (Apache-2.0).
 
 ---

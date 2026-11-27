@@ -74,7 +74,7 @@ Estados:
 ][
 - *Vista previa* de la cámara (también mientras emite).
 - *Estado* y quién emite (ICU NG Capture o el plugin).
-- *Cámara*: trasera, frontal o USB. Se puede cambiar emitiendo, sin cortar.
+- *Cámara*: trasera, frontal, USB o *Red (RTSP)*. Se puede cambiar emitiendo, sin cortar.
 - *Calidad*: resolución, fps, bitrate, micrófono, grabación.
 - *Configuración*: conexión con el servidor y KLV.
 - *Emitir / Detener*.
@@ -148,7 +148,7 @@ vuelve a emitir sola cuando hay conexión.
   ATAK, entre otros) lo muestran sobre el vídeo y en el mapa, y pueden proyectar
   ("planchar") el vídeo sobre el mapa.
 - El KLV va por RTSP/RTSPS. Por SRT no se envía.
-- Con *cámara USB* no se envía KLV: no se sabe hacia dónde apunta.
+- Con *cámara USB* o con la *fuente de red* no se envía KLV: no se sabe hacia dónde apunta.
 - *STANAG 4609*: el KLV incluye el conjunto mínimo de metadatos MISB ST 0902 completo, con el marcado de seguridad (MISB ST 0102: clasificación y país), el ID de misión y un identificador estable de la cámara y del teléfono (MISB ST 1204), y cada fotograma lleva su hora UTC (MISB ST 0604), para que los receptores puedan sincronizar imagen y telemetría.
 ]
 
@@ -173,6 +173,29 @@ el servidor de vídeo) y rellena protocolo, URL y, en SRT, el passphrase:
 `srt://host:puerto?streamid=publish:ruta`
 
 Un QR de _ver_ (`read:`) vale también: ICU NG siempre publica.
+]
+]
+
+#tak-slide[
+= Fuente de red (RTSP)
+#toolbox.side-by-side(columns: (1fr, 1fr))[
+*Vídeo de otro equipo*
+
+Elige _Red (RTSP)_ en el panel y escribe la dirección de un stream RTSP de la red
+local, por ejemplo la emisión WiFi de unas gafas FPV:
+
+`rtsp://192.168.43.20:8554/hdzero`
+
+ICU NG reproduce ese stream y lo emite a tu servidor como si fuera una cámara: el
+vídeo aparece en tu propio marcador y en la lista de vídeos del servidor.
+][
+*Conviene saber*
+
+- Lo más sencillo: el equipo se une a la zona WiFi del propio móvil. El móvil lo
+  ve directamente y sigue usando los datos móviles para el servidor.
+- Si la fuente aún no está o se corta, ICU NG reintenta cada pocos segundos.
+- La emite el propio plugin, también con ICU NG Capture instalada.
+- Sin KLV: la posición que se muestra es la del operador.
 ]
 ]
 

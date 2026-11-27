@@ -98,6 +98,7 @@ fe45a88370637aff1553ff80a8f2bb91d2969c48e9504885748a3f939dff4f99  ATAK-Plugin-Ic
 * Códecs: **H.264 (AVC) Main Profile** y **H.265 (HEVC)**.
 * Reloj de tasa de fotogramas constante (CFR) y tasa de bits adaptativa configurable.
 * Compatibilidad total con lentes integradas y cámaras externas **USB UVC / OTG** (ópticas, visores o cámaras corporales).
+* **Fuente de red (RTSP)**: reemite como si fuera una cámara el stream RTSP de otro equipo de la red local (por ejemplo, la emisión WiFi de unas gafas FPV).
 
 
 ---
@@ -159,6 +160,7 @@ Los informes de fallos, la experiencia en campo y las sugerencias son muy bienve
 * Publicado bajo la **[Licencia Apache 2.0](LICENSE)**.
 * Motor de streaming basado en [RootEncoder](https://github.com/pedroSG94/RootEncoder) (Apache-2.0) modificado con inyección de pista KLV RFC 6597 (`rootencoder-rtsp/`).
 * Soporte de cámaras USB mediante [UVCAndroid](https://github.com/herohan/UVCAndroid) (Apache-2.0).
+* Fuente de red mediante [AndroidX Media3](https://github.com/androidx/media) (Apache-2.0).
 * Decodificación de códigos QR mediante [ZXing](https://github.com/zxing/zxing) (Apache-2.0).
 
 ---
