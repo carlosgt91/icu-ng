@@ -125,7 +125,10 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
             }
             if (pointingListener != null && t != null && !Double.isNaN(t.azimuthDeg)
                     && !Double.isNaN(groundRange)) {
-                pointingListener.onPointing(t.azimuthDeg, hfovDeg, groundRange);
+                // At or above the horizon the 500 m frame center is a placeholder,
+                // not a distance: the cone must not show it as one.
+                pointingListener.onPointing(t.azimuthDeg, hfovDeg,
+                        meetsGround(elevation) ? groundRange : Double.NaN);
             }
             mainHandler.postDelayed(this, INTERVAL_MS);
         }
@@ -283,7 +286,7 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
 
     private void updateSnapshot() {
         GeoPoint p = MapView.getMapView().getSelfMarker().getPoint();
-        if (p == null || !p.isValid()) {
+        if (!SelfPosition.isKnown(p)) {
             // No fix: no position to report, so no KLV at all - a packet
             // claiming 0,0 would put the video in the Gulf of Guinea.
             snapshot = null;
@@ -356,7 +359,7 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
     private static double cameraHeight(GeoPoint p) {
         double groundHae = ElevationManager.getElevation(p.getLatitude(), p.getLongitude(), null);
         double height = HANDHELD_HEIGHT_M;
-        if (p.isAltitudeValid() && !Double.isNaN(groundHae)) {
+        if (p.isAltitudeValid() && groundHae > -900) {
             double h = p.getAltitude() - groundHae;
             // GPS altitude is noisy; only trust a plausible height.
             if (h > 0.5 && h < 3000) height = h;
@@ -371,7 +374,7 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
      */
     private static double frameCenter(KlvEncoder.Telemetry t, GeoPoint p, double elevationDeg,
             double height) {
-        double distance = elevationDeg < -0.5
+        double distance = meetsGround(elevationDeg)
                 ? Math.min(height / Math.tan(Math.toRadians(-elevationDeg)), MAX_FRAME_CENTER_M)
                 : MAX_FRAME_CENTER_M;
         double[] fc = KlvEncoder.destination(t.latitude, t.longitude, t.azimuthDeg, distance);
@@ -379,12 +382,18 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
         t.frameCenterLon = fc[1];
         t.slantRange = Math.hypot(distance, height);
         double fcGroundHae = ElevationManager.getElevation(fc[0], fc[1], null);
-        if (!Double.isNaN(fcGroundHae)) {
+        // "No data" elevations come as numbers far below any ground.
+        if (fcGroundHae > -900) {
             t.frameCenterMsl = EGM96.getMSL(fc[0], fc[1], fcGroundHae);
         } else if (!Double.isNaN(t.altitudeMsl)) {
             t.frameCenterMsl = t.altitudeMsl - height;
         }
         return distance;
+    }
+
+    /** True if the camera axis points far enough below the horizon to meet the ground. */
+    static boolean meetsGround(double elevationDeg) {
+        return elevationDeg < -0.5;
     }
 
     // Magnetic -> true north. Recomputed every 10 min; it barely moves.

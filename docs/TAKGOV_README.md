@@ -58,7 +58,7 @@ the plugin streams by itself, in the foreground only.
 _________________________________________________________________
 STATUS
 
-Version 1.2.1. Versions up to 1.1.9 were signed by tak.gov and used on official
+Version 1.2.5. Versions up to 1.1.9 were signed by tak.gov and used on official
 ATAK-CIV 5.8 against a MediaMTX-based restreamer. 1.2.x adds automatic
 reconnection, .pref provisioning, local recording and the TAK Server video
 feed; built and unit-tested, civRelease included.

@@ -113,7 +113,6 @@ public class QrScanDialog extends Dialog {
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
 
         setContentView(root);
-        setOnDismissListener(d -> closeCamera());
 
         previewView.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
             @Override
@@ -265,6 +264,13 @@ public class QrScanDialog extends Dialog {
                     android.widget.Toast.LENGTH_LONG).show();
             dismiss();
         });
+    }
+
+    // Not a dismiss listener: the caller sets its own, and it would replace this.
+    @Override
+    protected void onStop() {
+        super.onStop();
+        closeCamera();
     }
 
     private void closeCamera() {

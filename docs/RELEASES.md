@@ -19,9 +19,30 @@ next version exists. A resubmission is always a new version.
 | 1.2.0 | 102005080 | 2026-11-11 | Signed (2026-11-11), **not distributed** |
 | 1.2.1 | 102015080 | 2026-11-11 | Signed (2026-11-11) |
 | 1.2.2 | 102025080 | 2026-11-12 | Signed (2026-11-12) |
-| 1.2.3 | 102035080 | — | Not yet submitted |
+| 1.2.3 | 102035080 | 2026-11-21 | Signed (2026-11-21) |
+| 1.2.4 | 102045080 | 2026-11-25 | Signed (2026-11-25), **not distributed** |
+| 1.2.5 | 102055080 | — | Not yet submitted |
 
-## 1.2.3 — not yet submitted
+## 1.2.5 — not yet submitted
+
+- Without a fix since ATAK started, the KLV, the CoT video detail and the camera
+  cone claimed position 0,0: ATAK leaves its self marker there and calls it valid.
+  They now wait for a real position, GNSS or set by hand.
+- SRT: the CoT announcement no longer carries the publisher's user and password when
+  they are part of the streamid.
+- The QR scanner releases the camera when it closes.
+- No camera cone with a NaN heading while standing still without pointing.
+- ICU NG Capture ignores start and stop commands from other apps.
+- An altitude outside the KLV tags' range (terrain "no data") is left out instead of
+  being sent as -900 m.
+
+## 1.2.4 — signed 2026-11-25, not distributed
+
+- With the camera level or looking up its axis meets no ground, and the cone was
+  drawn 500 m long. It now keeps the real direction with the `icung.fov_range_m`
+  length (60 m). The KLV frame center is unchanged.
+
+## 1.2.3 — signed 2026-11-21
 
 - Without camera pointing (SRT, USB camera, KLV off, no attitude sensor) the
   camera cone is 60 m long instead of 200 m: 200 m filled a squad-scale map for a

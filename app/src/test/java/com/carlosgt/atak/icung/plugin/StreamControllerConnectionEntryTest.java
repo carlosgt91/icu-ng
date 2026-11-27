@@ -52,4 +52,13 @@ public class StreamControllerConnectionEntryTest {
         assertEquals(8554, entry.getPort());
         assertEquals("/live/stream1", entry.getPath());
     }
+
+    @Test
+    public void srtAnnouncementNeverCarriesPublisherCredentials() {
+        assertEquals("camara1", StreamController.announcedPath("publish:camara1:user:secret"));
+        assertEquals("camara1", StreamController.announcedPath("publish:camara1"));
+        assertEquals("camara1", StreamController.announcedPath("publish%3Acamara1%3Auser%3Asecret"));
+        assertEquals("cam", StreamController.announcedPath("#!::r=cam,m=publish,u=user,s=secret"));
+        assertEquals("live/cam", StreamController.announcedPath("live/cam"));
+    }
 }

@@ -41,7 +41,8 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
     private boolean streaming;
     private boolean frontCamera;
     /**
-     * Cone length without camera pointing (icung.fov_range_m). 200 m filled a
+     * Cone length without camera pointing, or with the camera at or above the
+     * horizon, where its axis meets no ground (icung.fov_range_m). 200 m filled a
      * squad-scale map for a phone in hand or a body camera. With pointing the
      * cone keeps the real distance to the frame centre: it is also what the
      * <sensor> detail tells the rest of the network.
@@ -92,13 +93,14 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
     public void onPointing(double azimuthTrueDeg, double hfovDeg, double groundRangeM) {
         pointingAzimuth = azimuthTrueDeg;
         pointingFov = hfovDeg;
-        pointingRange = Math.max(MIN_RANGE_METERS, groundRangeM);
+        pointingRange = Double.isNaN(groundRangeM) ? Double.NaN
+                : Math.max(MIN_RANGE_METERS, groundRangeM);
         pointingTime = SystemClock.elapsedRealtime();
         update();
     }
 
     private void update() {
-        if (!streaming || !selfMarker.getPoint().isValid()) {
+        if (!streaming || !SelfPosition.isKnown(selfMarker.getPoint())) {
             removeFov();
             return;
         }
@@ -109,9 +111,15 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
                 && SystemClock.elapsedRealtime() - pointingTime <= POINTING_MAX_AGE_MS) {
             azimuth = pointingAzimuth;
             width = pointingFov;
-            range = pointingRange;
+            // Camera level or looking up: real direction, fallback length.
+            range = Double.isNaN(pointingRange) ? fallbackRange : pointingRange;
         } else {
             azimuth = selfMarker.getTrackHeading();
+            // Standing still: no heading, and NaN would go out in the <sensor> detail.
+            if (Double.isNaN(azimuth)) {
+                removeFov();
+                return;
+            }
             if (frontCamera) azimuth += 180d;
             width = FOV_DEGREES;
             range = fallbackRange;

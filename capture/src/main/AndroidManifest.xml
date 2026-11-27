@@ -52,7 +52,7 @@
         <service
             android:name=".CaptureService"
             android:exported="true"
-            android:foregroundServiceType="camera|microphone">
+            android:foregroundServiceType="camera|microphone|shortService">
             <intent-filter>
                 <action android:name="com.carlosgt.icung.capture.BIND" />
             </intent-filter>

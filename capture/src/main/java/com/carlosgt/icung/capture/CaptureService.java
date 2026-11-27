@@ -139,8 +139,34 @@ public class CaptureService extends Service implements ConnectChecker {
         return System.currentTimeMillis() - klvPacketAt > KLV_MAX_AGE_MS ? null : p;
     };
 
+    private static final String EXTRA_TOKEN = "com.carlosgt.icung.capture.TOKEN";
+    private static final String TOKEN = java.util.UUID.randomUUID().toString();
+
+    /** A command only this process can make. */
+    static Intent command(android.content.Context context, String action) {
+        return sign(new Intent(context, CaptureService.class).setAction(action));
+    }
+
+    static Intent sign(Intent intent) {
+        return intent.putExtra(EXTRA_TOKEN, TOKEN);
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        // The service is exported for BIND, so anyone can send it a command: only the
+        // ones this app made (ControlActivity, which checks ATAK, and the notification).
+        if (intent != null && !TOKEN.equals(intent.getStringExtra(EXTRA_TOKEN))) {
+            Log.w(TAG, "orden ignorada, no viene de esta app");
+            // Sent with startForegroundService() it still has to reach the foreground,
+            // or Android kills this app (and the stream with it).
+            if (config != null) {
+                goForeground();
+            } else {
+                passThroughForeground();
+                stopSelf(startId);
+            }
+            return START_NOT_STICKY;
+        }
         String action = intent == null ? null : intent.getAction();
         if (CaptureContract.ACTION_START.equals(action)) {
             start(intent);
@@ -502,7 +528,19 @@ public class CaptureService extends Service implements ConnectChecker {
         }
     }
 
-    private void goForeground() {
+    // Not as camera: that type is refused when the command comes from the background.
+    private void passThroughForeground() {
+        createChannel();
+        if (Build.VERSION.SDK_INT >= 34) {
+            startForeground(NOTIFICATION_ID, buildNotification(),
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE);
+        } else {
+            startForeground(NOTIFICATION_ID, buildNotification());
+        }
+        stopForeground(STOP_FOREGROUND_REMOVE);
+    }
+
+    private void createChannel() {
         NotificationManager nm = getSystemService(NotificationManager.class);
         // Default importance, not low: a live camera and microphone must be
         // in plain view, not folded away with the silent notifications.
@@ -511,6 +549,10 @@ public class CaptureService extends Service implements ConnectChecker {
         channel.setSound(null, null);
         channel.enableVibration(false);
         nm.createNotificationChannel(channel);
+    }
+
+    private void goForeground() {
+        createChannel();
         Notification n = buildNotification();
         if (Build.VERSION.SDK_INT >= 30) {
             startForeground(NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
@@ -522,8 +564,8 @@ public class CaptureService extends Service implements ConnectChecker {
 
     private Notification buildNotification() {
         PendingIntent stopIntent = PendingIntent.getService(this, 0,
-                new Intent(this, CaptureService.class).setAction(CaptureContract.ACTION_STOP),
-                PendingIntent.FLAG_IMMUTABLE);
+                command(this, CaptureContract.ACTION_STOP),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         String text = state == State.STREAMING ? getString(R.string.notif_streaming)
                 : stateMessage != null ? stateMessage : getString(R.string.notif_connecting);
         return new Notification.Builder(this, CHANNEL_ID)

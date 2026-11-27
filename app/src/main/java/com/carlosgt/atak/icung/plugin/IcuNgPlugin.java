@@ -229,7 +229,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
 
     private boolean isStreamingWithFix() {
         return streamController != null && streamController.isStreaming()
-                && MapView.getMapView().getSelfMarker().getPoint().isValid();
+                && SelfPosition.isKnown(MapView.getMapView().getSelfMarker().getPoint());
     }
 
     @Override
@@ -557,6 +557,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         settingsPage = null;
         qualityBackButton = null;
         codecSpinner = null;
+        bitrateSpinner = null;
     }
 
     private void showPane() {

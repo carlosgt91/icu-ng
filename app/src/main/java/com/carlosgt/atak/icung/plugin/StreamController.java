@@ -763,6 +763,30 @@ public class StreamController implements ConnectChecker {
         serverFeed.publish(entry, feedUid(), false);
     }
 
+    /**
+     * The path to announce for an SRT streamid, without the publisher's
+     * credentials: the announcement goes to the whole network. MediaMTX's
+     * "publish:path:user:pass" and the standard "#!::r=path,u=user,s=pass".
+     */
+    static String announcedPath(String streamId) {
+        String id;
+        try {
+            id = java.net.URLDecoder.decode(streamId, "UTF-8");
+        } catch (java.io.UnsupportedEncodingException | IllegalArgumentException e) {
+            id = streamId;
+        }
+        if (id.startsWith("#!::")) {
+            for (String item : id.substring(4).split(",")) {
+                if (item.startsWith("r=")) return item.substring(2);
+            }
+            return "";
+        }
+        if (!id.startsWith("publish:") && !id.startsWith("read:")) return id;
+        String rest = id.substring(id.indexOf(':') + 1);
+        int credentials = rest.indexOf(':');
+        return credentials < 0 ? rest : rest.substring(0, credentials);
+    }
+
     private ConnectionEntry buildConnectionEntry(StreamSettings settings) {
         return buildConnectionEntry(settings, pluginContext.getPackageName(), streamAlias());
     }
@@ -787,7 +811,7 @@ public class StreamController implements ConnectChecker {
                 int eq = pair.indexOf('=');
                 String key = eq >= 0 ? pair.substring(0, eq) : pair;
                 if ("streamid".equalsIgnoreCase(key) && eq >= 0) {
-                    path = pair.substring(eq + 1);
+                    path = announcedPath(pair.substring(eq + 1));
                     break;
                 }
             }
@@ -873,7 +897,10 @@ public class StreamController implements ConnectChecker {
                 cmc.addAdditionalDetail("__video", detail);
             }
             AtakBroadcast ab = AtakBroadcast.getInstance();
-            if (ab != null) {
+            // Without a fix this would only hurry a report at 0,0; ATAK reports
+            // by itself when it gets one.
+            if (ab != null && SelfPosition.isKnown(
+                    MapView.getMapView().getSelfMarker().getPoint())) {
                 ab.sendBroadcast(new Intent(ReportingRate.REPORT_LOCATION)
                         .putExtra("reason", "ICU NG streaming started"));
             }

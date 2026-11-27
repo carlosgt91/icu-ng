@@ -39,8 +39,7 @@ public class ControlActivity extends Activity {
 
         String action = getIntent().getAction();
         if (CaptureContract.ACTION_STOP.equals(action)) {
-            startService(new Intent(this, CaptureService.class)
-                    .setAction(CaptureContract.ACTION_STOP));
+            startService(CaptureService.command(this, CaptureContract.ACTION_STOP));
             finish();
         } else if (CaptureContract.ACTION_START.equals(action)) {
             String[] missing = missingPermissions();
@@ -71,7 +70,7 @@ public class ControlActivity extends Activity {
         Intent service = new Intent(getIntent())
                 .setClass(this, CaptureService.class)
                 .setAction(CaptureContract.ACTION_START);
-        startForegroundService(service);
+        startForegroundService(CaptureService.sign(service));
         finish();
     }
 

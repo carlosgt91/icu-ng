@@ -261,4 +261,26 @@ public class KlvEncoderTest {
         int bits = 8 * b.length;
         return (v & (1L << (bits - 1))) != 0 ? v - (1L << bits) : v;
     }
+
+    @Test
+    public void altitudesOutsideTheTagsRangeAreLeftOutNotSaturated() {
+        KlvEncoder.Telemetry t = new KlvEncoder.Telemetry();
+        t.latitude = 40;
+        t.longitude = -3;
+        t.frameCenterLat = 40;
+        t.frameCenterLon = -3;
+        t.altitudeMsl = 25000;
+        t.frameCenterMsl = -32768; // elevation data's "no data"
+        Map<Integer, byte[]> tags = decode(KlvEncoder.encode(t));
+        assertTrue(tags.containsKey(13));
+        assertFalse(tags.containsKey(15));
+        assertTrue(tags.containsKey(23));
+        assertFalse(tags.containsKey(25));
+
+        t.altitudeMsl = -900;
+        t.frameCenterMsl = 19000;
+        tags = decode(KlvEncoder.encode(t));
+        assertTrue(tags.containsKey(15));
+        assertTrue(tags.containsKey(25));
+    }
 }
