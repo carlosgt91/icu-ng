@@ -66,4 +66,5 @@
     <string name="server_feed_checkbox">Im Video-Feed-Manager des TAK Servers auflisten</string>
     <string name="status_error_source_url">Fehler: Die Netzwerkquelle erfordert eine rtsp://-Adresse</string>
     <string name="source_url_hint">Netzwerkquelle: rtsp://brille:8554/hdzero</string>
+    <string name="mode_network">Stream über Plugin · Netzwerkquelle</string>
 </resources>

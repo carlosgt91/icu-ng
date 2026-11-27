@@ -66,6 +66,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
     SurfaceView previewView;
     EditText urlInput;
     EditText sourceUrlInput;
+    TextView modeText;
     Button streamToggleButton;
     Button qrButton;
     Spinner protocolSpinner;
@@ -345,6 +346,12 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         serverFeedCheckbox.setEnabled(enabled);
     }
 
+    private final Runnable reopenNetworkSource = () -> {
+        if (settings == null || streamController.isStreaming()
+                || settings.camera != StreamSettings.CAMERA_NETWORK) return;
+        streamController.setCamera(StreamSettings.CAMERA_NETWORK);
+    };
+
     private void showPage(View page) {
         if (mainPage == null) return;
         mainPage.setVisibility(page == mainPage ? View.VISIBLE : View.GONE);
@@ -359,6 +366,17 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         boolean show = mainPage.getVisibility() == View.VISIBLE
                 && cameraSpinner.getSelectedItemPosition() == StreamSettings.CAMERA_NETWORK;
         sourceUrlInput.setVisibility(show ? View.VISIBLE : View.GONE);
+        updateModeText();
+    }
+
+    // Who streams: the network source is always the plugin, Capture or not.
+    private void updateModeText() {
+        if (modeText == null) return;
+        boolean network = cameraSpinner != null
+                && cameraSpinner.getSelectedItemPosition() == StreamSettings.CAMERA_NETWORK;
+        modeText.setText(network ? R.string.mode_network
+                : streamController.usesCaptureApp() ? R.string.mode_capture_app
+                : R.string.mode_plugin);
     }
 
     // Recording is done by ICU NG Capture only (see StreamController): without
@@ -565,6 +583,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         previewView = null;
         urlInput = null;
         sourceUrlInput = null;
+        modeText = null;
         statusText = null;
         streamToggleButton = null;
         mainPage = null;
@@ -619,9 +638,8 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
             recordCheckbox = paneView.findViewById(R.id.record_checkbox);
             serverFeedCheckbox = paneView.findViewById(R.id.server_feed_checkbox);
             statusText = paneView.findViewById(R.id.status_text);
-            ((TextView) paneView.findViewById(R.id.mode_text)).setText(
-                    streamController.usesCaptureApp()
-                            ? R.string.mode_capture_app : R.string.mode_plugin);
+            modeText = paneView.findViewById(R.id.mode_text);
+            updateModeText();
 
             ArrayAdapter<CharSequence> protocolAdapter = spinnerAdapter(R.array.protocol_entries);
             protocolSpinner.setAdapter(protocolAdapter);
@@ -715,6 +733,24 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
             };
             urlInput.addTextChangedListener(saveOnEdit);
             sourceUrlInput.addTextChangedListener(saveOnEdit);
+            // The preview reads the source address it was built with: once
+            // the typing stops, rebuild it with the new one.
+            sourceUrlInput.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                    if (fillingInputs || sourceUrlInput == null) return;
+                    sourceUrlInput.removeCallbacks(reopenNetworkSource);
+                    sourceUrlInput.postDelayed(reopenNetworkSource, 1000);
+                }
+            });
             srtPassphraseInput.addTextChangedListener(saveOnEdit);
             klvCountryInput.addTextChangedListener(saveOnEdit);
             klvMissionInput.addTextChangedListener(saveOnEdit);

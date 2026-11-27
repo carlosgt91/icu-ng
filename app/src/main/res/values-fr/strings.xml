@@ -67,4 +67,5 @@
     <string name="server_feed_checkbox">Publier dans le gestionnaire de flux vidéo du TAK Server</string>
     <string name="status_error_source_url">Erreur : la source réseau nécessite une adresse rtsp://</string>
     <string name="source_url_hint">Source réseau : rtsp://lunettes:8554/hdzero</string>
+    <string name="mode_network">Diffusion via le plugin · source réseau</string>
 </resources>

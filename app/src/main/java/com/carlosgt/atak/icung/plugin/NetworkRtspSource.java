@@ -57,8 +57,9 @@ public class NetworkRtspSource extends VideoSource {
     @Override
     protected boolean create(int width, int height, int fps, int rotation) {
         // The remote stream has its own size; the GL pipeline scales it to
-        // the encoder size.
-        return sourceUrl != null && !sourceUrl.isEmpty();
+        // the encoder size. A missing address is not fatal: the preview
+        // stays black until one is typed (the pane then builds a new source).
+        return true;
     }
 
     @Override
@@ -95,6 +96,10 @@ public class NetworkRtspSource extends VideoSource {
 
     private void openPlayer() {
         if (!running || player != null || surface == null) return;
+        if (!StreamSettings.isRtspUrl(sourceUrl)) {
+            Log.w(TAG, "sin direccion rtsp:// valida, no se abre: " + redact(sourceUrl));
+            return;
+        }
         Log.i(TAG, "abriendo " + redact(sourceUrl));
         // Small buffers: this is a live view, late frames are worth nothing.
         DefaultLoadControl loadControl = new DefaultLoadControl.Builder()

@@ -66,4 +66,5 @@
     <string name="server_feed_checkbox">Опублікувати у менеджері відеопотоків TAK Server</string>
     <string name="status_error_source_url">Помилка: для мережевого джерела потрібна адреса rtsp://</string>
     <string name="source_url_hint">Мережеве джерело: rtsp://окуляри:8554/hdzero</string>
+    <string name="mode_network">Трансляція через плагін · мережеве джерело</string>
 </resources>
