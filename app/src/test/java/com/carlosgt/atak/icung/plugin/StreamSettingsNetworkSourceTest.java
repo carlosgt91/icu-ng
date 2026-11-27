@@ -24,9 +24,9 @@ public class StreamSettingsNetworkSourceTest {
 
     @Test
     public void readsTheNetworkSourceFromPrefs() {
-        StreamSettings s = network(" rtsp://192.168.43.20:8554/hdzero ");
+        StreamSettings s = network(" rtsp://goggles.local:8554/hdzero ");
         assertEquals(StreamSettings.CAMERA_NETWORK, s.camera);
-        assertEquals("rtsp://192.168.43.20:8554/hdzero", s.sourceUrl);
+        assertEquals("rtsp://goggles.local:8554/hdzero", s.sourceUrl);
         assertNull(s.validate());
     }
 
@@ -34,7 +34,7 @@ public class StreamSettingsNetworkSourceTest {
     public void aMissingOrWrongSourceAddressIsAnError() {
         assertEquals(Integer.valueOf(R.string.status_error_source_url), network("").validate());
         assertEquals(Integer.valueOf(R.string.status_error_source_url),
-                network("http://192.168.43.20/hdzero").validate());
+                network("http://goggles.local/hdzero").validate());
         assertEquals(Integer.valueOf(R.string.status_error_source_url),
                 network("rtsp:///hdzero").validate());
     }
@@ -50,26 +50,26 @@ public class StreamSettingsNetworkSourceTest {
 
     @Test
     public void recognisesRtspAddresses() {
-        assertTrue(StreamSettings.isRtspUrl("rtsp://192.168.43.20:8554/hdzero"));
+        assertTrue(StreamSettings.isRtspUrl("rtsp://goggles.local:8554/hdzero"));
         assertTrue(StreamSettings.isRtspUrl("rtsps://cam.example.org/live"));
-        assertTrue(StreamSettings.isRtspUrl("rtsp://user:pass@10.0.0.5:554/s"));
+        assertTrue(StreamSettings.isRtspUrl("rtsp://user:pass@cam.example.org:554/s"));
         assertFalse(StreamSettings.isRtspUrl("rtsp://"));
         assertFalse(StreamSettings.isRtspUrl("rtsp://:8554/x"));
-        assertFalse(StreamSettings.isRtspUrl("srt://10.0.0.5:8890"));
+        assertFalse(StreamSettings.isRtspUrl("srt://cam.example.org:8890"));
         assertFalse(StreamSettings.isRtspUrl(null));
     }
 
     @Test
     public void aSourceAddressChangeIsASettingsChange() {
-        StreamSettings a = network("rtsp://192.168.43.20:8554/hdzero");
-        StreamSettings b = network("rtsp://192.168.43.21:8554/hdzero");
+        StreamSettings a = network("rtsp://goggles.local:8554/hdzero");
+        StreamSettings b = network("rtsp://goggles2.local:8554/hdzero");
         assertFalse(a.sameAs(b));
     }
 
     @Test
     public void redactsCredentialsForTheLog() {
-        assertEquals("rtsp://***@10.0.0.5:554/s",
-                NetworkRtspSource.redact("rtsp://user:pass@10.0.0.5:554/s"));
-        assertEquals("rtsp://10.0.0.5/s", NetworkRtspSource.redact("rtsp://10.0.0.5/s"));
+        assertEquals("rtsp://***@cam.example.org:554/s",
+                NetworkRtspSource.redact("rtsp://user:pass@cam.example.org:554/s"));
+        assertEquals("rtsp://cam.example.org/s", NetworkRtspSource.redact("rtsp://cam.example.org/s"));
     }
 }

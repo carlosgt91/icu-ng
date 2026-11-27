@@ -185,7 +185,7 @@ Wählen Sie _Netzwerk (RTSP)_ im Bedienfeld und geben Sie die Adresse eines
 RTSP-Streams im lokalen Netzwerk ein, zum Beispiel die WLAN-Live-Ansicht einer
 FPV-Brille:
 
-`rtsp://192.168.43.20:8554/hdzero`
+`rtsp://goggles.local:8554/hdzero`
 
 ICU NG gibt diesen Stream wieder und überträgt ihn wie eine Kamera an Ihren
 Server: Das Video erscheint auf Ihrer eigenen Markierung und in der Videoliste des

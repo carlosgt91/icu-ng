@@ -183,7 +183,7 @@ A "view" QR code (`read:`) works too: ICU NG always publishes.
 Select _Network (RTSP)_ in the panel and type the address of an RTSP stream on
 the local network, for example the WiFi live view of FPV goggles:
 
-`rtsp://192.168.43.20:8554/hdzero`
+`rtsp://goggles.local:8554/hdzero`
 
 ICU NG plays that stream and streams it to your server like a camera: the video
 appears on your own marker and in the server's video list.

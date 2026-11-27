@@ -184,7 +184,7 @@ Um QR de visualização (`read:`) também serve: o ICU NG publica sempre.
 Selecione _Rede (RTSP)_ no painel e introduza o endereço de um fluxo RTSP na rede
 local, por exemplo a transmissão Wi-Fi de uns óculos FPV:
 
-`rtsp://192.168.43.20:8554/hdzero`
+`rtsp://goggles.local:8554/hdzero`
 
 O ICU NG reproduz esse fluxo e transmite-o para o seu servidor como se fosse uma
 câmara: o vídeo surge no seu próprio marcador e na lista de vídeos do servidor.

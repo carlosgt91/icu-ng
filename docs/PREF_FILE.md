@@ -28,7 +28,7 @@ delete the entries you do not want to set. In XML, write `&` in a URL as `&amp;`
 | `icung.srt_passphrase` | String | SRT: 10–79 characters, empty for no encryption | empty |
 | `icung.srt_encryption` | Integer | 0 AES-128, 1 AES-192, 2 AES-256 | 0 |
 | `icung.camera` | Integer | 0 back, 1 front, 2 USB, 3 network source (RTSP) | 0 |
-| `icung.source_url` | String | network source only: the `rtsp://` (or `rtsps://`) address ICU NG reads from, e.g. `rtsp://192.168.43.20:8554/hdzero` | empty |
+| `icung.source_url` | String | network source only: the `rtsp://` (or `rtsps://`) address ICU NG reads from, e.g. `rtsp://goggles.local:8554/hdzero` | empty |
 | `icung.codec` | Integer | 0 H.264, 1 H.265 | 0 |
 | `icung.resolution` | Integer | 0 480p, 1 720p, 2 1080p | 0 |
 | `icung.fps` | Integer | 0 15, 1 24, 2 30 fps | 2 |
