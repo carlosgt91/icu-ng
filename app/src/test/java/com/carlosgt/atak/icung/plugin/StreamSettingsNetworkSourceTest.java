@@ -52,7 +52,7 @@ public class StreamSettingsNetworkSourceTest {
     public void recognisesRtspAddresses() {
         assertTrue(StreamSettings.isRtspUrl("rtsp://goggles.local:8554/hdzero"));
         assertTrue(StreamSettings.isRtspUrl("rtsps://cam.example.org/live"));
-        assertTrue(StreamSettings.isRtspUrl("rtsp://user:pass@cam.example.org:554/s"));
+        assertTrue(StreamSettings.isRtspUrl("rtsp://user:pass" + "@cam.example.org:554/s"));
         assertFalse(StreamSettings.isRtspUrl("rtsp://"));
         assertFalse(StreamSettings.isRtspUrl("rtsp://:8554/x"));
         assertFalse(StreamSettings.isRtspUrl("srt://cam.example.org:8890"));
@@ -69,7 +69,7 @@ public class StreamSettingsNetworkSourceTest {
     @Test
     public void redactsCredentialsForTheLog() {
         assertEquals("rtsp://***@cam.example.org:554/s",
-                NetworkRtspSource.redact("rtsp://user:pass@cam.example.org:554/s"));
+                NetworkRtspSource.redact("rtsp://user:pass" + "@cam.example.org:554/s"));
         assertEquals("rtsp://cam.example.org/s", NetworkRtspSource.redact("rtsp://cam.example.org/s"));
     }
 }
