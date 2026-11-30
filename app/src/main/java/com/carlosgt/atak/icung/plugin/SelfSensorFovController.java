@@ -2,21 +2,23 @@ package com.carlosgt.atak.icung.plugin;
 
 import android.os.SystemClock;
 
+import com.atakmap.android.cot.CotMapComponent;
 import com.atakmap.android.cot.detail.SensorDetailHandler;
 import com.atakmap.android.maps.MapView;
 import com.atakmap.android.maps.Marker;
 import com.atakmap.android.maps.PointMapItem;
 import com.atakmap.android.maps.SensorFOV;
+import com.atakmap.coremap.cot.event.CotDetail;
+import com.atakmap.coremap.log.Log;
 
 /**
  * Owns the <sensor> FOV cone on ICU NG's own self marker while streaming.
- * Not a CoT detail handler - SensorDetailHandler (built into ATAK, already
- * registered) writes the <sensor> detail into the self marker's SA, but only
- * for a marker carrying the {@link SensorDetailHandler#SENSOR_FOV} meta
- * value, and only from the azimuth/fov/range meta values that addFovToMap
- * (not SensorFOV.setMetrics) keeps up to date. So the meta value is set
- * while streaming and every update goes through addFovToMap, which reuses
- * the existing cone.
+ * ATAK builds its own SA (CotMapComponent.getSelfEvent) without the detail
+ * handlers, so SensorDetailHandler never writes <sensor> into it (checked in
+ * the 5.8.0.7 main.jar bytecode; field test 30-11: the cone showed on the
+ * streaming phone only). The cone is drawn locally with addFovToMap and the
+ * <sensor> detail is published as an additional detail of the self report,
+ * the same way as __video, so other clients draw it too.
  *
  * The cone follows the camera (azimuth true, lens field of view, ground
  * distance to the frame center) from {@link KlvTelemetry}. Without KLV
@@ -36,6 +38,8 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
     // Camera pointing older than this (two missed KLV ticks) is not trusted.
     private static final long POINTING_MAX_AGE_MS = 2500;
     private static final float[] COLOR = { 0f, 1f, 1f, 0.4f }; // r, g, b, alpha
+    private static final String TAG = "IcuNgSensorFov";
+    private static final String SENSOR_DETAIL = "sensor";
 
     private final Marker selfMarker;
     private boolean streaming;
@@ -127,10 +131,42 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
         azimuth = ((azimuth % 360d) + 360d) % 360d;
         selfMarker.setMetaBoolean(SensorDetailHandler.SENSOR_FOV, true);
         fov = SensorDetailHandler.addFovToMap(selfMarker, azimuth, width, range, COLOR, true);
+        publishSensorDetail(azimuth, width, range);
+    }
+
+    /** <sensor> in the self report, in the CoT sensor schema (azimuth true, fov edge to edge, range m). */
+    private void publishSensorDetail(double azimuth, double width, double range) {
+        CotDetail sensor = new CotDetail(SENSOR_DETAIL);
+        sensor.setAttribute(SensorDetailHandler.AZIMUTH_ATTRIBUTE,
+                String.valueOf((int) Math.round(azimuth) % 360));
+        sensor.setAttribute(SensorDetailHandler.FOV_ATTRIBUTE,
+                String.valueOf((int) Math.round(width)));
+        sensor.setAttribute(SensorDetailHandler.RANGE_ATTRIBUTE,
+                String.valueOf((int) Math.round(range)));
+        sensor.setAttribute(SensorDetailHandler.FOV_RED, String.valueOf(COLOR[0]));
+        sensor.setAttribute(SensorDetailHandler.FOV_GREEN, String.valueOf(COLOR[1]));
+        sensor.setAttribute(SensorDetailHandler.FOV_BLUE, String.valueOf(COLOR[2]));
+        sensor.setAttribute(SensorDetailHandler.FOV_ALPHA, String.valueOf(COLOR[3]));
+        try {
+            CotMapComponent cmc = CotMapComponent.getInstance();
+            if (cmc != null) cmc.addAdditionalDetail(SENSOR_DETAIL, sensor);
+        } catch (Exception | LinkageError e) {
+            Log.w(TAG, "could not publish <sensor> in the self report", e);
+        }
+    }
+
+    private void clearSensorDetail() {
+        try {
+            CotMapComponent cmc = CotMapComponent.getInstance();
+            if (cmc != null) cmc.removeAdditionalDetail(SENSOR_DETAIL);
+        } catch (Exception | LinkageError e) {
+            Log.w(TAG, "could not remove <sensor> from the self report", e);
+        }
     }
 
     private void removeFov() {
         selfMarker.removeMetaData(SensorDetailHandler.SENSOR_FOV);
+        clearSensorDetail();
         if (fov != null) {
             fov.removeFromGroup();
             fov = null;
