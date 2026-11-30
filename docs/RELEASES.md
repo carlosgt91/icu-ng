@@ -21,9 +21,18 @@ next version exists. A resubmission is always a new version.
 | 1.2.2 | 102025080 | 2026-11-12 | Signed (2026-11-12) |
 | 1.2.3 | 102035080 | 2026-11-21 | Signed (2026-11-21) |
 | 1.2.4 | 102045080 | 2026-11-25 | Signed (2026-11-25), **not distributed** |
-| 1.2.5 | 102055080 | — | Not yet submitted |
+| 1.2.5 | 102055080 | 2026-11-27 | Signed (2026-11-27) |
+| 1.2.6 | 102065080 | — | Not yet submitted |
 
-## 1.2.5 — not yet submitted
+## 1.2.6 — not yet submitted
+
+- The camera cone now reaches the rest of the network. ATAK builds its own
+  position report without the detail handlers, so the `<sensor>` cone was drawn
+  only on the streaming device (field test 30-11: the receiving tablet showed the
+  KLV frame centre but no cone). ICU NG publishes `<sensor>` in the self report,
+  like the video link, and removes it when the cone goes.
+
+## 1.2.5 — signed 2026-11-27
 
 - New video source *Network (RTSP)*: ICU NG plays another device's RTSP stream on
   the local network (e.g. the WiFi live view of HDZero FPV goggles) and streams it
