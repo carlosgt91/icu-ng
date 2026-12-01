@@ -5,7 +5,7 @@
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%2B-blue.svg)](https://tak.gov)
 [![Padrões](https://img.shields.io/badge/Padrões-MISB%20ST%200601%20%7C%20ST%200902%20%7C%20STANAG%204609-success.svg)](https://gwg.nga.mil/)
 [![Protocolos](https://img.shields.io/badge/Protocolos-RTSP%20%7C%20RTSPS%20%7C%20SRT-orange.svg)](#segurança-e-requisitos-ato)
-[![Versão](https://img.shields.io/badge/Versão-v1.2.1-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.1)
+[![Versão](https://img.shields.io/badge/Versão-v1.2.6-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6)
 [![Licença](https://img.shields.io/badge/Licença-Apache%202.0-lightgrey.svg)](LICENSE)
 
 **Plugin profissional de transmissão de vídeo tático de baixa latência para ATAK-CIV.**  
@@ -48,21 +48,23 @@ As transmissões são identificadas com o indicativo (*callsign*) do operador e 
 
 ---
 
-## 🚀 Transferências (Versão Atual: v1.2.1)
+## 🚀 Transferências (Versão Atual: v1.2.6)
 
-Os ficheiros APK pré-compilados estão disponíveis em [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.1):
+Os ficheiros APK pré-compilados estão disponíveis em [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6):
 
 | Pacote | Ficheiro | Descrição |
 | :--- | :--- | :--- |
-| **Plugin ATAK** | [ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.2/ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk) | Pacote de plugin nativo para ATAK-CIV 5.8+ |
-| **App Acompanhante** | [ICU-NG-Capture-1.2.1-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.1/ICU-NG-Capture-1.2.1-release.apk) | Serviço independente para transmissão com ecrã desligado |
+| **Plugin ATAK** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Pacote de plugin nativo para ATAK-CIV 5.8+ |
+| **App Acompanhante** | [ICU-NG-Capture-1.2.5-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ICU-NG-Capture-1.2.5-release.apk) | Serviço independente para transmissão com ecrã desligado |
 
 ### Checksums SHA-256
 
 ```text
-fe45a88370637aff1553ff80a8f2bb91d2969c48e9504885748a3f939dff4f99  ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk
-57a4ebf16592103d059d1191ce956f2914ffe1ab5523bedeb1882914602933e5  ICU-NG-Capture-1.2.1-release.apk
+fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk
+29f87f1c7474bd8cd921af046ec798d951873058401e22eb34edaa75ffe1343f  ICU-NG-Capture-1.2.5-release.apk
 ```
+
+> **ATAK 5.9:** esta versão é compilada para o ATAK-CIV 5.8 e não carrega no ATAK 5.9. A próxima versão será publicada também para o ATAK 5.9.
 
 ---
 

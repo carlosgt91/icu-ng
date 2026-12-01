@@ -5,7 +5,7 @@
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%2B-blue.svg)](https://tak.gov)
 [![Стандарти](https://img.shields.io/badge/Стандарти-MISB%20ST%200601%20%7C%20ST%200902%20%7C%20STANAG%204609-success.svg)](https://gwg.nga.mil/)
 [![Протоколи](https://img.shields.io/badge/Протоколи-RTSP%20%7C%20RTSPS%20%7C%20SRT-orange.svg)](#безпека-та-вимоги-ato)
-[![Версія](https://img.shields.io/badge/Версія-v1.2.1-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.1)
+[![Версія](https://img.shields.io/badge/Версія-v1.2.6-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6)
 [![Ліцензія](https://img.shields.io/badge/Ліцензія-Apache%202.0-lightgrey.svg)](LICENSE)
 
 **Професійний плагін тактичного потокового відео з низькою затримкою для ATAK-CIV.**  
@@ -48,21 +48,23 @@
 
 ---
 
-## 🚀 Завантаження (Поточна версія: v1.2.1)
+## 🚀 Завантаження (Поточна версія: v1.2.6)
 
-Попередньо скомпільовані файли APK доступні на [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.1):
+Попередньо скомпільовані файли APK доступні на [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6):
 
 | Пакунок | Файл | Опис |
 | :--- | :--- | :--- |
-| **Плагін ATAK** | [ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.2/ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk) | Нативний плагін для ATAK-CIV 5.8+ |
-| **Супутній додаток** | [ICU-NG-Capture-1.2.1-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.1/ICU-NG-Capture-1.2.1-release.apk) | Автономна фонова служба для трансляції з вимкненим екраном |
+| **Плагін ATAK** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Нативний плагін для ATAK-CIV 5.8+ |
+| **Супутній додаток** | [ICU-NG-Capture-1.2.5-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ICU-NG-Capture-1.2.5-release.apk) | Автономна фонова служба для трансляції з вимкненим екраном |
 
 ### Контрольні суми SHA-256
 
 ```text
-fe45a88370637aff1553ff80a8f2bb91d2969c48e9504885748a3f939dff4f99  ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk
-57a4ebf16592103d059d1191ce956f2914ffe1ab5523bedeb1882914602933e5  ICU-NG-Capture-1.2.1-release.apk
+fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk
+29f87f1c7474bd8cd921af046ec798d951873058401e22eb34edaa75ffe1343f  ICU-NG-Capture-1.2.5-release.apk
 ```
+
+> **ATAK 5.9:** цю версію зібрано для ATAK-CIV 5.8, в ATAK 5.9 вона не завантажується. Наступну версію буде випущено також для ATAK 5.9.
 
 ---
 

@@ -5,7 +5,7 @@
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%2B-blue.svg)](https://tak.gov)
 [![Estándares](https://img.shields.io/badge/Estándares-MISB%20ST%200601%20%7C%20ST%200902%20%7C%20STANAG%204609-success.svg)](https://gwg.nga.mil/)
 [![Protocolos](https://img.shields.io/badge/Protocolos-RTSP%20%7C%20RTSPS%20%7C%20SRT-orange.svg)](#seguridad-y-normativa-ato)
-[![Versión](https://img.shields.io/badge/Versión-v1.2.1-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.1)
+[![Versión](https://img.shields.io/badge/Versión-v1.2.6-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6)
 [![Licencia](https://img.shields.io/badge/Licencia-Apache%202.0-lightgrey.svg)](LICENSE)
 
 **Plugin profesional de streaming de vídeo táctico de baja latencia para ATAK-CIV.**  
@@ -48,21 +48,23 @@ Las emisiones se etiquetan con el indicativo (*callsign*) del operador y se anun
 
 ---
 
-## 🚀 Descargas (Última Versión: v1.2.1)
+## 🚀 Descargas (Última Versión: v1.2.6)
 
-Los APKs precompilados están disponibles en [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.1):
+Los APKs precompilados están disponibles en [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6):
 
 | Paquete | Archivo | Descripción |
 | :--- | :--- | :--- |
-| **Plugin ATAK** | [ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.2/ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk) | Paquete de plugin nativo para ATAK-CIV 5.8+ |
-| **App Compañera** | [ICU-NG-Capture-1.2.1-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.1/ICU-NG-Capture-1.2.1-release.apk) | Servicio independiente para emisión con pantalla apagada |
+| **Plugin ATAK** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Paquete de plugin nativo para ATAK-CIV 5.8+ |
+| **App Compañera** | [ICU-NG-Capture-1.2.5-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ICU-NG-Capture-1.2.5-release.apk) | Servicio independiente para emisión con pantalla apagada |
 
 ### Sumas de Verificación SHA-256
 
 ```text
-fe45a88370637aff1553ff80a8f2bb91d2969c48e9504885748a3f939dff4f99  ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk
-57a4ebf16592103d059d1191ce956f2914ffe1ab5523bedeb1882914602933e5  ICU-NG-Capture-1.2.1-release.apk
+fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk
+29f87f1c7474bd8cd921af046ec798d951873058401e22eb34edaa75ffe1343f  ICU-NG-Capture-1.2.5-release.apk
 ```
+
+> **ATAK 5.9:** esta versión está compilada para ATAK-CIV 5.8 y no carga en ATAK 5.9. La próxima versión se publicará también para ATAK 5.9.
 
 ---
 
