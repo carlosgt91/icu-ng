@@ -121,7 +121,7 @@ public final class KlvEncoder {
         putItem(value, 12, utf8("WGS-84"));
         putItem(value, 13, uint(scaleSigned(t.latitude, 90), 4));
         putItem(value, 14, uint(scaleSigned(t.longitude, 180), 4));
-        if (!Double.isNaN(t.altitudeMsl)) {
+        if (altitudeInRange(t.altitudeMsl)) {
             putItem(value, 15, uint(altitude(t.altitudeMsl), 2));
         }
         putItem(value, 16, uint(scaleUnsigned(clamp(t.hfovDeg, 0, 180), 180, 0xFFFFL), 2));
@@ -146,7 +146,7 @@ public final class KlvEncoder {
         if (!Double.isNaN(t.frameCenterLat) && !Double.isNaN(t.frameCenterLon)) {
             putItem(value, 23, uint(scaleSigned(t.frameCenterLat, 90), 4));
             putItem(value, 24, uint(scaleSigned(t.frameCenterLon, 180), 4));
-            if (!Double.isNaN(t.frameCenterMsl)) {
+            if (altitudeInRange(t.frameCenterMsl)) {
                 putItem(value, 25, uint(altitude(t.frameCenterMsl), 2));
             }
             if (hasCorners(t) && cornersFitOffsets(t)) {
@@ -291,9 +291,15 @@ public final class KlvEncoder {
         return d;
     }
 
+    // Elevation data can return "no data" values far below any terrain:
+    // out of the tags' range is unknown, not -900 m. False for NaN.
+    private static boolean altitudeInRange(double metresMsl) {
+        return metresMsl >= -900 && metresMsl <= 19000;
+    }
+
     // uint16 over -900..19000 m, shared by tags 15 and 25
     private static long altitude(double metresMsl) {
-        return Math.round((clamp(metresMsl, -900, 19000) + 900) / 19900.0 * 0xFFFF);
+        return Math.round((metresMsl + 900) / 19900.0 * 0xFFFF);
     }
 
     /**

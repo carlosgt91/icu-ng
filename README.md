@@ -5,7 +5,7 @@
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%2B-blue.svg)](https://tak.gov)
 [![Standards](https://img.shields.io/badge/Standards-MISB%20ST%200601%20%7C%20ST%200902%20%7C%20STANAG%204609-success.svg)](https://gwg.nga.mil/)
 [![Protocols](https://img.shields.io/badge/Protocols-RTSP%20%7C%20RTSPS%20%7C%20SRT-orange.svg)](#protocols-and-security)
-[![Release](https://img.shields.io/badge/Release-v1.2.1-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.1)
+[![Release](https://img.shields.io/badge/Release-v1.2.6-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6)
 [![License](https://img.shields.io/badge/License-Apache%202.0-lightgrey.svg)](LICENSE)
 
 **Professional, low-latency tactical video streaming plugin for ATAK-CIV.**  
@@ -48,21 +48,23 @@ Streams are tagged with the operator's callsign and automatically announced via 
 
 ---
 
-## 🚀 Downloads (Latest Release: v1.2.1)
+## 🚀 Downloads (Latest Release: v1.2.6)
 
-Pre-built APKs are available under [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.1):
+Pre-built APKs are available under [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6):
 
 | Package | File | Description |
 | :--- | :--- | :--- |
-| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.2/ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk) | Native ATAK-CIV 5.8+ plugin package |
-| **Companion App** | [ICU-NG-Capture-1.2.1-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.1/ICU-NG-Capture-1.2.1-release.apk) | Standalone background service for screen-off streaming |
+| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Native ATAK-CIV 5.8+ plugin package |
+| **Companion App** | [ICU-NG-Capture-1.2.5-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ICU-NG-Capture-1.2.5-release.apk) | Standalone background service for screen-off streaming |
 
 ### SHA-256 Checksums
 
 ```text
-fe45a88370637aff1553ff80a8f2bb91d2969c48e9504885748a3f939dff4f99  ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk
-57a4ebf16592103d059d1191ce956f2914ffe1ab5523bedeb1882914602933e5  ICU-NG-Capture-1.2.1-release.apk
+fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk
+29f87f1c7474bd8cd921af046ec798d951873058401e22eb34edaa75ffe1343f  ICU-NG-Capture-1.2.5-release.apk
 ```
+
+> **ATAK 5.9:** this release is built for ATAK-CIV 5.8 and does not load on ATAK 5.9. The next version will also be published for ATAK 5.9.
 
 ---
 
@@ -98,6 +100,7 @@ fe45a88370637aff1553ff80a8f2bb91d2969c48e9504885748a3f939dff4f99  ATAK-Plugin-Ic
 * Codecs: **H.264 (AVC) Main Profile** and **H.265 (HEVC)**.
 * Constant Frame Rate (CFR) clock generator and configurable adaptive bitrate.
 * Full compatibility with internal lenses and external **USB UVC / OTG** bodycams or scope optics.
+* **Network source (RTSP)**: restream another device's RTSP feed on the local network (e.g. the WiFi live view of FPV goggles) as if it were a camera.
 
 
 ---
@@ -159,6 +162,7 @@ Bug reports, field experience and suggestions are very welcome. Please open an [
 * Licensed under the **[Apache License 2.0](LICENSE)**.
 * Streaming pipeline powered by modified [RootEncoder](https://github.com/pedroSG94/RootEncoder) (Apache-2.0) with custom RFC 6597 KLV track injection (`rootencoder-rtsp/`).
 * USB Camera support via [UVCAndroid](https://github.com/herohan/UVCAndroid) (Apache-2.0).
+* Network source via [AndroidX Media3](https://github.com/androidx/media) (Apache-2.0).
 * QR decoding via [ZXing](https://github.com/zxing/zxing) (Apache-2.0).
 
 ---

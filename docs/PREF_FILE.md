@@ -27,7 +27,8 @@ delete the entries you do not want to set. In XML, write `&` in a URL as `&amp;`
 | `icung.trust_all_certs` | Boolean | RTSPS: accept any server certificate | false |
 | `icung.srt_passphrase` | String | SRT: 10–79 characters, empty for no encryption | empty |
 | `icung.srt_encryption` | Integer | 0 AES-128, 1 AES-192, 2 AES-256 | 0 |
-| `icung.camera` | Integer | 0 back, 1 front, 2 USB | 0 |
+| `icung.camera` | Integer | 0 back, 1 front, 2 USB, 3 network source (RTSP) | 0 |
+| `icung.source_url` | String | network source only: the `rtsp://` (or `rtsps://`) address ICU NG reads from, e.g. `rtsp://goggles.local:8554/hdzero` | empty |
 | `icung.codec` | Integer | 0 H.264, 1 H.265 | 0 |
 | `icung.resolution` | Integer | 0 480p, 1 720p, 2 1080p | 0 |
 | `icung.fps` | Integer | 0 15, 1 24, 2 30 fps | 2 |
@@ -36,6 +37,7 @@ delete the entries you do not want to set. In XML, write `&` in a URL as `&amp;`
 | `icung.microphone` | Boolean | false sends silence | true |
 | `icung.record` | Boolean | also keep an MP4 of every stream on the phone (Movies/ICU NG); needs ICU NG Capture, ignored without it | false |
 | `icung.server_feed` | Boolean | list the stream in the Video Feed Manager of every connected TAK Server (TLS connections) | true |
+| `icung.fov_range_m` | Integer | 10–500: camera cone length in metres when there is no camera pointing (SRT, USB camera, KLV off, no attitude sensor) or the camera is level or looking up; otherwise the cone ends at the real frame centre. Not in the pane | 60 |
 | `icung.klv` | Boolean | MISB ST 0601 KLV track (RTSP/RTSPS only) | true |
 | `icung.klv_classification` | Integer | 0 UNCLASSIFIED, 1 RESTRICTED, 2 CONFIDENTIAL, 3 SECRET, 4 TOP SECRET | 0 |
 | `icung.klv_country` | String | GENC three-letter code of the classifying country, e.g. `ESP` | the phone's region |

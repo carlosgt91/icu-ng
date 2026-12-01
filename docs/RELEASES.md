@@ -19,6 +19,53 @@ next version exists. A resubmission is always a new version.
 | 1.2.0 | 102005080 | 2026-11-11 | Signed (2026-11-11), **not distributed** |
 | 1.2.1 | 102015080 | 2026-11-11 | Signed (2026-11-11) |
 | 1.2.2 | 102025080 | 2026-11-12 | Signed (2026-11-12) |
+| 1.2.3 | 102035080 | 2026-11-21 | Signed (2026-11-21) |
+| 1.2.4 | 102045080 | 2026-11-25 | Signed (2026-11-25), **not distributed** |
+| 1.2.5 | 102055080 | 2026-11-27 | Signed (2026-11-27) |
+| 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
+
+## 1.2.6 — signed 2026-12-01
+
+Fortify: 4 results, all reviewed as false positives or required by a standard: a comment that mentions `user:password` (NetworkRtspSource), SHA-1 for name-based UUIDs (RFC 4122, KLV), HMAC-SHA1 and AES used as the AES-CM block primitive in SRTP (RFC 3711, rootencoder). This is the last release built for ATAK 5.8 only; the next one will also be published for ATAK 5.9.
+
+- The camera cone now reaches the rest of the network. ATAK builds its own
+  position report without the detail handlers, so the `<sensor>` cone was drawn
+  only on the streaming device (field test 30-11: the receiving tablet showed the
+  KLV frame centre but no cone). ICU NG publishes `<sensor>` in the self report,
+  like the video link, and removes it when the cone goes.
+
+## 1.2.5 — signed 2026-11-27
+
+- New video source *Network (RTSP)*: ICU NG plays another device's RTSP stream on
+  the local network (e.g. the WiFi live view of HDZero FPV goggles) and streams it
+  like a camera, with the video on the self marker and the server feed. The plugin
+  streams it itself, also with ICU NG Capture installed. No KLV. Keys
+  `icung.camera` = 3 and `icung.source_url`. Uses AndroidX Media3 1.8.0 (Apache-2.0).
+
+- Without a fix since ATAK started, the KLV, the CoT video detail and the camera
+  cone claimed position 0,0: ATAK leaves its self marker there and calls it valid.
+  They now wait for a real position, GNSS or set by hand.
+- SRT: the CoT announcement no longer carries the publisher's user and password when
+  they are part of the streamid.
+- The QR scanner releases the camera when it closes.
+- No camera cone with a NaN heading while standing still without pointing.
+- ICU NG Capture ignores start and stop commands from other apps.
+- An altitude outside the KLV tags' range (terrain "no data") is left out instead of
+  being sent as -900 m.
+
+## 1.2.4 — signed 2026-11-25, not distributed
+
+- With the camera level or looking up its axis meets no ground, and the cone was
+  drawn 500 m long. It now keeps the real direction with the `icung.fov_range_m`
+  length (60 m). The KLV frame center is unchanged.
+
+## 1.2.3 — signed 2026-11-21
+
+- Without camera pointing (SRT, USB camera, KLV off, no attitude sensor) the
+  camera cone is 60 m long instead of 200 m: 200 m filled a squad-scale map for a
+  phone in hand or a body camera. New `.pref`/MDM key `icung.fov_range_m`
+  (10–500 m, default 60). With pointing the cone still ends at the real frame
+  centre, which is also what the SA's `<sensor>` tells the network.
 
 ## 1.2.2 — signed 2026-11-12, released 2026-11-13
 

@@ -74,7 +74,7 @@ s'éteint.
 ][
 - *Aperçu* de la caméra (également pendant la diffusion).
 - *État* et qui diffuse (ICU NG Capture ou le plugin).
-- *Caméra* : arrière, avant ou USB. Peut être changée en cours de diffusion, sans coupure.
+- *Caméra* : arrière, avant, USB ou *Réseau (RTSP)*. Peut être changée en cours de diffusion, sans coupure.
 - *Qualité* : résolution, fps, débit, microphone, enregistrement.
 - *Paramètres* : connexion au serveur et KLV.
 - *Diffuser / Arrêter*.
@@ -148,7 +148,7 @@ reprend automatiquement la diffusion dès le rétablissement de la connexion.
   lui-même) l'affichent en surimpression sur la vidéo et sur la carte, et peuvent
   projeter la vidéo sur la carte.
 - Le KLV passe par RTSP/RTSPS. Par SRT, il n'est pas envoyé.
-- Avec une *caméra USB*, le KLV n'est pas envoyé : on ne sait pas vers où elle pointe.
+- Avec une *caméra USB* ou la *source réseau*, le KLV n'est pas envoyé : on ne sait pas vers où elle pointe.
 - *STANAG 4609* : le KLV contient l'ensemble minimal complet de métadonnées MISB ST 0902, dont le marquage de sécurité (MISB ST 0102 : classification et pays), l'ID de mission et un identifiant stable de la caméra et du téléphone (MISB ST 1204), et chaque image vidéo porte son heure UTC (MISB ST 0604), pour que les récepteurs puissent associer image et télémétrie.
 ]
 
@@ -173,6 +173,32 @@ par le serveur vidéo) et renseigne le protocole, l'URL et, pour SRT, la passphr
 `srt://host:port?streamid=publish:chemin`
 
 Un QR de visionnage (`read:`) convient aussi : ICU NG publie toujours.
+]
+]
+
+#tak-slide[
+= Source réseau (RTSP)
+#toolbox.side-by-side(columns: (1fr, 1fr))[
+*Vidéo d'un autre appareil*
+
+Choisissez _Réseau (RTSP)_ dans le panneau et saisissez l'adresse d'un flux RTSP
+sur le réseau local, par exemple le retour vidéo Wi-Fi d'un masque FPV :
+
+`rtsp://goggles.local:8554/hdzero`
+
+ICU NG lit ce flux et le diffuse vers votre serveur comme s'il s'agissait d'une
+caméra : la vidéo apparaît sur votre propre marqueur et dans la liste des vidéos
+du serveur.
+][
+*Bon à savoir*
+
+- Configuration la plus simple : l'appareil rejoint le point d'accès du téléphone.
+  Le téléphone l'atteint directement et continue d'utiliser les données mobiles
+  pour le serveur.
+- Si la source n'est pas encore disponible ou est coupée, ICU NG réessaie toutes
+  les quelques secondes.
+- Le plugin diffuse lui-même, même avec ICU NG Capture installée.
+- Pas de KLV : la position affichée est celle de l'opérateur.
 ]
 ]
 

@@ -1,7 +1,8 @@
 ATAK Plugin — ICU NG
 
 Camera streaming for ATAK: video and audio from the device's cameras (back,
-front or USB/UVC) to an RTSP, RTSPS or SRT video server, with MISB ST 0601 KLV
+front or USB/UVC), or another device's RTSP stream on the local network, to an
+RTSP, RTSPS or SRT video server, with MISB ST 0601 KLV
 telemetry, announced on the map so other ATAK users can open it from their
 Video list. A replacement for TAK ICU that lives inside ATAK.
 
@@ -58,7 +59,7 @@ the plugin streams by itself, in the foreground only.
 _________________________________________________________________
 STATUS
 
-Version 1.2.1. Versions up to 1.1.9 were signed by tak.gov and used on official
+Version 1.2.6. Versions up to 1.1.9 were signed by tak.gov and used on official
 ATAK-CIV 5.8 against a MediaMTX-based restreamer. 1.2.x adds automatic
 reconnection, .pref provisioning, local recording and the TAK Server video
 feed; built and unit-tested, civRelease included.
@@ -110,8 +111,9 @@ EQUIPMENT REQUIRED
 _________________________________________________________________
 EQUIPMENT SUPPORTED
 
-  The device's own cameras. USB video class (UVC) cameras over USB OTG. A
-  video server accepting RTSP/RTSPS/SRT publish, e.g. MediaMTX or
+  The device's own cameras. USB video class (UVC) cameras over USB OTG.
+  Devices that offer an RTSP stream on the local network (e.g. the WiFi live
+  view of HDZero FPV goggles), as the network source. A video server accepting RTSP/RTSPS/SRT publish, e.g. MediaMTX or
   raytheonbbn/tak-video-restreamer.
 
 _________________________________________________________________
@@ -138,6 +140,9 @@ DEVELOPER NOTES
     for the published rtsp artifact.
   - USB cameras: UVCAndroid 1.0.13 (herohan). Its native code calls back into
     Java by name, hence its proguard keep rules.
+  - Network source: AndroidX Media3 1.8.0 (Google, Apache-2.0), ExoPlayer
+    with its RTSP module, decodes the remote stream onto the encoder surface;
+    ATAK 5.8 ships no Media3/ExoPlayer, so it is bundled.
   - QR decoding: ZXing core.
   - Settings live in ATAK's default preferences (keys icung.*), so the REC
     button can stream without the pane ever having been opened.

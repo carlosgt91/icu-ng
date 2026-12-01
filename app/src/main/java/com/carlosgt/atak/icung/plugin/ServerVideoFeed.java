@@ -55,7 +55,7 @@ final class ServerVideoFeed {
     static String feedXml(ConnectionEntry entry, String uid, boolean active) {
         String xml = VideoXMLHandler.serialize(Collections.singletonList(entry));
         xml = xml.replaceFirst("<uid>[^<]*</uid>|<uid/>",
-                "<uid>" + escape(uid) + "</uid>");
+                java.util.regex.Matcher.quoteReplacement("<uid>" + escape(uid) + "</uid>"));
         return xml.replaceFirst("<feed>", "<feed>\n<active>" + active + "</active>");
     }
 

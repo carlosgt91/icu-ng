@@ -74,7 +74,7 @@ Status:
 ][
 - *Kameravorschau* (auch während des Streamings).
 - *Status* und wer streamt (ICU NG Capture oder das Plugin).
-- *Kamera*: Rückkamera, Frontkamera oder USB. Kann während des Streamings ohne Unterbrechung gewechselt werden.
+- *Kamera*: Rückkamera, Frontkamera, USB oder *Netzwerk (RTSP)*. Kann während des Streamings ohne Unterbrechung gewechselt werden.
 - *Qualität*: Auflösung, fps, Bitrate, Mikrofon, Aufnahme.
 - *Einstellungen*: Serververbindung und KLV.
 - *Streamen / Stoppen*.
@@ -148,7 +148,7 @@ erneut und streamt automatisch weiter, sobald eine Verbindung besteht.
   blenden dies über dem Video und auf der Karte ein und können das Video auf die
   Karte projizieren.
 - KLV wird über RTSP/RTSPS übertragen. Über SRT wird kein KLV gesendet.
-- Bei einer *USB-Kamera* wird kein KLV gesendet: Die Ausrichtung der Kamera ist unbekannt.
+- Bei einer *USB-Kamera* oder der *Netzwerkquelle* wird kein KLV gesendet: Die Ausrichtung der Kamera ist unbekannt.
 - *STANAG 4609*: Das KLV enthält den vollständigen Mindestmetadatensatz nach MISB ST 0902, darunter die Sicherheitskennzeichnung (MISB ST 0102: Klassifizierung und Land), die Missions-ID und eine stabile Kennung für Kamera und Telefon (MISB ST 1204), und jedes Videobild trägt seine UTC-Zeit (MISB ST 0604), damit Empfänger Bild und Telemetrie zuordnen können.
 ]
 
@@ -173,6 +173,32 @@ Videoserver generiert) und füllt Protokoll, URL sowie bei SRT die Passphrase au
 `srt://host:port?streamid=publish:pfad`
 
 Ein QR-Code zum Anzeigen (`read:`) funktioniert ebenfalls: ICU NG veröffentlicht immer.
+]
+]
+
+#tak-slide[
+= Netzwerkquelle (RTSP)
+#toolbox.side-by-side(columns: (1fr, 1fr))[
+*Video eines anderen Geräts*
+
+Wählen Sie _Netzwerk (RTSP)_ im Bedienfeld und geben Sie die Adresse eines
+RTSP-Streams im lokalen Netzwerk ein, zum Beispiel die WLAN-Live-Ansicht einer
+FPV-Brille:
+
+`rtsp://goggles.local:8554/hdzero`
+
+ICU NG gibt diesen Stream wieder und überträgt ihn wie eine Kamera an Ihren
+Server: Das Video erscheint auf Ihrer eigenen Markierung und in der Videoliste des
+Servers.
+][
+*Gut zu wissen*
+
+- Einfachste Einrichtung: Das Gerät verbindet sich mit dem Hotspot des Telefons.
+  Das Telefon erreicht es direkt und nutzt weiterhin mobile Daten für den Server.
+- Ist die Quelle noch nicht verfügbar oder bricht ab, versucht ICU NG es alle
+  paar Sekunden erneut.
+- Das Plugin streamt selbst, auch wenn ICU NG Capture installiert ist.
+- Kein KLV: Die angezeigte Position ist die des Bedieners.
 ]
 ]
 

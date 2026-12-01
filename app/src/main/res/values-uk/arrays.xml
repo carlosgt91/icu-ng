@@ -26,5 +26,6 @@
         <item>Задня</item>
         <item>Передня</item>
         <item>USB</item>
+        <item>Мережа (RTSP)</item>
     </string-array>
 </resources>

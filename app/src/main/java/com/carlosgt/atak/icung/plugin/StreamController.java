@@ -235,7 +235,9 @@ public class StreamController implements ConnectChecker {
             return;
         }
 
-        if (usesCaptureApp()) {
+        // The network source needs no camera, so the plugin streams it
+        // itself even in the background: the Capture app is only for cameras.
+        if (usesCaptureApp() && settings.camera != StreamSettings.CAMERA_NETWORK) {
             startRemote(settings);
             return;
         }
@@ -253,6 +255,11 @@ public class StreamController implements ConnectChecker {
 
     private void startStream(StreamSettings settings) {
         ensureStream(settings.protocol == StreamSettings.PROTOCOL_SRT, settings);
+        // The preview may be reading an older source address: read the one
+        // the stream starts with.
+        if (settings.camera == StreamSettings.CAMERA_NETWORK) {
+            stream.changeVideoSource(new NetworkRtspSource(atakContext, settings.sourceUrl));
+        }
         applyLocalLiveOptions(settings);
         if (settings.protocol == StreamSettings.PROTOCOL_RTSPS) {
             ((RtspStreamClient) stream.getStreamClient())
@@ -546,7 +553,9 @@ public class StreamController implements ConnectChecker {
      */
     public void setCamera(int camera) {
         if (remoteLive) {
-            if (activeSettings == null) return;
+            // The Capture app has cameras only; the network source starts
+            // with the next stream, from the plugin.
+            if (activeSettings == null || camera == StreamSettings.CAMERA_NETWORK) return;
             activeSettings.camera = camera;
             captureLink.setCamera(camera);
             startKlv(camera); // stops it for USB
@@ -691,7 +700,8 @@ public class StreamController implements ConnectChecker {
         // data stream). Never for a USB camera: its pointing is unknown, and
         // the phone's attitude would describe the wrong camera.
         if (s == null || !s.klv || s.protocol == StreamSettings.PROTOCOL_SRT
-                || camera == StreamSettings.CAMERA_USB) return;
+                || camera == StreamSettings.CAMERA_USB
+                || camera == StreamSettings.CAMERA_NETWORK) return;
         String[] cameras = pluginContext.getResources().getStringArray(R.array.camera_entries);
         klvTelemetry = new KlvTelemetry(atakContext, camera,
                 pluginContext.getString(R.string.app_name) + " " + cameras[camera].toLowerCase(),
@@ -712,6 +722,10 @@ public class StreamController implements ConnectChecker {
     private VideoSource createVideoSource(int camera) {
         if (camera == StreamSettings.CAMERA_USB) {
             return new UsbCameraSource();
+        }
+        if (camera == StreamSettings.CAMERA_NETWORK) {
+            StreamSettings s = activeSettings != null ? activeSettings : StreamSettings.load(atakContext);
+            return new NetworkRtspSource(atakContext, s.sourceUrl);
         }
         Camera2Source source = new Camera2Source(atakContext);
         // Not running yet, so this only flips which camera start() opens.
@@ -763,6 +777,30 @@ public class StreamController implements ConnectChecker {
         serverFeed.publish(entry, feedUid(), false);
     }
 
+    /**
+     * The path to announce for an SRT streamid, without the publisher's
+     * credentials: the announcement goes to the whole network. MediaMTX's
+     * "publish:path:user:pass" and the standard "#!::r=path,u=user,s=pass".
+     */
+    static String announcedPath(String streamId) {
+        String id;
+        try {
+            id = java.net.URLDecoder.decode(streamId, "UTF-8");
+        } catch (java.io.UnsupportedEncodingException | IllegalArgumentException e) {
+            id = streamId;
+        }
+        if (id.startsWith("#!::")) {
+            for (String item : id.substring(4).split(",")) {
+                if (item.startsWith("r=")) return item.substring(2);
+            }
+            return "";
+        }
+        if (!id.startsWith("publish:") && !id.startsWith("read:")) return id;
+        String rest = id.substring(id.indexOf(':') + 1);
+        int credentials = rest.indexOf(':');
+        return credentials < 0 ? rest : rest.substring(0, credentials);
+    }
+
     private ConnectionEntry buildConnectionEntry(StreamSettings settings) {
         return buildConnectionEntry(settings, pluginContext.getPackageName(), streamAlias());
     }
@@ -787,7 +825,7 @@ public class StreamController implements ConnectChecker {
                 int eq = pair.indexOf('=');
                 String key = eq >= 0 ? pair.substring(0, eq) : pair;
                 if ("streamid".equalsIgnoreCase(key) && eq >= 0) {
-                    path = pair.substring(eq + 1);
+                    path = announcedPath(pair.substring(eq + 1));
                     break;
                 }
             }
@@ -873,7 +911,10 @@ public class StreamController implements ConnectChecker {
                 cmc.addAdditionalDetail("__video", detail);
             }
             AtakBroadcast ab = AtakBroadcast.getInstance();
-            if (ab != null) {
+            // Without a fix this would only hurry a report at 0,0; ATAK reports
+            // by itself when it gets one.
+            if (ab != null && SelfPosition.isKnown(
+                    MapView.getMapView().getSelfMarker().getPoint())) {
                 ab.sendBroadcast(new Intent(ReportingRate.REPORT_LOCATION)
                         .putExtra("reason", "ICU NG streaming started"));
             }
@@ -1002,7 +1043,8 @@ public class StreamController implements ConnectChecker {
     // (UVC goes through USB host, not the camera service).
     private void reopenCamera() {
         if (!isStreaming() || activeSettings == null
-                || activeSettings.camera == StreamSettings.CAMERA_USB) return;
+                || activeSettings.camera == StreamSettings.CAMERA_USB
+                || activeSettings.camera == StreamSettings.CAMERA_NETWORK) return;
         Log.i(TAG, "ATAK en primer plano: reabriendo la camara");
         try {
             stream.changeVideoSource(createVideoSource(activeSettings.camera));

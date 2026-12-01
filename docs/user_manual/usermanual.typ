@@ -74,7 +74,7 @@ States:
 ][
 - *Camera preview* (also while streaming).
 - *Status* and active streamer (ICU NG Capture or the plugin).
-- *Camera*: back, front, or USB. Can be changed while streaming, without interruption.
+- *Camera*: back, front, USB, or *Network (RTSP)*. Can be changed while streaming, without interruption.
 - *Quality*: resolution, fps, bitrate, microphone, recording.
 - *Settings*: server connection and KLV.
 - *Stream / Stop*.
@@ -147,7 +147,7 @@ automatically resumes streaming once connected.
   the frame on the ground. Compatible viewers (including ATAK itself) display
   this over the video and on the map, and can drape the video on the map.
 - KLV is transmitted over RTSP/RTSPS. It is not sent over SRT.
-- With a *USB camera*, KLV is not sent: camera orientation is unknown.
+- With a *USB camera* or the *network source*, KLV is not sent: camera orientation is unknown.
 - *STANAG 4609*: the KLV carries the full MISB ST 0902 minimum metadata set, including the security marking (MISB ST 0102: classification and country), the mission ID and a stable identifier for the camera and the phone (MISB ST 1204), and every video frame carries its UTC time (MISB ST 0604), so receivers can match picture and telemetry.
 ]
 
@@ -172,6 +172,29 @@ by the video server) and fills in protocol, URL, and, for SRT, the passphrase:
 `srt://host:port?streamid=publish:path`
 
 A "view" QR code (`read:`) works too: ICU NG always publishes.
+]
+]
+
+#tak-slide[
+= Network source (RTSP)
+#toolbox.side-by-side(columns: (1fr, 1fr))[
+*Another device's video*
+
+Select _Network (RTSP)_ in the panel and type the address of an RTSP stream on
+the local network, for example the WiFi live view of FPV goggles:
+
+`rtsp://goggles.local:8554/hdzero`
+
+ICU NG plays that stream and streams it to your server like a camera: the video
+appears on your own marker and in the server's video list.
+][
+*Good to know*
+
+- Easiest setup: the device joins the phone's own hotspot. The phone reaches
+  it directly and keeps using mobile data for the server.
+- If the source is not there yet or drops, ICU NG retries every few seconds.
+- The plugin streams it itself, also with ICU NG Capture installed.
+- No KLV: the position shown is the operator's.
 ]
 ]
 
