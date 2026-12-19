@@ -102,7 +102,7 @@ PORTS REQUIRED
 _________________________________________________________________
 EQUIPMENT REQUIRED
 
-  Android device supported by ATAK-CIV 5.8, with a camera. Camera and
+  Android device supported by ATAK-CIV 5.9, with a camera. Camera and
   microphone permissions (ATAK's, or ICU NG Capture's when installed).
   Storage: the plugin only writes settings in ATAK's preferences. Local
   recording, when on, is done by the ICU NG Capture app (its private cache
