@@ -2,7 +2,7 @@
 
 # ATAK Plugin — ICU NG (Next Generation)
 
-[![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%2B-blue.svg)](https://tak.gov)
+[![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%20%7C%205.9-blue.svg)](https://tak.gov)
 [![Standards](https://img.shields.io/badge/Standards-MISB%20ST%200601%20%7C%20ST%200902%20%7C%20STANAG%204609-success.svg)](https://gwg.nga.mil/)
 [![Protocols](https://img.shields.io/badge/Protocols-RTSP%20%7C%20RTSPS%20%7C%20SRT-orange.svg)](#protocols-and-security)
 [![Release](https://img.shields.io/badge/Release-v1.2.6-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6)
@@ -54,17 +54,19 @@ Pre-built APKs are available under [GitHub Releases](https://github.com/carlosgt
 
 | Package | File | Description |
 | :--- | :--- | :--- |
-| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Native ATAK-CIV 5.8+ plugin package |
+| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.9** |
+| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.8** |
 | **Companion App** | [ICU-NG-Capture-1.2.5-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ICU-NG-Capture-1.2.5-release.apk) | Standalone background service for screen-off streaming |
 
 ### SHA-256 Checksums
 
 ```text
+704cdf40154e2a6b8bf2a41681463b43a27c0571adbbc59c644daf9d59fde53a  ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk
 fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk
 29f87f1c7474bd8cd921af046ec798d951873058401e22eb34edaa75ffe1343f  ICU-NG-Capture-1.2.5-release.apk
 ```
 
-> **ATAK 5.9:** this release is built for ATAK-CIV 5.8 and does not load on ATAK 5.9. The next version will also be published for ATAK 5.9.
+> Choose the file for your ATAK version: each one loads only in the version it is built for.
 
 ---
 
@@ -141,12 +143,12 @@ Bug reports, field experience and suggestions are very welcome. Please open an [
 ### Prerequisites
 * Java 17 (OpenJDK / Temurin)
 * Android SDK (API 34–36, Build Tools 34.0.0+)
-* ATAK-CIV SDK (5.8.0.7+)
+* ATAK-CIV SDK (5.8 / 5.9)
 
 ### Compilation
 1. Define your SDK location in `local.properties`:
    ```properties
-   sdk.path=/path/to/ATAK-CIV-5.8.0.7-SDK
+   sdk.path=/path/to/ATAK-CIV-5.9.0.3
    ```
 2. Build debug and release APKs:
    ```bash

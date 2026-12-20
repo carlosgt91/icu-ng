@@ -2,7 +2,7 @@
 
 # Plugin ATAK — ICU NG (Next Generation)
 
-[![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%2B-blue.svg)](https://tak.gov)
+[![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%20%7C%205.9-blue.svg)](https://tak.gov)
 [![Padrões](https://img.shields.io/badge/Padrões-MISB%20ST%200601%20%7C%20ST%200902%20%7C%20STANAG%204609-success.svg)](https://gwg.nga.mil/)
 [![Protocolos](https://img.shields.io/badge/Protocolos-RTSP%20%7C%20RTSPS%20%7C%20SRT-orange.svg)](#segurança-e-requisitos-ato)
 [![Versão](https://img.shields.io/badge/Versão-v1.2.6-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6)
@@ -54,17 +54,19 @@ Os ficheiros APK pré-compilados estão disponíveis em [GitHub Releases](https:
 
 | Pacote | Ficheiro | Descrição |
 | :--- | :--- | :--- |
-| **Plugin ATAK** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Pacote de plugin nativo para ATAK-CIV 5.8+ |
+| **Plugin ATAK** | [ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk) | Pacote de plugin nativo para **ATAK-CIV 5.9** |
+| **Plugin ATAK** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Pacote de plugin nativo para **ATAK-CIV 5.8** |
 | **App Acompanhante** | [ICU-NG-Capture-1.2.5-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ICU-NG-Capture-1.2.5-release.apk) | Serviço independente para transmissão com ecrã desligado |
 
 ### Checksums SHA-256
 
 ```text
+704cdf40154e2a6b8bf2a41681463b43a27c0571adbbc59c644daf9d59fde53a  ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk
 fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk
 29f87f1c7474bd8cd921af046ec798d951873058401e22eb34edaa75ffe1343f  ICU-NG-Capture-1.2.5-release.apk
 ```
 
-> **ATAK 5.9:** esta versão é compilada para o ATAK-CIV 5.8 e não carrega no ATAK 5.9. A próxima versão será publicada também para o ATAK 5.9.
+> Escolha o ficheiro da sua versão do ATAK: cada um só carrega na versão para a qual foi compilado.
 
 ---
 
@@ -140,12 +142,12 @@ Relatórios de erros, experiências no terreno e sugestões são muito bem-vindo
 ### Requisitos
 * Java 17 (OpenJDK / Temurin)
 * Android SDK (API 34–36, Build Tools 34.0.0+)
-* SDK do ATAK-CIV (5.8.0.7+)
+* SDK do ATAK-CIV (5.8 / 5.9)
 
 ### Compilação
 1. Defina o caminho do SDK em `local.properties`:
    ```properties
-   sdk.path=/caminho/para/ATAK-CIV-5.8.0.7-SDK
+   sdk.path=/caminho/para/ATAK-CIV-5.9.0.3
    ```
 2. Compile os APKs de depuração ou lançamento:
    ```bash

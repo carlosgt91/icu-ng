@@ -2,7 +2,7 @@
 
 # Плагін ATAK — ICU NG (Next Generation)
 
-[![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%2B-blue.svg)](https://tak.gov)
+[![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%20%7C%205.9-blue.svg)](https://tak.gov)
 [![Стандарти](https://img.shields.io/badge/Стандарти-MISB%20ST%200601%20%7C%20ST%200902%20%7C%20STANAG%204609-success.svg)](https://gwg.nga.mil/)
 [![Протоколи](https://img.shields.io/badge/Протоколи-RTSP%20%7C%20RTSPS%20%7C%20SRT-orange.svg)](#безпека-та-вимоги-ato)
 [![Версія](https://img.shields.io/badge/Версія-v1.2.6-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6)
@@ -54,17 +54,19 @@
 
 | Пакунок | Файл | Опис |
 | :--- | :--- | :--- |
-| **Плагін ATAK** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Нативний плагін для ATAK-CIV 5.8+ |
+| **Плагін ATAK** | [ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk) | Нативний плагін для **ATAK-CIV 5.9** |
+| **Плагін ATAK** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Нативний плагін для **ATAK-CIV 5.8** |
 | **Супутній додаток** | [ICU-NG-Capture-1.2.5-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ICU-NG-Capture-1.2.5-release.apk) | Автономна фонова служба для трансляції з вимкненим екраном |
 
 ### Контрольні суми SHA-256
 
 ```text
+704cdf40154e2a6b8bf2a41681463b43a27c0571adbbc59c644daf9d59fde53a  ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk
 fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk
 29f87f1c7474bd8cd921af046ec798d951873058401e22eb34edaa75ffe1343f  ICU-NG-Capture-1.2.5-release.apk
 ```
 
-> **ATAK 5.9:** цю версію зібрано для ATAK-CIV 5.8, в ATAK 5.9 вона не завантажується. Наступну версію буде випущено також для ATAK 5.9.
+> Виберіть файл для своєї версії ATAK: кожен завантажується лише в тій версії, для якої його зібрано.
 
 ---
 
@@ -140,12 +142,12 @@ fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-Ic
 ### Передумови
 * Java 17 (OpenJDK / Temurin)
 * Android SDK (API 34–36, Build Tools 34.0.0+)
-* SDK ATAK-CIV (5.8.0.7+)
+* SDK ATAK-CIV (5.8 / 5.9)
 
 ### Збірка
 1. Вкажіть шлях до SDK у `local.properties`:
    ```properties
-   sdk.path=/шлях/до/ATAK-CIV-5.8.0.7-SDK
+   sdk.path=/шлях/до/ATAK-CIV-5.9.0.3
    ```
 2. Зберіть debug або release APK:
    ```bash

@@ -23,10 +23,11 @@ next version exists. A resubmission is always a new version.
 | 1.2.4 | 102045080 | 2026-11-25 | Signed (2026-11-25), **not distributed** |
 | 1.2.5 | 102055080 | 2026-11-27 | Signed (2026-11-27) |
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
+| 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
 ## 1.2.6 — signed 2026-12-01
 
-Fortify: 4 results, all reviewed as false positives or required by a standard: a comment that mentions `user:password` (NetworkRtspSource), SHA-1 for name-based UUIDs (RFC 4122, KLV), HMAC-SHA1 and AES used as the AES-CM block primitive in SRTP (RFC 3711, rootencoder). This is the last release built for ATAK 5.8 only; the next one will also be published for ATAK 5.9.
+Fortify: 4 results, all reviewed as false positives or required by a standard: a comment that mentions `user:password` (NetworkRtspSource), SHA-1 for name-based UUIDs (RFC 4122, KLV), HMAC-SHA1 and AES used as the AES-CM block primitive in SRTP (RFC 3711, rootencoder). The same source, with only `ext.ATAK_VERSION` changed, was signed for ATAK 5.9 on 2026-12-19.
 
 - The camera cone now reaches the rest of the network. ATAK builds its own
   position report without the detail handlers, so the `<sensor>` cone was drawn
