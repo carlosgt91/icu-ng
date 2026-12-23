@@ -73,7 +73,7 @@ fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-Ic
 ## 🎯 Capacidades Principais
 
 ### 1. Interface Tática Sem Fricção
-* **Botão REC no mapa:** Toque para iniciar/parar com as predefinições guardadas. Pressão longa para abrir o painel de configurações rápidas; arraste para mover ao longo da margem do ecrã.
+* **Botão REC no mapa:** Toque para iniciar/parar com as predefinições guardadas. Pressão longa para abrir o painel de configurações rápidas; arraste para o colocar em qualquer ponto do mapa.
 * **Integração no Menu Radial:** Inicie e monitorize transmissões diretamente a partir do menu radial do próprio marcador.
 * **Configuração por Código QR:** Leitura instantânea de URLs de servidor, credenciais e chaves de encriptação SRT através da câmara.
 

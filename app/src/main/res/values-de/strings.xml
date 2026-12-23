@@ -48,6 +48,7 @@
     <string name="status_connecting">Wird verbunden…</string>
     <string name="status_retrying">Keine Verbindung, erneuter Versuch…</string>
     <string name="status_streaming">Streaming</string>
+    <string name="status_streaming_no_position">Streaming · keine Position: keine Telemetrie</string>
     <string name="status_disconnected">Getrennt</string>
     <string name="status_error_connection">Verbindungsfehler</string>
     <string name="status_error_auth">Authentifizierungsfehler</string>
@@ -67,4 +68,5 @@
     <string name="status_error_source_url">Fehler: Die Netzwerkquelle erfordert eine rtsp://-Adresse</string>
     <string name="source_url_hint">Netzwerkquelle: rtsp://brille:8554/hdzero</string>
     <string name="mode_network">Stream über Plugin · Netzwerkquelle</string>
+    <string name="status_preview_paused">Vorschau angehalten · Bild antippen</string>
 </resources>

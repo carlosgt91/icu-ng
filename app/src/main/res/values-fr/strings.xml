@@ -48,6 +48,7 @@
     <string name="status_connecting">Connexion…</string>
     <string name="status_retrying">Aucune connexion, nouvelle tentative…</string>
     <string name="status_streaming">En diffusion</string>
+    <string name="status_streaming_no_position">En diffusion · pas de position : aucune télémétrie</string>
     <string name="status_disconnected">Déconnecté</string>
     <string name="status_error_connection">Erreur de connexion</string>
     <string name="status_error_auth">Erreur d\'authentification</string>
@@ -68,4 +69,5 @@
     <string name="status_error_source_url">Erreur : la source réseau nécessite une adresse rtsp://</string>
     <string name="source_url_hint">Source réseau : rtsp://lunettes:8554/hdzero</string>
     <string name="mode_network">Diffusion via le plugin · source réseau</string>
+    <string name="status_preview_paused">Aperçu en pause · touchez l’image</string>
 </resources>

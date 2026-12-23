@@ -55,8 +55,8 @@ is turned off.
 ][
 - *Tap*: starts or stops streaming with the saved settings, without opening the panel.
 - *Press and release*: opens the panel.
-- *Press and drag*: moves the button up or down along the right
-  edge. The position is remembered.
+- *Press and drag*: moves the button anywhere on the map. The position is
+  remembered.
 
 States:
 - White ring: stopped.
@@ -72,7 +72,8 @@ States:
 #toolbox.side-by-side(columns: (5fr, 4fr))[
   #image("3.png", width: 100%)
 ][
-- *Camera preview* (also while streaming).
+- *Camera preview* (also while streaming). When not streaming it pauses after
+  one minute to save battery; tap the image to resume.
 - *Status* and active streamer (ICU NG Capture or the plugin).
 - *Camera*: back, front, USB, or *Network (RTSP)*. Can be changed while streaming, without interruption.
 - *Quality*: resolution, fps, bitrate, microphone, recording.

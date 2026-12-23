@@ -201,6 +201,11 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
         return cs + "-" + day.format(new java.util.Date(nowMs));
     }
 
+    /** False while there is no own position: no KLV is being sent. Main thread. */
+    boolean hasPosition() {
+        return snapshot != null;
+    }
+
     /** Set before start(). */
     public void setPointingListener(PointingListener listener) {
         this.pointingListener = listener;

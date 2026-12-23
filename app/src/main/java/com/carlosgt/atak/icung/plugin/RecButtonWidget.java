@@ -2,11 +2,13 @@ package com.carlosgt.atak.icung.plugin;
 
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.PointF;
 import android.os.Handler;
 import android.os.Looper;
 import android.preference.PreferenceManager;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
+import android.view.View;
 import android.widget.Toast;
 
 import com.atakmap.android.maps.MapView;
@@ -20,7 +22,9 @@ import com.atakmap.coremap.maps.assets.Icon;
  * Red REC button floating on the map, so a stream can be started and
  * stopped without opening the pane. Tap toggles the stream with the
  * persisted settings; long press opens the pane, and long press then
- * drag moves the button up or down the right edge (remembered). While
+ * drag moves the button anywhere on the map (remembered). Until moved it
+ * sits in ATAK's right-edge column; once moved it floats on its own, so
+ * it neither pushes nor is pushed by other plugins' buttons. While
  * live, the ring turns red and the dot blinks, like a camera's REC light.
  */
 public class RecButtonWidget extends MarkerIconWidget implements
@@ -33,7 +37,9 @@ public class RecButtonWidget extends MarkerIconWidget implements
     private static final float RIGHT_MARGIN_DP = 16f;
     // Finger travel after the long press that makes it a drag, not a tap.
     private static final float DRAG_SLOP_DP = 8f;
-    private static final String KEY_OFFSET = "icung.rec_offset_dp";
+    // Centre of the button as a fraction of the map view; absent = docked.
+    private static final String KEY_X = "icung.rec_x";
+    private static final String KEY_Y = "icung.rec_y";
 
     private final MapView mapView;
     private final StreamController controller;
@@ -52,12 +58,21 @@ public class RecButtonWidget extends MarkerIconWidget implements
 
     private final SharedPreferences prefs;
     private final float density;
-    /** dp below (+) or above (-) the button's default place */
-    private float offsetDp;
+    private final RootLayoutWidget root;
+    /** centre as a fraction of the map view, -1 while docked */
+    private float posX;
+    private float posY;
+    private boolean floating;
+    private float pressRawX;
     private float pressRawY;
-    private float pressOffsetDp;
+    private float pressCentreX;
+    private float pressCentreY;
     private boolean longPressed;
     private boolean dragging;
+
+    // Rotation and side panes resize the map view: keep the same fraction.
+    private final View.OnLayoutChangeListener onMapResize =
+            (v, l, t, r, b, ol, ot, or, ob) -> place();
 
     private final Runnable blinkTick = new Runnable() {
         @Override
@@ -78,13 +93,14 @@ public class RecButtonWidget extends MarkerIconWidget implements
         density = mapView.getContext().getResources().getDisplayMetrics().density;
         sizePx = (int) (SIZE_DP * density);
         prefs = PreferenceManager.getDefaultSharedPreferences(mapView.getContext());
-        offsetDp = prefs.getFloat(KEY_OFFSET, 0f);
+        posX = prefs.getFloat(KEY_X, -1f);
+        posY = prefs.getFloat(KEY_Y, -1f);
         iconIdle = RecIcons.button(sizePx, RecIcons.COLOR_IDLE, false, 255);
         iconConnecting = RecIcons.button(sizePx, RecIcons.COLOR_CONNECTING, false, 255);
         iconLiveOn = RecIcons.button(sizePx, RecIcons.COLOR_LIVE, RecIcons.COLOR_LIVE, false, 255);
         iconLiveOff = RecIcons.button(sizePx, RecIcons.COLOR_LIVE, RecIcons.COLOR_LIVE, false, 0);
 
-        RootLayoutWidget root = (RootLayoutWidget) mapView.getComponentExtra("rootLayoutWidget");
+        root = (RootLayoutWidget) mapView.getComponentExtra("rootLayoutWidget");
         layout = root.getLayout(RootLayoutWidget.RIGHT_EDGE)
                 .getOrCreateLayout("RE_V/IcuNg_V/IcuNg_H");
         setMargins(0f, 0f, RIGHT_MARGIN_DP, 0f);
@@ -97,43 +113,26 @@ public class RecButtonWidget extends MarkerIconWidget implements
         addOnUnpressListener(this);
     }
 
-    // The right-edge column is centred vertically and grows around its
-    // contents, so a margin moves the button by half of it - and, measured
-    // on ATAK 5.8, away from the side it is on: a bottom margin moves it
-    // down. Margins are in pixels.
-    //
-    private void applyOffset() {
-        applyOffset(0f);
-    }
-
-    // At start the margin is only set after ATAK has settled its widget
-    // layout: one set as the button is added - or soon after - is kept but
-    // never laid out, and spoils the later ones too (measured on 5.8: no
-    // early set and one at 2 s works every time). Set twice in case ATAK
-    // is slower, a sub-pixel apart: setting the margins it already has is
-    // a no-op.
-    private void applyOffset(float nudgePx) {
-        float shift = 2f * offsetDp * density;
-        setMargins(0f, Math.max(0f, -shift) + nudgePx, RIGHT_MARGIN_DP,
-                Math.max(0f, shift) + nudgePx);
-    }
-
-    // Startup re-applies: see applyOffset().
-    private static final long[] SETTLE_MS = { 2000, 5000 };
-
-    // Keeps the whole button on screen.
-    private float clampOffset(float dp) {
-        float half = mapView.getHeight() / density / 2f - SIZE_DP;
-        if (half <= 0) return 0f;
-        return Math.max(-half, Math.min(half, dp));
+    // Moves the button to (posX, posY), leaving the column the first time.
+    private void place() {
+        if (posX < 0 || mapView.getWidth() == 0) return;
+        float w = getWidth();
+        float h = getHeight();
+        if (!floating) {
+            layout.removeWidget(this);
+            setMargins(0f, 0f, 0f, 0f);
+            root.addWidget(this);
+            floating = true;
+        }
+        float x = Math.max(0f, Math.min(mapView.getWidth() - w, posX * mapView.getWidth() - w / 2f));
+        float y = Math.max(0f, Math.min(mapView.getHeight() - h, posY * mapView.getHeight() - h / 2f));
+        setPoint(x, y);
     }
 
     public void show() {
         layout.addWidget(this);
-        for (int i = 0; i < SETTLE_MS.length; i++) {
-            final float nudge = 0.01f * (i + 1);
-            mainHandler.postDelayed(() -> applyOffset(nudge), SETTLE_MS[i]);
-        }
+        mapView.addOnLayoutChangeListener(onMapResize);
+        place();
         controller.addListener(this);
     }
 
@@ -145,13 +144,19 @@ public class RecButtonWidget extends MarkerIconWidget implements
         removeOnPressListener(this);
         removeOnMoveListener(this);
         removeOnUnpressListener(this);
-        layout.removeWidget(this);
+        mapView.removeOnLayoutChangeListener(onMapResize);
+        if (floating) root.removeWidget(this);
+        else layout.removeWidget(this);
     }
 
     @Override
     public void onMapWidgetPress(MapWidget widget, MotionEvent event) {
+        pressRawX = event.getRawX();
         pressRawY = event.getRawY();
-        pressOffsetDp = offsetDp;
+        // Where it is now, in the root layout's own coordinates.
+        PointF at = floating ? new PointF(getPointX(), getPointY()) : getAbsolutePosition();
+        pressCentreX = at.x + getWidth() / 2f;
+        pressCentreY = at.y + getHeight() / 2f;
         longPressed = false;
         dragging = false;
     }
@@ -173,11 +178,13 @@ public class RecButtonWidget extends MarkerIconWidget implements
     @Override
     public boolean onMapWidgetMove(MapWidget widget, MotionEvent event) {
         if (!longPressed) return false;
-        float dyDp = (event.getRawY() - pressRawY) / density;
-        if (!dragging && Math.abs(dyDp) < DRAG_SLOP_DP) return true;
+        float dx = event.getRawX() - pressRawX;
+        float dy = event.getRawY() - pressRawY;
+        if (!dragging && Math.hypot(dx, dy) < DRAG_SLOP_DP * density) return true;
         dragging = true;
-        offsetDp = clampOffset(pressOffsetDp + dyDp);
-        applyOffset();
+        posX = Math.max(0f, Math.min(1f, (pressCentreX + dx) / mapView.getWidth()));
+        posY = Math.max(0f, Math.min(1f, (pressCentreY + dy) / mapView.getHeight()));
+        place();
         return true;
     }
 
@@ -185,7 +192,7 @@ public class RecButtonWidget extends MarkerIconWidget implements
     public void onMapWidgetUnpress(MapWidget widget, MotionEvent event) {
         if (!longPressed) return;
         if (dragging) {
-            prefs.edit().putFloat(KEY_OFFSET, offsetDp).apply();
+            prefs.edit().putFloat(KEY_X, posX).putFloat(KEY_Y, posY).apply();
         } else {
             mainHandler.post(openPane);
         }

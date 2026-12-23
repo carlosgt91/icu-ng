@@ -51,6 +51,7 @@
     <string name="status_connecting">Connecting…</string>
     <string name="status_retrying">No connection, retrying…</string>
     <string name="status_streaming">Streaming</string>
+    <string name="status_streaming_no_position">Streaming · no position: no telemetry</string>
     <string name="status_disconnected">Disconnected</string>
     <string name="status_error_connection">Connection error</string>
     <string name="status_error_auth">Authentication error</string>
@@ -71,4 +72,5 @@
     <string name="status_error_source_url">Error: the network source needs an rtsp:// address</string>
     <string name="source_url_hint">Network source: rtsp://goggles:8554/hdzero</string>
     <string name="mode_network">Streaming via plugin · network source</string>
+    <string name="status_preview_paused">Preview paused · tap the image</string>
 </resources>

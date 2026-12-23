@@ -111,6 +111,7 @@ public class StreamController implements ConnectChecker {
     private MicrophoneSource microphone;
     private BitrateAdapter bitrateAdapter;
     private volatile boolean adaptiveBitrate;
+    private boolean previewPaused;
     private SurfaceView previewSurface;
     private State state = State.IDLE;
     private String stateMessage;
@@ -225,6 +226,7 @@ public class StreamController implements ConnectChecker {
     /** Starts streaming with the persisted settings. Must be called on the main thread. */
     public void start() {
         if (isStreaming()) return;
+        resumePreview();
 
         StreamSettings settings = StreamSettings.load(atakContext);
         Integer error = settings.validate();
@@ -365,7 +367,7 @@ public class StreamController implements ConnectChecker {
     // The idle preview, back here once the app has let go of the camera.
     private void reattachLocalPreview() {
         SurfaceView v = previewSurface;
-        if (v == null || isStreaming() || awaitingRemoteRelease || stream != null
+        if (v == null || previewPaused || isStreaming() || awaitingRemoteRelease || stream != null
                 || !v.getHolder().getSurface().isValid()) return;
         attachPreview(v);
     }
@@ -475,6 +477,7 @@ public class StreamController implements ConnectChecker {
      * the pane opens.
      */
     public void attachPreview(SurfaceView surfaceView) {
+        previewPaused = false;
         if (remoteLive || awaitingRemoteRelease) {
             // The app owns the camera: it draws into this surface.
             previewSurface = surfaceView;
@@ -482,6 +485,9 @@ public class StreamController implements ConnectChecker {
             return;
         }
         if (stream == null) {
+            // Or ensureStream() would open the camera on it, only for the
+            // lines below to close and open it again.
+            previewSurface = null;
             StreamSettings s = StreamSettings.load(atakContext);
             ensureStream(s.protocol == StreamSettings.PROTOCOL_SRT, s);
         }
@@ -512,12 +518,34 @@ public class StreamController implements ConnectChecker {
     }
 
     /**
+     * Releases the camera while nothing is streaming, keeping the surface so
+     * {@link #resumePreview()} can bring the image back.
+     *
+     * @return false if there was nothing to pause
+     */
+    public boolean pausePreview() {
+        if (previewSurface == null || stream == null || isStreaming()
+                || remoteLive || awaitingRemoteRelease) return false;
+        releaseLocalCamera();
+        previewPaused = true;
+        return true;
+    }
+
+    public void resumePreview() {
+        if (previewPaused && previewSurface != null
+                && previewSurface.getHolder().getSurface().isValid()) {
+            attachPreview(previewSurface);
+        }
+    }
+
+    /**
      * Detaches the pane's preview. If nothing is streaming, the camera is
      * released entirely - holding it open with no preview and no stream
      * would only drain battery and block other camera users.
      */
     public void detachPreview(SurfaceView surfaceView) {
         if (previewSurface != surfaceView) return;
+        previewPaused = false;
         // Returns once the app no longer draws into it, so the surface may
         // then be destroyed.
         if (captureLink != null) captureLink.setPreview(null, 0, 0);
@@ -710,6 +738,11 @@ public class StreamController implements ConnectChecker {
         klvTelemetry.setPointingListener(sensorFovController);
         if (remoteLive) klvTelemetry.start(captureLink::sendKlv);
         else klvTelemetry.start();
+    }
+
+    /** KLV is wanted and running, but there is no position to put in it. */
+    boolean isKlvWaitingForPosition() {
+        return klvTelemetry != null && !klvTelemetry.hasPosition();
     }
 
     private void stopKlv() {

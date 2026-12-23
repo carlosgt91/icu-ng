@@ -73,7 +73,7 @@ fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-Ic
 ## 🎯 Fonctionnalités Clés
 
 ### 1. Interface Tactique Épurée
-* **Bouton REC sur la carte :** Appui simple pour démarrer/arrêter avec les préréglages. Appui long pour ouvrir le panneau de réglages rapides ; glisser pour repositionner le long du bord de l'écran.
+* **Bouton REC sur la carte :** Appui simple pour démarrer/arrêter avec les préréglages. Appui long pour ouvrir le panneau de réglages rapides ; glisser pour le placer n'importe où sur la carte.
 * **Intégration au Menu Radial :** Démarrez et contrôlez les flux directement depuis le menu radial de votre propre marqueur.
 * **Configuration par Code QR :** Lecture instantanée des URL de serveur, identifiants et clés de chiffrement SRT via la caméra.
 

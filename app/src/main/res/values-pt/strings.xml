@@ -48,6 +48,7 @@
     <string name="status_connecting">A ligar…</string>
     <string name="status_retrying">Sem ligação, a tentar novamente…</string>
     <string name="status_streaming">A transmitir</string>
+    <string name="status_streaming_no_position">A transmitir · sem posição: sem telemetria</string>
     <string name="status_disconnected">Desligado</string>
     <string name="status_error_connection">Erro de ligação</string>
     <string name="status_error_auth">Erro de autenticação</string>
@@ -68,4 +69,5 @@
     <string name="status_error_source_url">Erro: a fonte de rede necessita de um endereço rtsp://</string>
     <string name="source_url_hint">Fonte de rede: rtsp://óculos:8554/hdzero</string>
     <string name="mode_network">Transmissão via plugin · fonte de rede</string>
+    <string name="status_preview_paused">Pré-visualização em pausa · toque na imagem</string>
 </resources>

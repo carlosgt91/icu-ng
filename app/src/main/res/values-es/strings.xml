@@ -48,6 +48,7 @@
     <string name="status_connecting">Conectando…</string>
     <string name="status_retrying">Sin conexión, reintentando…</string>
     <string name="status_streaming">Emitiendo</string>
+    <string name="status_streaming_no_position">Emitiendo · sin posición: no se envía telemetría</string>
     <string name="status_disconnected">Desconectado</string>
     <string name="status_error_connection">Error de conexión</string>
     <string name="status_error_auth">Error de autenticación</string>
@@ -68,4 +69,5 @@
     <string name="status_error_source_url">Error: la fuente de red necesita una dirección rtsp://</string>
     <string name="source_url_hint">Fuente de red: rtsp://gafas:8554/hdzero</string>
     <string name="mode_network">Emite el plugin · fuente de red</string>
+    <string name="status_preview_paused">Vista previa en pausa · toca la imagen</string>
 </resources>

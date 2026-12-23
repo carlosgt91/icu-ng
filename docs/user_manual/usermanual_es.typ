@@ -55,8 +55,8 @@ pantalla.
 ][
 - *Toque*: empieza o para la emisión con los ajustes guardados, sin abrir el panel.
 - *Mantener pulsado y soltar*: abre el panel.
-- *Mantener pulsado y arrastrar*: mueve el botón arriba o abajo por el borde
-  derecho. La posición se recuerda.
+- *Mantener pulsado y arrastrar*: mueve el botón a cualquier punto del mapa.
+  La posición se recuerda.
 
 Estados:
 - Anillo blanco: detenido.
@@ -72,7 +72,8 @@ Estados:
 #toolbox.side-by-side(columns: (5fr, 4fr))[
   #image("3.png", width: 100%)
 ][
-- *Vista previa* de la cámara (también mientras emite).
+- *Vista previa* de la cámara (también mientras emite). Sin emitir, se pausa al
+  minuto para ahorrar batería; toca la imagen para reanudarla.
 - *Estado* y quién emite (ICU NG Capture o el plugin).
 - *Cámara*: trasera, frontal, USB o *Red (RTSP)*. Se puede cambiar emitiendo, sin cortar.
 - *Calidad*: resolución, fps, bitrate, micrófono, grabación.

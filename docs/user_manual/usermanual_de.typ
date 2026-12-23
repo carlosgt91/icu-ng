@@ -55,8 +55,8 @@ des Bildschirms.
 ][
 - *Tippen*: Startet oder stoppt den Stream mit den gespeicherten Einstellungen, ohne das Bedienfeld zu öffnen.
 - *Gedrückt halten und loslassen*: Öffnet das Bedienfeld.
-- *Gedrückt halten und ziehen*: Verschiebt die Schaltfläche entlang des rechten Randes
-  nach oben oder unten. Die Position wird gespeichert.
+- *Gedrückt halten und ziehen*: Verschiebt die Schaltfläche an eine beliebige
+  Stelle der Karte. Die Position wird gespeichert.
 
 Status:
 - Weißer Ring: Gestoppt.
@@ -72,7 +72,8 @@ Status:
 #toolbox.side-by-side(columns: (5fr, 4fr))[
   #image("3.png", width: 100%)
 ][
-- *Kameravorschau* (auch während des Streamings).
+- *Kameravorschau* (auch während des Streamings). Ohne Stream pausiert sie nach
+  einer Minute; Bild antippen, um fortzufahren.
 - *Status* und wer streamt (ICU NG Capture oder das Plugin).
 - *Kamera*: Rückkamera, Frontkamera, USB oder *Netzwerk (RTSP)*. Kann während des Streamings ohne Unterbrechung gewechselt werden.
 - *Qualität*: Auflösung, fps, Bitrate, Mikrofon, Aufnahme.

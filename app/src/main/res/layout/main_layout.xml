@@ -50,7 +50,8 @@
 
             <Spinner
                 android:id="@+id/camera_spinner"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 style="@style/IcuNgSpinner" />
 
@@ -69,12 +70,6 @@
                 android:layout_marginStart="8dp"
                 android:text="@string/settings_button"
                 style="@style/IcuNgButton.Secondary" />
-
-            <!-- Pushes Start/Stop to the right edge. -->
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
 
             <Button
                 android:id="@+id/stream_toggle_button"

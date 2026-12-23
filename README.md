@@ -73,7 +73,7 @@ fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-Ic
 ## 🎯 Key Capabilities
 
 ### 1. Zero-Friction Tactical UI
-* **On-Map REC Button:** Tap to start/stop broadcasting using saved presets. Long-press to open the quick settings overlay; drag to reposition along the screen edge.
+* **On-Map REC Button:** Tap to start/stop broadcasting using saved presets. Long-press to open the quick settings overlay; drag to move it anywhere on the map.
 * **Radial Menu Integration:** Start and monitor live streams directly from the operator's self-marker radial menu.
 * **QR Code Configuration:** Instantly provision stream URLs, credentials, and SRT passphrases via camera QR scans.
 

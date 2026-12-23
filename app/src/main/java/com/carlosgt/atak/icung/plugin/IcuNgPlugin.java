@@ -280,8 +280,23 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         statusText.setTextColor(ContextCompat.getColor(pluginContext, colorRes));
     }
 
+    private static final long KLV_CHECK_MS = 2000;
+
+    private final Runnable klvStatusCheck = new Runnable() {
+        @Override
+        public void run() {
+            if (statusText == null || !streamController.isStreaming()) return;
+            boolean waiting = streamController.isKlvWaitingForPosition();
+            setStatus(pluginContext.getString(waiting
+                            ? R.string.status_streaming_no_position : R.string.status_streaming),
+                    waiting ? R.color.status_connecting : R.color.status_streaming);
+            statusText.postDelayed(this, KLV_CHECK_MS);
+        }
+    };
+
     @Override
     public void onStreamStateChanged(StreamController.State state, String message) {
+        if (statusText != null) statusText.removeCallbacks(klvStatusCheck);
         switch (state) {
             case CONNECTING:
                 setStatus(message != null ? message
@@ -291,6 +306,9 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
             case STREAMING:
                 setStatus(pluginContext.getString(R.string.status_streaming),
                         R.color.status_streaming);
+                // Telemetry starts on the next tick and position can come or
+                // go at any time: keep looking while live.
+                if (statusText != null) statusText.postDelayed(klvStatusCheck, KLV_CHECK_MS);
                 break;
             case ERROR:
                 setStatus(message, R.color.status_error);
@@ -302,6 +320,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         }
         boolean live = state == StreamController.State.STREAMING
                 || state == StreamController.State.CONNECTING;
+        if (!live) armPreviewTimeout();
         // Settings imported while live: the pane shows them once stopped,
         // before any edit there could write the old ones back.
         if (!live && settings != null && urlInput != null && atakPrefs != null) {
@@ -594,6 +613,22 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         bitrateSpinner = null;
     }
 
+    private static final long PREVIEW_IDLE_MS = 60_000L;
+
+    private final Runnable pausePreview = () -> {
+        if (streamController != null && streamController.pausePreview()) {
+            setStatus(pluginContext.getString(R.string.status_preview_paused),
+                    R.color.status_neutral);
+        }
+    };
+
+    // (Re)starts the countdown; while live it simply finds nothing to pause.
+    private void armPreviewTimeout() {
+        if (previewView == null) return;
+        previewView.removeCallbacks(pausePreview);
+        previewView.postDelayed(pausePreview, PREVIEW_IDLE_MS);
+    }
+
     private void showPane() {
         // instantiate the plugin view if necessary
         if (templatePane == null) {
@@ -776,10 +811,20 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
             // startPreview() can touch it - Android creates it asynchronously
             // on a later layout pass, not when the view is inflated.
             final SurfaceView surface = previewView;
+            // An idle preview keeps the camera and a good share of a core
+            // busy: it stops after a while, a tap brings it back.
+            surface.setOnClickListener(v -> {
+                streamController.resumePreview();
+                if (!streamController.isStreaming()) {
+                    setStatus(pluginContext.getString(R.string.status_idle), R.color.status_neutral);
+                }
+                armPreviewTimeout();
+            });
             previewView.getHolder().addCallback(new SurfaceHolder.Callback() {
                 @Override
                 public void surfaceCreated(SurfaceHolder holder) {
                     streamController.attachPreview(surface);
+                    armPreviewTimeout();
                 }
 
                 @Override

@@ -73,7 +73,7 @@ fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-Ic
 ## 🎯 Hauptfunktionen
 
 ### 1. Nahtlose taktische Benutzeroberfläche
-* **REC-Taste auf der Karte:** Antippen zum Starten/Stoppen mit gespeicherten Voreinstellungen. Langes Drücken öffnet das Schnelleinstellungsfeld; Ziehen verschiebt es am Bildschirmrand.
+* **REC-Taste auf der Karte:** Antippen zum Starten/Stoppen mit gespeicherten Voreinstellungen. Langes Drücken öffnet das Schnelleinstellungsfeld; Ziehen verschiebt sie frei auf der Karte.
 * **Radialmenü-Integration:** Starten und Überwachen von Live-Streams direkt aus dem Radialmenü des eigenen Kartenmarkers.
 * **QR-Code-Konfiguration:** Sofortiges Einlesen von Server-URLs, Zugangsdaten und SRT-Passphrasen über die Kamera.
 

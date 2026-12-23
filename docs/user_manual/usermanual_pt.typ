@@ -55,8 +55,8 @@ ecrã.
 ][
 - *Toque*: inicia ou para a transmissão com as definições guardadas, sem abrir o painel.
 - *Manter premido e soltar*: abre o painel.
-- *Manter premido e arrastar*: desloca o botão para cima ou para baixo ao longo da margem
-  direita. A posição é memorizada.
+- *Manter premido e arrastar*: desloca o botão para qualquer ponto do mapa. A
+  posição é memorizada.
 
 Estados:
 - Anel branco: parado.
@@ -72,7 +72,8 @@ Estados:
 #toolbox.side-by-side(columns: (5fr, 4fr))[
   #image("3.png", width: 100%)
 ][
-- *Pré-visualização* da câmara (também durante a transmissão).
+- *Pré-visualização* da câmara (também durante a transmissão). Sem transmitir,
+  pausa ao fim de um minuto; toque na imagem para retomar.
 - *Estado* e componente emissor (ICU NG Capture ou o plugin).
 - *Câmara*: traseira, frontal, USB ou *Rede (RTSP)*. Pode ser alterada durante a transmissão, sem cortes.
 - *Qualidade*: resolução, fps, taxa de bits, microfone, gravação.

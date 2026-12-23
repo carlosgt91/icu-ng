@@ -55,8 +55,8 @@ s'éteint.
 ][
 - *Appui simple* : démarre ou arrête la diffusion avec les paramètres enregistrés, sans ouvrir le panneau.
 - *Appui long et relâchement* : ouvre le panneau.
-- *Appui long et glissement* : déplace le bouton vers le haut ou le bas le long du bord
-  droit. La position est mémorisée.
+- *Appui long et glissement* : déplace le bouton n’importe où sur la carte. La
+  position est mémorisée.
 
 États :
 - Anneau blanc : arrêté.
@@ -72,7 +72,8 @@ s'éteint.
 #toolbox.side-by-side(columns: (5fr, 4fr))[
   #image("3.png", width: 100%)
 ][
-- *Aperçu* de la caméra (également pendant la diffusion).
+- *Aperçu* de la caméra (également pendant la diffusion). Sans diffusion, il se
+  met en pause après une minute ; touchez l’image pour le reprendre.
 - *État* et qui diffuse (ICU NG Capture ou le plugin).
 - *Caméra* : arrière, avant, USB ou *Réseau (RTSP)*. Peut être changée en cours de diffusion, sans coupure.
 - *Qualité* : résolution, fps, débit, microphone, enregistrement.
