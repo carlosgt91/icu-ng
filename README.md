@@ -56,14 +56,15 @@ Pre-built APKs are available under [GitHub Releases](https://github.com/carlosgt
 | :--- | :--- | :--- |
 | **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.8--5.9.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.8/ATAK-Plugin-IcuNg-1.2.8--5.9.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.9** |
 | **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.8** |
-| **Companion App** | [ICU-NG-Capture-1.2.5-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ICU-NG-Capture-1.2.5-release.apk) | Standalone background service for screen-off streaming |
+| **Companion App** | [ICU-NG-Capture-1.2.8-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.8/ICU-NG-Capture-1.2.8-release.apk) | Standalone background service for screen-off streaming |
+| **User guide (PDF)** | [EN](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.8/ICU-NG-1.2.8-guide_en.pdf) · [ES](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.8/ICU-NG-1.2.8-guide_es.pdf) · [DE](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.8/ICU-NG-1.2.8-guide_de.pdf) · [FR](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.8/ICU-NG-1.2.8-guide_fr.pdf) · [PT](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.8/ICU-NG-1.2.8-guide_pt.pdf) · [UK](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.8/ICU-NG-1.2.8-guide_uk.pdf) | The same manual the plugin carries |
 
 ### SHA-256 Checksums
 
 ```text
 8f69fdb3856be7ece8fbb8359f24a16405621d0b18d4cb1b15bedcf200622ab2  ATAK-Plugin-IcuNg-1.2.8--5.9.0-civ-release.apk
 fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk
-29f87f1c7474bd8cd921af046ec798d951873058401e22eb34edaa75ffe1343f  ICU-NG-Capture-1.2.5-release.apk
+2baea74866185e4436d53493563c6946b1ba372b30eaa56752ee8107789e7da3  ICU-NG-Capture-1.2.8-release.apk
 ```
 
 > Choose the file for your ATAK version: each one loads only in the version it is built for.
