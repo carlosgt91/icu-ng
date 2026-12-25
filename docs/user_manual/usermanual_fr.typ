@@ -161,6 +161,8 @@ reprend automatiquement la diffusion dès le rétablissement de la connexion.
 Branchez la caméra, choisissez _USB_ dans le panneau et diffusez. La première fois, Android demande
 l'autorisation pour qu'ICU NG Capture utilise cette caméra. Si elle est connectée après avoir commencé,
 l'image apparaît d'elle-même dès le branchement.
+
+Avec *Diffuser au branchement d'une caméra USB* (Préférences des outils → ICU NG, désactivé par défaut), brancher la caméra lance la diffusion.
 ][
 *QR du serveur*
 

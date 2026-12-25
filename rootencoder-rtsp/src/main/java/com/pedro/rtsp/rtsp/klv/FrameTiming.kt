@@ -27,6 +27,11 @@ object FrameTiming {
   @Volatile
   var precisionTimeStamps = false
 
+  /** Set while only the connection is redone: the encoder keeps running. */
+  @JvmStatic
+  @Volatile
+  var keepVideoInfo = false
+
   // ST 0604 user_data_unregistered UUID: "MISPmicrosectime"
   private val MISP_TIME_UUID = "MISPmicrosectime".toByteArray(Charsets.US_ASCII)
   // ST 0603 time status: lock to a time reference unknown (a phone's

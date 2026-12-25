@@ -160,6 +160,8 @@ automatically resumes streaming once connected.
 Connect the camera, select _USB_ in the panel, and stream. The first time, Android requests
 permission for ICU NG Capture to use that camera. If connected after starting,
 the image appears automatically upon plugging it in.
+
+With *Stream when a USB camera is plugged in* (Tool Preferences → ICU NG, off by default), plugging the camera in starts the stream.
 ][
 *Server QR code*
 

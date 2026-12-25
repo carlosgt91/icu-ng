@@ -347,9 +347,9 @@ public class StreamController implements ConnectChecker {
             unlistFromServer(connectionEntry);
             connectionEntry = null;
         }
+        sensorFovController.refresh(false);
         clearCotDetail();
         activeSettings = null;
-        sensorFovController.refresh(false);
     }
 
     private void sendPreviewToApp() {
@@ -786,10 +786,10 @@ public class StreamController implements ConnectChecker {
             unlistFromServer(connectionEntry);
             connectionEntry = null;
         }
+        sensorFovController.refresh(false);
         clearCotDetail();
         activeSettings = null;
         stopKlv();
-        sensorFovController.refresh(false);
         // Nothing left to show the camera for.
         if (stream != null && previewSurface == null) releaseStream();
     }

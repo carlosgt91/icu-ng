@@ -4,6 +4,8 @@
     <string name="app_desc">Заміна TAK ICU: трансляція з камери з аудіо, оголошена на карті через CoT.</string>
 
     <string name="prefs_summary">Посібник користувача</string>
+    <string name="usb_autostart_title">Транслювати після підключення USB-камери</string>
+    <string name="usb_autostart_summary">Трансляція починається, щойно камеру підключено. Типово вимкнено.</string>
     <string name="manual_title">Посібник користувача</string>
     <string name="manual_summary">Як транслювати, застосунок ICU NG Capture, якість та KLV</string>
 

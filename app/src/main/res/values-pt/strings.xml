@@ -4,6 +4,8 @@
     <string name="app_desc">Substituto do TAK ICU: transmissão de câmara com áudio, anunciada no mapa via CoT.</string>
 
     <string name="prefs_summary">Manual do utilizador</string>
+    <string name="usb_autostart_title">Transmitir ao ligar uma câmara USB</string>
+    <string name="usb_autostart_summary">Começa a transmitir assim que a câmara é ligada. Desativado por predefinição.</string>
     <string name="manual_title">Manual do utilizador</string>
     <string name="manual_summary">Como transmitir, a aplicação ICU NG Capture, qualidade e KLV</string>
 

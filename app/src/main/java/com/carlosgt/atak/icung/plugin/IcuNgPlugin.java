@@ -1,5 +1,7 @@
 package com.carlosgt.atak.icung.plugin;
 
+import android.hardware.usb.UsbManager;
+import android.content.IntentFilter;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
@@ -103,6 +105,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
     SelfVideoDetailHandler videoDetailHandler;
     SelfSensorFovController sensorFovController;
     StreamController streamController;
+    private UsbAutoStart usbAutoStart;
     RecButtonWidget recButton;
     SelfMarkerRadialMenu radialMenu;
 
@@ -173,6 +176,10 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         atakPrefs = PreferenceManager.getDefaultSharedPreferences(atakContext);
         lastSeenSettings = StreamSettings.load(atakPrefs);
         atakPrefs.registerOnSharedPreferenceChangeListener(prefListener);
+
+        usbAutoStart = new UsbAutoStart(atakContext, streamController);
+        atakContext.registerReceiver(usbAutoStart,
+                new IntentFilter(UsbManager.ACTION_USB_DEVICE_ATTACHED));
     }
 
     private void onSettingsChangedOutside() {
@@ -256,6 +263,10 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         }
         if (recButton != null) {
             recButton.dispose();
+        }
+        if (usbAutoStart != null) {
+            atakContext.unregisterReceiver(usbAutoStart);
+            usbAutoStart = null;
         }
         if (streamController != null) {
             streamController.dispose();

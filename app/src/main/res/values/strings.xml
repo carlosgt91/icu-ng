@@ -6,6 +6,8 @@
     <string name="app_desc">TAK ICU replacement: camera streaming with audio, announced on the map via CoT.</string>
 
     <string name="prefs_summary">User manual</string>
+    <string name="usb_autostart_title">Stream when a USB camera is plugged in</string>
+    <string name="usb_autostart_summary">Starts streaming by itself as soon as the camera is connected. Off by default.</string>
     <string name="manual_title">User manual</string>
     <string name="manual_summary">How to stream, the ICU NG Capture app, quality, and KLV</string>
 

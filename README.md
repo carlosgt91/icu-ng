@@ -5,7 +5,7 @@
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%20%7C%205.9-blue.svg)](https://tak.gov)
 [![Standards](https://img.shields.io/badge/Standards-MISB%20ST%200601%20%7C%20ST%200902%20%7C%20STANAG%204609-success.svg)](https://gwg.nga.mil/)
 [![Protocols](https://img.shields.io/badge/Protocols-RTSP%20%7C%20RTSPS%20%7C%20SRT-orange.svg)](#protocols-and-security)
-[![Release](https://img.shields.io/badge/Release-v1.2.6-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6)
+[![Release](https://img.shields.io/badge/Release-v1.2.8-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.8)
 [![License](https://img.shields.io/badge/License-Apache%202.0-lightgrey.svg)](LICENSE)
 
 **Professional, low-latency tactical video streaming plugin for ATAK-CIV.**  
@@ -48,20 +48,20 @@ Streams are tagged with the operator's callsign and automatically announced via 
 
 ---
 
-## 🚀 Downloads (Latest Release: v1.2.6)
+## 🚀 Downloads (Latest Release: v1.2.8)
 
-Pre-built APKs are available under [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6):
+Pre-built APKs are available under [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.8) (ATAK 5.8 stays on [v1.2.6](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.6)):
 
 | Package | File | Description |
 | :--- | :--- | :--- |
-| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.9** |
+| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.8--5.9.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.8/ATAK-Plugin-IcuNg-1.2.8--5.9.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.9** |
 | **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.8** |
 | **Companion App** | [ICU-NG-Capture-1.2.5-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.6/ICU-NG-Capture-1.2.5-release.apk) | Standalone background service for screen-off streaming |
 
 ### SHA-256 Checksums
 
 ```text
-704cdf40154e2a6b8bf2a41681463b43a27c0571adbbc59c644daf9d59fde53a  ATAK-Plugin-IcuNg-1.2.6--5.9.0-civ-release.apk
+8f69fdb3856be7ece8fbb8359f24a16405621d0b18d4cb1b15bedcf200622ab2  ATAK-Plugin-IcuNg-1.2.8--5.9.0-civ-release.apk
 fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-IcuNg-1.2.6--5.8.0-civ-release.apk
 29f87f1c7474bd8cd921af046ec798d951873058401e22eb34edaa75ffe1343f  ICU-NG-Capture-1.2.5-release.apk
 ```

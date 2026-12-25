@@ -16,6 +16,7 @@
 
 package com.pedro.rtsp.rtsp.commands
 
+import com.pedro.rtsp.rtsp.klv.FrameTiming
 import com.pedro.rtsp.rtsp.klv.KlvMetadata
 
 import android.util.Log
@@ -128,9 +129,13 @@ open class CommandsManager {
   }
 
   fun clear() {
-    sps = null
-    pps = null
-    vps = null
+    // ICU NG: a retry while recording leaves the encoder running, and a
+    // running encoder never sends SPS/PPS again: keep them.
+    if (!FrameTiming.keepVideoInfo) {
+      sps = null
+      pps = null
+      vps = null
+    }
     retryClear()
   }
 
@@ -229,7 +234,7 @@ open class CommandsManager {
   fun createOptions(): String {
     val uri = "rtsp://$urlHost:$port$path"
     val options = "OPTIONS $uri RTSP/1.0\r\n" + addHeaders(Method.OPTIONS, uri) + "\r\n"
-    Log.i(TAG, options)
+    Log.i(TAG, redact(options))
     return options
   }
 
@@ -248,7 +253,7 @@ open class CommandsManager {
     val setup = "SETUP $uri RTSP/1.0\r\n" +
         "Transport: RTP/AVP/$params\r\n" +
         addHeaders(Method.SETUP, uri) + "\r\n"
-    Log.i(TAG, setup)
+    Log.i(TAG, redact(setup))
     return setup
   }
 
@@ -256,7 +261,7 @@ open class CommandsManager {
     val uri = "rtsp://$urlHost:$port$path"
     val record = "RECORD $uri RTSP/1.0\r\n" +
         "Range: npt=0.000-\r\n" + addHeaders(Method.RECORD, uri) + "\r\n"
-    Log.i(TAG, record)
+    Log.i(TAG, redact(record))
     return record
   }
 
@@ -268,7 +273,7 @@ open class CommandsManager {
         addHeaders(Method.ANNOUNCE, uri) +
         "Content-Length: ${body.length}\r\n\r\n" +
         body
-    Log.i(TAG, announce)
+    Log.i(TAG, redact(announce))
     return announce
   }
 
@@ -286,7 +291,7 @@ open class CommandsManager {
   fun createTeardown(): String {
     val uri = "rtsp://$urlHost:$port$path"
     val teardown = "TEARDOWN $uri RTSP/1.0\r\n" + addHeaders(Method.TEARDOWN, uri) + "\r\n"
-    Log.i(TAG, teardown)
+    Log.i(TAG, redact(teardown))
     return teardown
   }
 
@@ -391,4 +396,9 @@ open class CommandsManager {
     }
     throw IOException("No free UDP port pair available")
   }
+
+  // ICU NG: requests go to logcat, and Authorization carries the password
+  // (Basic is only base64).
+  private fun redact(request: String) =
+    request.replace(Regex("(?m)^(Authorization: )[^\r\n]*"), "$1***")
 }

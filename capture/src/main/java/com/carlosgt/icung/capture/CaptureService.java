@@ -273,6 +273,7 @@ public class CaptureService extends Service implements ConnectChecker {
         mainHandler.removeCallbacks(retryStream);
         awaitingStreamRetry = false;
         releaseStream();
+        FrameTiming.setKeepVideoInfo(false);
         int protocol = config.getIntExtra(CaptureContract.EXTRA_PROTOCOL, 0);
         try {
             VideoSource camera = createVideoSource(camera(config));
@@ -460,6 +461,7 @@ public class CaptureService extends Service implements ConnectChecker {
         awaitingStreamRetry = false;
         if (stream != null && stream.isRecording()) {
             try {
+                FrameTiming.setKeepVideoInfo(true); // before stopStream() clears them
                 if (stream.isStreaming()) stream.stopStream();
                 setState(State.CONNECTING, message);
                 awaitingStreamRetry = true;
@@ -555,8 +557,14 @@ public class CaptureService extends Service implements ConnectChecker {
         createChannel();
         Notification n = buildNotification();
         if (Build.VERSION.SDK_INT >= 30) {
-            startForeground(NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
-                    | ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
+            // The microphone type without its permission is a SecurityException
+            // on Android 14, and audio is optional.
+            int types = ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
+            if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+            }
+            startForeground(NOTIFICATION_ID, n, types);
         } else {
             startForeground(NOTIFICATION_ID, n);
         }

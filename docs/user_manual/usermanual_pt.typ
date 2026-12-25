@@ -161,6 +161,8 @@ volta a transmitir automaticamente assim que houver ligação.
 Ligue a câmara, selecione _USB_ no painel e transmita. Da primeira vez o Android pede
 autorização para que o ICU NG Capture utilize essa câmara. Se for ligada após iniciar,
 a imagem surge automaticamente ao encaixar o cabo.
+
+Com *Transmitir ao ligar uma câmara USB* (Preferências de ferramentas → ICU NG, desativado por predefinição), ligar a câmara inicia a transmissão.
 ][
 *QR do servidor*
 

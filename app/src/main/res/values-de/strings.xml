@@ -4,6 +4,8 @@
     <string name="app_desc">Ersatz für TAK ICU: Kamera-Streaming mit Audio, auf der Karte via CoT angekündigt.</string>
 
     <string name="prefs_summary">Benutzerhandbuch</string>
+    <string name="usb_autostart_title">Beim Anschließen einer USB-Kamera senden</string>
+    <string name="usb_autostart_summary">Startet die Übertragung, sobald die Kamera angeschlossen wird. Standardmäßig aus.</string>
     <string name="manual_title">Benutzerhandbuch</string>
     <string name="manual_summary">Streaming-Anleitung, die ICU NG Capture-App, Qualität und KLV</string>
 

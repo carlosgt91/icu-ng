@@ -161,6 +161,8 @@ vuelve a emitir sola cuando hay conexión.
 Conecta la cámara, elige _USB_ en el panel y emite. La primera vez Android pide
 permiso para que ICU NG Capture use esa cámara. Si se conecta después de empezar,
 la imagen aparece sola al enchufarla.
+
+Con *Emitir al conectar una cámara USB* (Preferencias de herramientas → ICU NG, desactivado por defecto), al enchufar la cámara empieza la emisión.
 ][
 *QR del servidor*
 

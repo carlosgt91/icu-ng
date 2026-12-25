@@ -53,6 +53,8 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
      */
     private double fallbackRange = StreamSettings.DEFAULT_FOV_RANGE_M;
     private SensorFOV fov;
+    /** A <sensor> has gone out: the receivers have a cone to take down. */
+    private boolean published;
 
     private double pointingAzimuth = Double.NaN;
     private double pointingFov;
@@ -70,6 +72,8 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
     public void stop() {
         selfMarker.removeOnPointChangedListener(this);
         removeFov();
+        clearSensorDetail();
+        published = false;
     }
 
     public void refresh(boolean streaming) {
@@ -149,9 +153,26 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
         sensor.setAttribute(SensorDetailHandler.FOV_ALPHA, String.valueOf(COLOR[3]));
         try {
             CotMapComponent cmc = CotMapComponent.getInstance();
-            if (cmc != null) cmc.addAdditionalDetail(SENSOR_DETAIL, sensor);
+            if (cmc != null) {
+                cmc.addAdditionalDetail(SENSOR_DETAIL, sensor);
+                published = true;
+            }
         } catch (Exception | LinkageError e) {
             Log.w(TAG, "could not publish <sensor> in the self report", e);
+        }
+    }
+
+    private void publishHiddenSensor() {
+        CotDetail sensor = new CotDetail(SENSOR_DETAIL);
+        sensor.setAttribute(SensorDetailHandler.AZIMUTH_ATTRIBUTE, "0");
+        sensor.setAttribute(SensorDetailHandler.FOV_ATTRIBUTE, "1");
+        sensor.setAttribute(SensorDetailHandler.RANGE_ATTRIBUTE, "1");
+        sensor.setAttribute(SensorDetailHandler.FOV_ALPHA, "0.0");
+        try {
+            CotMapComponent cmc = CotMapComponent.getInstance();
+            if (cmc != null) cmc.addAdditionalDetail(SENSOR_DETAIL, sensor);
+        } catch (Exception | LinkageError e) {
+            Log.w(TAG, "could not hide <sensor> in the self report", e);
         }
     }
 
@@ -166,7 +187,9 @@ public class SelfSensorFovController implements PointMapItem.OnPointChangedListe
 
     private void removeFov() {
         selfMarker.removeMetaData(SensorDetailHandler.SENSOR_FOV);
-        clearSensorDetail();
+        // A receiver keeps the last cone it was told about when <sensor> just stops
+        // coming: an invisible one is what takes it off their map.
+        if (published) publishHiddenSensor();
         if (fov != null) {
             fov.removeFromGroup();
             fov = null;

@@ -4,6 +4,8 @@
     <string name="app_desc">Remplacement de TAK ICU : diffusion de la caméra avec audio, annoncée sur la carte via CoT.</string>
 
     <string name="prefs_summary">Manuel de l\'utilisateur</string>
+    <string name="usb_autostart_title">Diffuser au branchement d\'une caméra USB</string>
+    <string name="usb_autostart_summary">La diffusion démarre dès que la caméra est branchée. Désactivé par défaut.</string>
     <string name="manual_title">Manuel de l\'utilisateur</string>
     <string name="manual_summary">Comment diffuser, l\'application ICU NG Capture, qualité et KLV</string>
 

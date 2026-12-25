@@ -161,6 +161,8 @@ erneut und streamt automatisch weiter, sobald eine Verbindung besteht.
 Schließen Sie die Kamera an, wählen Sie _USB_ im Bedienfeld und starten Sie das Streaming. Beim ersten Mal bittet Android um
 die Erlaubnis, dass ICU NG Capture diese Kamera verwenden darf. Wird sie erst nach dem Start angeschlossen,
 erscheint das Bild automatisch beim Einstecken.
+
+Mit *Beim Anschließen einer USB-Kamera senden* (Werkzeugeinstellungen → ICU NG, standardmäßig aus) startet die Übertragung beim Einstecken der Kamera.
 ][
 *Server-QR-Code*
 

@@ -4,6 +4,8 @@
     <string name="app_desc">Sustituto de TAK ICU: streaming de cámara con audio, anunciado en el mapa vía CoT.</string>
 
     <string name="prefs_summary">Manual de usuario</string>
+    <string name="usb_autostart_title">Emitir al conectar una cámara USB</string>
+    <string name="usb_autostart_summary">Empieza a emitir solo al conectar la cámara. Desactivado por defecto.</string>
     <string name="manual_title">Manual de usuario</string>
     <string name="manual_summary">Cómo emitir, la app ICU NG Capture, calidad y KLV</string>
 

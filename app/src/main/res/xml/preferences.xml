@@ -3,6 +3,12 @@
      manual (docs/user_manual, compiled into assets/usermanual.pdf). -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <com.atakmap.android.gui.PanCheckBoxPreference
+        android:key="icung.usb_autostart"
+        android:defaultValue="false"
+        android:title="@string/usb_autostart_title"
+        android:summary="@string/usb_autostart_summary" />
+
     <com.atakmap.android.gui.PanPreference
         android:key="manual"
         android:title="@string/manual_title"
