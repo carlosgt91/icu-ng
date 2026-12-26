@@ -18,3 +18,4 @@ as a synchronous metadata stream (MISB ST 1402):
   the PTS, with presentation 400 ms after it.
 - `mpeg2ts/packets/H264Packet.kt`, `H265Packet.kt`: MISB ST 0604 Precision
   Time Stamp SEI in every frame when `FrameTiming.precisionTimeStamps` is set.
+- `mpeg2ts/packets/AacPacket.kt`: ADTS headers marked MPEG-2 (MISB ST 1001).

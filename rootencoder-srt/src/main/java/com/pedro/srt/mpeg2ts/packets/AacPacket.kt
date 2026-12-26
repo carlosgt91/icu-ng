@@ -53,6 +53,9 @@ class AacPacket(
     val payload = ByteArray(length + headerSize)
     val adts = AudioUtils.createAdtsHeader(type, payload.size, sampleRate, channels)
     adts.get(payload, 0, headerSize)
+    // ICU NG: MPEG-2 AAC (ID bit set), as MISB ST 1001 asks and as
+    // stream_type 0x0F says; the library marks it MPEG-4
+    payload[1] = 0xF9.toByte()
     fixedBuffer.get(payload, headerSize, length)
 
     val pes = Pes(psiManager.getAudioPid().toInt(), true, PesType.AUDIO, mediaFrame.info.timestamp, ByteBuffer.wrap(payload))

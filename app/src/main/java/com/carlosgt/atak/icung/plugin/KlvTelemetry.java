@@ -52,13 +52,13 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
 
     private static final String TAG = "IcuNgKlv";
 
-    /** Receives each packet, twice per second, on the main thread. */
+    /** Receives each packet, every INTERVAL_MS, on the main thread. */
     public interface PacketSink {
         void onKlvPacket(byte[] packet);
     }
 
     /**
-     * Where the camera points, twice per second on the main thread, for the
+     * Where the camera points, every INTERVAL_MS on the main thread, for the
      * map's sensor cone: azimuth in degrees true, horizontal field of view
      * in degrees, and the ground distance to the frame center in meters.
      */
@@ -66,8 +66,9 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
         void onPointing(double azimuthTrueDeg, double hfovDeg, double groundRangeM);
     }
 
-    // MISB ST 1402 allows at most 0.7 s between metadata time stamps.
-    private static final long INTERVAL_MS = 500;
+    // MISB ST 1402 allows at most 0.7 s between metadata time stamps; the margin
+    // is for a busy main thread.
+    private static final long INTERVAL_MS = 400;
     private static final double DEFAULT_HFOV = 60;
     private static final double DEFAULT_VFOV = 45;
     // Camera height above the ground when terrain data can't tell: a phone
