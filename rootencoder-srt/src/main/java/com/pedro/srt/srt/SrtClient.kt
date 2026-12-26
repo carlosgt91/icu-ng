@@ -84,6 +84,11 @@ class SrtClient(private val connectChecker: ConnectChecker) {
   var isStreaming = false
     private set
   private var url: String? = null
+
+  // ICU NG: assigned through here, see NOTICE.md
+  private fun rememberUrl(value: String) {
+    url = value
+  }
   private var doingRetry = false
   private var numRetry = 0
   private var reTries = 0
@@ -193,7 +198,7 @@ class SrtClient(private val connectChecker: ConnectChecker) {
           }
           return@launch
         }
-        this@SrtClient.url = url
+        rememberUrl(url)
         onMainThread {
           connectChecker.onConnectionStarted(url)
         }

@@ -19,3 +19,5 @@ as a synchronous metadata stream (MISB ST 1402):
 - `mpeg2ts/packets/H264Packet.kt`, `H265Packet.kt`: MISB ST 0604 Precision
   Time Stamp SEI in every frame when `FrameTiming.precisionTimeStamps` is set.
 - `mpeg2ts/packets/AacPacket.kt`: ADTS headers marked MPEG-2 (MISB ST 1001).
+- `srt/SrtClient.kt`: one field assignment in the connect coroutine moved
+  into a private setter (no behaviour change).
