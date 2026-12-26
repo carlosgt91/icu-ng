@@ -25,6 +25,18 @@ next version exists. A resubmission is always a new version.
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
 | 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
+## 1.2.9 — prepared 2026-12-26, not yet submitted
+
+- KLV is now sent over SRT, inside the MPEG-TS as synchronous metadata
+  (MISB ST 1402): new module `rootencoder-srt/`, a modified copy of
+  RootEncoder's srt module. It also fixes its shared continuity counter, its PCR
+  clock and its MPEG-4 AAC headers.
+- KLV every 400 ms (was 500), for the 0.7 s limit of ST 1402.
+- Open: live on an emulator, some telemetry intervals went past 0.7 s and some
+  PCR intervals past 100 ms. To be measured on a phone with the signed build.
+- Fortify may report the SRT cipher code of the new module (AES as SRT requires
+  it), as it did for `rootencoder-rtsp/`.
+
 ## 1.2.6 — signed 2026-12-01
 
 Fortify: 4 results, all reviewed as false positives or required by a standard: a comment that mentions `user:password` (NetworkRtspSource), SHA-1 for name-based UUIDs (RFC 4122, KLV), HMAC-SHA1 and AES used as the AES-CM block primitive in SRTP (RFC 3711, rootencoder). The same source, with only `ext.ATAK_VERSION` changed, was signed for ATAK 5.9 on 2026-12-19.
