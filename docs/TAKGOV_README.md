@@ -12,10 +12,8 @@ Preferences → ICU NG (source: docs/user_manual/).
 _________________________________________________________________
 DOWNLOADS
 
-Pre-built APKs for the latest release (v1.2.1) are available on [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/latest):
-
-- 📦 **[ATAK Plugin — ICU NG v1.2.2](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.2/ATAK-Plugin-IcuNg-1.2.2--5.8.0-civ-release.apk)** (civRelease, signed for ATAK-CIV 5.8+)
-- 📱 **[Companion App — ICU NG Capture v1.2.1](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.1/ICU-NG-Capture-1.2.1-release.apk)** (Required for background & screen-off streaming)
+Signed releases of the plugin and of the ICU NG Capture companion app:
+https://github.com/carlosgt91/icu-ng/releases
 
 _________________________________________________________________
 PURPOSE AND CAPABILITIES
@@ -39,7 +37,8 @@ connection manager, so the rest of the team can watch it from ATAK.
   connections.
 - Optional listing of the live stream in the connected TAK Server's Video Feed
   Manager (on by default), marked inactive when the stream stops.
-- MISB ST 0601 KLV over RTSP/RTSPS, twice per second: sensor position and
+- MISB ST 0601 KLV, more than twice per second; over SRT inside the MPEG-TS
+  (MISB ST 1402), over RTSP/RTSPS as a separate RTP track (RFC 6597): sensor position and
   altitude, camera azimuth and elevation (rotation vector sensor), field of
   view, frame center on the terrain (ATAK elevation data), callsign, and the
   frame's four corners on the ground when the camera looks down, so receivers
@@ -59,10 +58,9 @@ the plugin streams by itself, in the foreground only.
 _________________________________________________________________
 STATUS
 
-Version 1.2.6. Versions up to 1.1.9 were signed by tak.gov and used on official
-ATAK-CIV 5.8 against a MediaMTX-based restreamer. 1.2.x adds automatic
-reconnection, .pref provisioning, local recording and the TAK Server video
-feed; built and unit-tested, civRelease included.
+Version 1.2.9. It adds KLV inside the SRT MPEG-TS (MISB ST 1402); checked
+with an open-source STANAG 4609 verifier in laboratory, timing still to be
+measured on a phone with the signed build. Not formally certified.
 
 Prepared for tak.gov third-party submission.
 
@@ -126,9 +124,10 @@ COMPILATION
       ./gradlew assembleCivRelease
 
   ext.ATAK_VERSION in app/build.gradle selects the ATAK release to target.
-  The project has two modules: app (the plugin) and rootencoder-rtsp (see
-  below). In the source repository a third one, capture (the companion app),
-  is included when present and is not needed to build the plugin.
+  The project has three modules: app (the plugin), rootencoder-rtsp and
+  rootencoder-srt (see below). In the source repository a fourth one, capture
+  (the companion app), is included when present and is not needed to build the
+  plugin.
 
 _________________________________________________________________
 DEVELOPER NOTES
@@ -138,6 +137,8 @@ DEVELOPER NOTES
     announce and send a KLV track (RFC 6597, application/smpte336m) next to
     video and audio; see rootencoder-rtsp/NOTICE.md. The app substitutes it
     for the published rtsp artifact.
+  - rootencoder-srt/ is a copy of RootEncoder's srt module, modified to put
+    the KLV inside the MPEG-TS (MISB ST 1402); see rootencoder-srt/NOTICE.md.
   - USB cameras: UVCAndroid 1.0.13 (herohan). Its native code calls back into
     Java by name, hence its proguard keep rules.
   - Network source: AndroidX Media3 1.8.0 (Google, Apache-2.0), ExoPlayer
