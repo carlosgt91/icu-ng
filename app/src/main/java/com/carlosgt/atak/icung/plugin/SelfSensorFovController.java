@@ -22,7 +22,7 @@ import com.atakmap.coremap.log.Log;
  *
  * The cone follows the camera (azimuth true, lens field of view, ground
  * distance to the frame center) from {@link KlvTelemetry}. Without KLV
- * pointing (SRT, USB camera, KLV off, no attitude sensor) it falls back to
+ * pointing (USB camera, KLV off, no attitude sensor) it falls back to
  * the direction of travel with a default width and range.
  *
  * Parameter order for addFovToMap is (azimuth, fov, range) - verified

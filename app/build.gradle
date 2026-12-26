@@ -361,5 +361,6 @@ configurations.implementation {
 configurations.all {
     resolutionStrategy.dependencySubstitution {
         substitute module('com.github.pedroSG94.RootEncoder:rtsp') using project(':rootencoder-rtsp')
+        substitute module('com.github.pedroSG94.RootEncoder:srt') using project(':rootencoder-srt')
     }
 }

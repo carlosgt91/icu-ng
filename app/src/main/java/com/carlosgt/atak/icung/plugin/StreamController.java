@@ -310,7 +310,7 @@ public class StreamController implements ConnectChecker {
         awaitingRemoteRelease = false;
         // The track is announced whatever the camera, so that switching
         // from USB to a phone camera mid-stream still gets KLV.
-        boolean klvTrack = settings.klv && settings.protocol != StreamSettings.PROTOCOL_SRT;
+        boolean klvTrack = settings.klv;
         int rotation = CameraHelper.getCameraOrientation(atakContext);
         streamRotation = rotation;
         if (!captureLink.start(settings, klvTrack, rotation,
@@ -724,10 +724,9 @@ public class StreamController implements ConnectChecker {
     private void startKlv(int camera) {
         stopKlv();
         StreamSettings s = activeSettings;
-        // KLV rides on the RTSP client only (RootEncoder's SRT muxer has no
-        // data stream). Never for a USB camera: its pointing is unknown, and
+        // Never for a USB camera: its pointing is unknown, and
         // the phone's attitude would describe the wrong camera.
-        if (s == null || !s.klv || s.protocol == StreamSettings.PROTOCOL_SRT
+        if (s == null || !s.klv
                 || camera == StreamSettings.CAMERA_USB
                 || camera == StreamSettings.CAMERA_NETWORK) return;
         String[] cameras = pluginContext.getResources().getStringArray(R.array.camera_entries);

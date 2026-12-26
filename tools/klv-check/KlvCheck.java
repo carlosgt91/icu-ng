@@ -133,11 +133,12 @@ public class KlvCheck {
      * synchronous metadata, ST 1402), its PES payloads back to back. Not
      * ffmpeg's data muxer: on a public sample it cut the first bytes of
      * every packet's key, so nothing parsed. For stream_type 0x15 the
-     * 5-byte metadata AU cell headers stay in; the packet scan skips them.
+     * 5-byte metadata AU cell header of each PES is dropped.
      */
     private static byte[] klvFromTransportStream(byte[] d) {
         int pmtPid = -1;
         int klvPid = -1;
+        boolean sync = false;
         for (int at = 0; at + 188 <= d.length && klvPid < 0; at += 188) {
             if (d[at] != 0x47) continue;
             int pid = ((d[at + 1] & 0x1F) << 8) | (d[at + 2] & 0xFF);
@@ -172,6 +173,7 @@ public class KlvCheck {
                     }
                     if (type == 0x15 || (type == 0x06 && klva)) {
                         klvPid = esPid;
+                        sync = type == 0x15;
                         break;
                     }
                     q += 5 + infoLen;
@@ -190,6 +192,9 @@ public class KlvCheck {
             boolean start = (d[at + 1] & 0x40) != 0;
             if (start && p + 9 <= at + 188 && d[p] == 0 && d[p + 1] == 0 && d[p + 2] == 1) {
                 p += 9 + (d[p + 8] & 0xFF); // PES header
+                // synchronous carriage: drop the Metadata AU Cell header,
+                // unless the muxer left it out and the key starts here
+                if (sync && p + 7 <= at + 188 && !(d[p] == 0x06 && d[p + 1] == 0x0E)) p += 5;
             }
             if (p < at + 188) out.write(d, p, at + 188 - p);
         }

@@ -100,7 +100,7 @@ public final class StreamSettings {
     /** list the stream in the TAK Server's Video Feed Manager */
     public boolean serverFeed = true;
     /**
-     * Camera cone length without camera pointing (SRT, USB camera, KLV off,
+     * Camera cone length without camera pointing (USB camera, KLV off,
      * no attitude sensor). With pointing the cone ends at the real frame centre.
      */
     public int fovRangeM = DEFAULT_FOV_RANGE_M;
@@ -294,7 +294,7 @@ public final class StreamSettings {
         if (camera == CAMERA_NETWORK && !isRtspUrl(sourceUrl)) {
             return R.string.status_error_source_url;
         }
-        if (klv && protocol != PROTOCOL_SRT && !isCountryCode(country)) {
+        if (klv && !isCountryCode(country)) {
             return R.string.status_error_klv_country;
         }
         return null;

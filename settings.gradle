@@ -20,6 +20,7 @@ rootProject.name = 'IcuNg'
 
 include ':app'
 include ':rootencoder-rtsp'
+include ':rootencoder-srt'
 // ICU NG Capture, the companion app. Not part of the tak.gov submission
 // zip (it is not a plugin), so only built where it is checked out.
 if (file('capture').isDirectory()) include ':capture'

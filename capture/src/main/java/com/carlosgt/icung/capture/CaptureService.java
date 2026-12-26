@@ -310,9 +310,8 @@ public class CaptureService extends Service implements ConnectChecker {
             }
             // Before startStream(): the RTSP client decides whether to
             // announce the KLV track when it connects, from whether a
-            // supplier is set. RootEncoder's SRT muxer has no data stream.
-            boolean klv = protocol != 2
-                    && config.getBooleanExtra(CaptureContract.EXTRA_KLV, false);
+            // supplier is set. The SRT muxer does the same for its PMT.
+            boolean klv = config.getBooleanExtra(CaptureContract.EXTRA_KLV, false);
             KlvMetadata.setSupplier(klv ? klvSupplier : null);
             // Read by the RTSP packetizers when they are built, on connect.
             FrameTiming.setFps(fps);

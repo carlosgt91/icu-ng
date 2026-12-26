@@ -456,9 +456,6 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
                 protocol == StreamSettings.PROTOCOL_RTSPS ? View.VISIBLE : View.GONE);
         srtEncryptionRow.setVisibility(
                 protocol == StreamSettings.PROTOCOL_SRT ? View.VISIBLE : View.GONE);
-        // KLV is only implemented on the RTSP client
-        klvCheckbox.setVisibility(
-                protocol == StreamSettings.PROTOCOL_SRT ? View.GONE : View.VISIBLE);
         updateKlvMarkingRow();
     }
 
