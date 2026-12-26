@@ -3,9 +3,9 @@
 
 #show: userguide.with(
    plugin-name: "ICU NG",
-   plugin-version: "1.1.6",
+   plugin-version: "1.2.8",
    platform: "ATAK",
-   platform-version: "5.8.0",
+   platform-version: "5.9.0",
 )
 
 #tak-slide[
@@ -140,15 +140,15 @@ vuelve a emitir sola cuando hay conexión.
   sabe abrir ese tipo de enlace.
 - En tu marcador aparece un *cono* que muestra hacia dónde mira la cámara: tan ancho como su
   campo de visión y tan largo como la distancia al punto al que mira. Los demás
-  usuarios de ATAK también lo ven. Sin KLV (SRT, cámara USB o KLV desactivado) sigue
+  usuarios de ATAK también lo ven. Sin KLV (cámara USB o KLV desactivado) sigue
   tu dirección de marcha; con la frontal apunta hacia atrás.
-- *KLV (MISB ST 0601)*, dos veces por segundo: tu posición y altitud, hacia dónde
+- *KLV (MISB ST 0601)*, más de dos veces por segundo: tu posición y altitud, hacia dónde
   apunta la cámara (rumbo e inclinación, de los sensores del dispositivo), su campo
   de visión, el punto del terreno al que mira y, si la cámara mira hacia abajo, las
   cuatro esquinas del encuadre sobre el terreno. Los visores compatibles (el propio
   ATAK, entre otros) lo muestran sobre el vídeo y en el mapa, y pueden proyectar
   ("planchar") el vídeo sobre el mapa.
-- El KLV va por RTSP/RTSPS. Por SRT no se envía.
+- Por SRT el KLV viaja dentro del MPEG-TS, sincronizado con el vídeo (MISB ST 1402). Por RTSP/RTSPS viaja como una pista RTP aparte (RFC 6597).
 - Con *cámara USB* o con la *fuente de red* no se envía KLV: no se sabe hacia dónde apunta.
 - *STANAG 4609*: el KLV incluye el conjunto mínimo de metadatos MISB ST 0902 completo, con el marcado de seguridad (MISB ST 0102: clasificación y país), el ID de misión y un identificador estable de la cámara y del teléfono (MISB ST 1204), y cada fotograma lleva su hora UTC (MISB ST 0604), para que los receptores puedan sincronizar imagen y telemetría.
 ]
@@ -230,7 +230,7 @@ vídeo aparece en tu propio marcador y en la lista de vídeos del servidor.
 - *"ICU NG Capture no tiene permiso de cámara"*: Ajustes de Android → Apps → ICU NG Capture →
   Permisos.
 - *Sin KLV en el receptor*: comprueba que la casilla KLV esté marcada, que el
-  protocolo sea RTSP/RTSPS y que no sea cámara USB. Sin posición GPS no se envía.
+  protocolo sea RTSP, RTSPS o SRT y que no sea cámara USB. Sin posición GPS no se envía.
 
 #toolbox.side-by-side(columns: (3fr, 2fr))[
   #image("7.png", width: 100%)

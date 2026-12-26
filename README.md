@@ -31,7 +31,7 @@ Streams are tagged with the operator's callsign and automatically announced via 
                    ▼
        ┌───────────────────────┐
        │     ICU NG Plugin     │ ◄─── Telemetry (Rotation Vector, GPS, Terrain)
-       │ (or Capture Companion)│ ───► MISB ST 0601 / ST 0902 KLV Injection (2 Hz)
+       │ (or Capture Companion)│ ───► MISB ST 0601 / ST 0902 KLV Injection (2+ Hz)
        └───────────────────────┘
                    │
     ┌──────────────┴──────────────┐
@@ -79,7 +79,9 @@ fb88b96bacacb8d75c2944cc393ee2067457bffdef69b89f27941bcf0ff6db8d  ATAK-Plugin-Ic
 * **QR Code Configuration:** Instantly provision stream URLs, credentials, and SRT passphrases via camera QR scans.
 
 ### 2. NATO / STANAG 4609 & MISB KLV Compliance
-* **MISB ST 0601 & ST 0902:** Generates conformant KLV metadata packets at **2 Hz** (ST 1402 compliant):
+* **Over SRT:** an MPEG-TS with synchronous KLV (MISB ST 1402), ST 0604 time stamps and MPEG-2 AAC, checked with the open-source [stanag4609](https://pypi.org/project/stanag4609/) verifier (`tools/klv-check/`). Not formally certified.
+* **Over RTSP/RTSPS:** the KLV is a separate RTP track (RFC 6597), not MPEG-TS; what a video server remuxes from it is not ST 1402 conformant. Use SRT where STANAG 4609 matters.
+* **MISB ST 0601 & ST 0902:** KLV metadata packets more than twice per second:
   * Platform Position & Ellipsoid Altitude (Tags 13, 14, 15).
   * Camera Azimuth, Elevation, and Relative Roll (Tags 5, 6, 7, 20).
   * Horizontal Field of View (Tag 16) & Target Width (Tag 22).
@@ -163,7 +165,7 @@ Bug reports, field experience and suggestions are very welcome. Please open an [
 ## 📄 License & Attributions
 
 * Licensed under the **[Apache License 2.0](LICENSE)**.
-* Streaming pipeline powered by modified [RootEncoder](https://github.com/pedroSG94/RootEncoder) (Apache-2.0) with custom RFC 6597 KLV track injection (`rootencoder-rtsp/`).
+* Streaming pipeline powered by modified [RootEncoder](https://github.com/pedroSG94/RootEncoder) (Apache-2.0) with custom KLV carriage: RFC 6597 over RTSP (`rootencoder-rtsp/`) and MISB ST 1402 inside the SRT MPEG-TS (`rootencoder-srt/`).
 * USB Camera support via [UVCAndroid](https://github.com/herohan/UVCAndroid) (Apache-2.0).
 * Network source via [AndroidX Media3](https://github.com/androidx/media) (Apache-2.0).
 * QR decoding via [ZXing](https://github.com/zxing/zxing) (Apache-2.0).

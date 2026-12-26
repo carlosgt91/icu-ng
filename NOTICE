@@ -35,6 +35,10 @@ Third-party code and libraries
   rootencoder-rtsp/ - modified copy of RootEncoder's rtsp module 2.8.1,
     Copyright (C) pedroSG94, Apache License 2.0; changes described in
     rootencoder-rtsp/NOTICE.md
+
+  rootencoder-srt/ - modified copy of RootEncoder's srt module 2.8.1,
+    Copyright (C) pedroSG94, Apache License 2.0; changes listed in
+    rootencoder-srt/NOTICE.md
   RootEncoder 2.8.1 (com.github.pedroSG94.RootEncoder) - Apache License 2.0
   UVCAndroid 1.0.13 (com.herohan) - Apache License 2.0
   ZXing core 3.5.3 (com.google.zxing) - Apache License 2.0
