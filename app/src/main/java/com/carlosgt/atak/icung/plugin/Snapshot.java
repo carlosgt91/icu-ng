@@ -68,6 +68,7 @@ final class Snapshot {
         PixelCopy.request(preview, frame, copied -> {
             if (copied != PixelCopy.SUCCESS) {
                 Log.w(TAG, "PixelCopy failed: " + copied);
+                frame.recycle();
                 callback.onSnapshot(Result.NO_FRAME, null);
                 return;
             }

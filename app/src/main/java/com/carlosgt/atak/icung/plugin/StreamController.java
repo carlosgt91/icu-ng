@@ -943,9 +943,10 @@ public class StreamController implements ConnectChecker {
         ceDetail.setAttribute("address", entry.getAddress() != null ? entry.getAddress() : "");
         ceDetail.setAttribute("port", String.valueOf(entry.getPort()));
         ceDetail.setAttribute("path", entry.getPath() != null ? entry.getPath() : "");
-        String protoStr = (entry.getProtocol() == ConnectionEntry.Protocol.SRT) ? "srt" : "rtsp";
+        String protoStr = entry.getProtocol() == ConnectionEntry.Protocol.SRT ? "srt"
+                : entry.getProtocol() == ConnectionEntry.Protocol.UDP ? "udp" : "rtsp";
         ceDetail.setAttribute("protocol", protoStr);
-        ceDetail.setAttribute("rtspReliable", "1");
+        if (protoStr.equals("rtsp")) ceDetail.setAttribute("rtspReliable", "1");
         if (entry.getAlias() != null && !entry.getAlias().isEmpty()) {
             ceDetail.setAttribute("alias", entry.getAlias());
         }

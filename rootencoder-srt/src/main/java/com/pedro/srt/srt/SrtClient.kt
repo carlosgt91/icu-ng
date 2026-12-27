@@ -221,7 +221,10 @@ class SrtClient(private val connectChecker: ConnectChecker) {
             commandsManager.loadStartTs()
             commandsManager.openUdp(host, port, urlParser.getQuery("ttl")?.toIntOrNull() ?: 16)
           }.exceptionOrNull()
-          if (error != null) {
+          // Stop while the name was resolving: disconnect() has already run
+          if (!isActive || !isStreaming) {
+            commandsManager.closeUdp()
+          } else if (error != null) {
             isStreaming = false
             onMainThread { connectChecker.onConnectionFailed("Error configure stream, ${error.validMessage()}") }
           } else {

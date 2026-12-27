@@ -60,6 +60,7 @@
     <string name="status_error_capture_app">Erreur : impossible d\'ouvrir ICU NG Capture</string>
     <string name="status_error_camera">Erreur : impossible d\'ouvrir la caméra</string>
     <string name="status_error_scheme_format">Erreur : l\'URL doit commencer par %1$s://</string>
+    <string name="status_error_udp_port">Erreur : une adresse udp:// exige un port, p. ex. udp://239.1.1.1:5004</string>
     <string name="status_error_udp_passphrase">Erreur : la sortie UDP n’est pas chiffrée ; effacez la phrase de passe SRT</string>
     <string name="status_error_srt_passphrase_length">Erreur : la phrase de passe SRT doit comporter entre 10 et 79 caractères</string>
     <string name="status_error_klv_country">Erreur : le pays du KLV doit être un code à trois lettres (GENC/ISO 3166, p. ex. FRA)</string>

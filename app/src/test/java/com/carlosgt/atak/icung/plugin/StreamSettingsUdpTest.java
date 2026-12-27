@@ -39,6 +39,13 @@ public class StreamSettingsUdpTest {
         assertEquals(Integer.valueOf(R.string.status_error_udp_passphrase), s.validate());
     }
 
+    @Test
+    public void aUdpUrlNeedsAPort() {
+        assertEquals(Integer.valueOf(R.string.status_error_udp_port),
+                udp("udp://239.1.1.1").validate());
+        assertNull(udp("udp://239.1.1.1:5004?ttl=4").validate());
+    }
+
     private static StreamSettings udp(String url) {
         Map<String, Object> p = new HashMap<>();
         p.put("icung.protocol", StreamSettings.PROTOCOL_SRT);

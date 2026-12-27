@@ -290,6 +290,9 @@ public final class StreamSettings {
         if (!udp && !expectedScheme().equals(scheme)) {
             return R.string.status_error_scheme_format;
         }
+        if (udp && !url.matches("udp://[^:/?]+:[0-9]{1,5}([/?].*)?")) {
+            return R.string.status_error_udp_port;
+        }
         if (udp && !srtPassphrase.isEmpty()) {
             return R.string.status_error_udp_passphrase;
         }

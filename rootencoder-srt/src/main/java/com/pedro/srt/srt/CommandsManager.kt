@@ -61,8 +61,8 @@ class CommandsManager {
   var videoDisabled = false
   var host = ""
   // ICU NG: plain MPEG-TS over UDP (udp://), no SRT around it, see NOTICE.md
-  private var udp: MulticastSocket? = null
-  private var udpTarget: InetSocketAddress? = null
+  @Volatile private var udp: MulticastSocket? = null
+  @Volatile private var udpTarget: InetSocketAddress? = null
   var latency = 120 //in millis
   //Avoid write a packet in middle of other.
   private val writeSync = Mutex(locked = false)
@@ -88,8 +88,11 @@ class CommandsManager {
   fun openUdp(host: String, port: Int, ttl: Int) {
     val target = InetSocketAddress(host, port)
     if (target.isUnresolved) throw IOException("unknown host $host")
-    udp = MulticastSocket().apply { timeToLive = ttl.coerceIn(1, 255) }
-    udpTarget = target
+    val socket = MulticastSocket()
+    runCatching { socket.timeToLive = ttl.coerceIn(1, 255) }.onFailure { socket.close(); throw it }
+    closeUdp()
+    udpTarget = target // before udp: writeData() reads udp first
+    udp = socket
   }
 
   fun closeUdp() {
