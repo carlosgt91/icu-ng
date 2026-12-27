@@ -73,4 +73,9 @@
     <string name="source_url_hint">Fonte de rede: rtsp://óculos:8554/hdzero</string>
     <string name="mode_network">Transmissão via plugin · fonte de rede</string>
     <string name="status_preview_paused">Pré-visualização em pausa · toque na imagem</string>
+    <string name="snapshot_button">Foto</string>
+    <string name="snapshot_name">Foto</string>
+    <string name="snapshot_done">%1$s colocada no mapa</string>
+    <string name="snapshot_no_position">Sem posição: impossível georreferenciar</string>
+    <string name="snapshot_no_frame">Ainda sem imagem: tente novamente</string>
 </resources>

@@ -72,4 +72,9 @@
     <string name="source_url_hint">Мережеве джерело: rtsp://окуляри:8554/hdzero</string>
     <string name="mode_network">Трансляція через плагін · мережеве джерело</string>
     <string name="status_preview_paused">Перегляд призупинено · торкніться зображення</string>
+    <string name="snapshot_button">Фото</string>
+    <string name="snapshot_name">Фото</string>
+    <string name="snapshot_done">%1$s розміщено на карті</string>
+    <string name="snapshot_no_position">Немає позиції: неможливо додати геотег</string>
+    <string name="snapshot_no_frame">Ще немає зображення: спробуйте ще раз</string>
 </resources>

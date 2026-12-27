@@ -1,5 +1,7 @@
 package com.carlosgt.atak.icung.plugin;
 
+import android.widget.Toast;
+import android.os.Build;
 import android.hardware.usb.UsbManager;
 import android.content.IntentFilter;
 import android.content.Context;
@@ -637,6 +639,36 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         previewView.postDelayed(pausePreview, PREVIEW_IDLE_MS);
     }
 
+    private void setUpSnapshot(View button) {
+        // PixelCopy from a SurfaceView needs Android 7.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+            button.setVisibility(View.GONE);
+            return;
+        }
+        button.setOnClickListener(v -> {
+            // A paused preview holds no current picture: bring it back first.
+            if (streamController.isPreviewPaused()) {
+                previewView.performClick();
+                toast(R.string.snapshot_no_frame, null);
+                return;
+            }
+            Snapshot.take(previewView, pluginContext.getString(R.string.snapshot_name),
+                    (result, name) -> {
+                        if (result == Snapshot.Result.DONE) {
+                            toast(R.string.snapshot_done, name);
+                        } else {
+                            toast(result == Snapshot.Result.NO_POSITION
+                                    ? R.string.snapshot_no_position
+                                    : R.string.snapshot_no_frame, null);
+                        }
+                    });
+        });
+    }
+
+    private void toast(int text, String arg) {
+        Toast.makeText(atakContext, pluginContext.getString(text, arg), Toast.LENGTH_SHORT).show();
+    }
+
     private void showPane() {
         // instantiate the plugin view if necessary
         if (templatePane == null) {
@@ -805,6 +837,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
             });
 
             qrButton.setOnClickListener(v -> scanQr());
+            setUpSnapshot(paneView.findViewById(R.id.snapshot_button));
 
             streamToggleButton.setOnClickListener(v -> {
                 saveInputs();

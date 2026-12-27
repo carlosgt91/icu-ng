@@ -76,4 +76,9 @@
     <string name="source_url_hint">Network source: rtsp://goggles:8554/hdzero</string>
     <string name="mode_network">Streaming via plugin · network source</string>
     <string name="status_preview_paused">Preview paused · tap the image</string>
+    <string name="snapshot_button">Photo</string>
+    <string name="snapshot_name">Photo</string>
+    <string name="snapshot_done">%1$s placed on the map</string>
+    <string name="snapshot_no_position">No position: nothing to geotag</string>
+    <string name="snapshot_no_frame">No picture yet: try again</string>
 </resources>
