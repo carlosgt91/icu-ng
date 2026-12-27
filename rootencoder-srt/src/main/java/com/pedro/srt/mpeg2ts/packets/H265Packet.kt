@@ -77,7 +77,7 @@ class H265Packet(
     // ICU NG: MISB ST 0604 time stamp before the first slice, see FrameTiming
     if (FrameTiming.precisionTimeStamps) {
       val firstSlice = nals.indexOfFirst { ((it.get(it.position()).toInt() shr 1) and 0x3F) <= 31 }
-      if (firstSlice >= 0) nals.add(firstSlice, FrameTiming.h265Sei(clock.utcMicros(mediaFrame.info.timestamp)))
+      if (firstSlice >= 0) nals.add(firstSlice, FrameTiming.h265Sei(clock.utcMicros(mediaFrame.info.timestamp), clock.locked))
     }
 
     val payload = nals.getPayload {

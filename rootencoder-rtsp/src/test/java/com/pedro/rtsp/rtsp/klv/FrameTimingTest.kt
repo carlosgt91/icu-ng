@@ -1,5 +1,7 @@
 package com.pedro.rtsp.rtsp.klv
 
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -38,5 +40,17 @@ class FrameTimingTest {
     val clock = FrameTiming.Clock()
     val first = clock.utcMicros(1_000_000L)
     assertEquals(33_333L, clock.utcMicros(1_033_333L) - first)
+  }
+
+  @Test
+  fun `GNSS time replaces the system clock as soon as there is a fix`() {
+    var time = FrameTiming.Time(1_000_000L, false)
+    val clock = FrameTiming.Clock { time }
+    assertEquals(1_000_000_000L, clock.utcMicros(0))
+    assertFalse(clock.locked)
+    // half a second apart: too little to resync on drift alone
+    time = FrameTiming.Time(1_000_533L, true)
+    assertEquals(1_000_533_000L, clock.utcMicros(33_000))
+    assertTrue(clock.locked)
   }
 }

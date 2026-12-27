@@ -4,8 +4,11 @@
 
 package com.pedro.rtsp.rtsp.klv
 
+import android.os.Build
+import android.os.SystemClock
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
+import java.time.DateTimeException
 
 /**
  * Per-frame timing of the video, set by the app before the stream starts
@@ -34,23 +37,49 @@ object FrameTiming {
 
   // ST 0604 user_data_unregistered UUID: "MISPmicrosectime"
   private val MISP_TIME_UUID = "MISPmicrosectime".toByteArray(Charsets.US_ASCII)
-  // ST 0603 time status: lock to a time reference unknown (a phone's
-  // clock), no discontinuity, reserved bits 1.
-  private const val TIME_STATUS = 0x9F
+  // ST 0603 time status: bit 7 is 1 when lock to a time reference is
+  // unknown (the phone's own clock), 0 when locked (GNSS time). No
+  // discontinuity, reserved bits 1.
+  private const val TIME_STATUS_UNKNOWN = 0x9F
+  private const val TIME_STATUS_LOCKED = 0x1F
+
+  /** UTC now; [locked] when it comes from GNSS and not from the phone's clock. */
+  class Time(@JvmField val millis: Long, @JvmField val locked: Boolean)
+
+  /**
+   * GNSS time where Android has it (10 and later, once there has been a
+   * fix), else the system clock. Both the video's time stamps and the KLV's
+   * must come from here, or they would not match.
+   */
+  @JvmStatic
+  fun now(): Time {
+    if (Build.VERSION.SDK_INT >= 29) {
+      try {
+        return Time(SystemClock.currentGnssTimeClock().millis(), true)
+      } catch (e: DateTimeException) {
+        // no fix yet
+      }
+    }
+    return Time(System.currentTimeMillis(), false)
+  }
   private const val SEI_USER_DATA_UNREGISTERED = 5
 
   /** H.264 SEI NAL unit (header 0x06, no start code) for this UTC time. */
   @JvmStatic
-  fun h264Sei(utcMicros: Long): ByteBuffer = sei(byteArrayOf(0x06), utcMicros)
+  @JvmOverloads
+  fun h264Sei(utcMicros: Long, locked: Boolean = false): ByteBuffer =
+      sei(byteArrayOf(0x06), utcMicros, locked)
 
   /** H.265 prefix SEI NAL unit (type 39, no start code) for this UTC time. */
   @JvmStatic
-  fun h265Sei(utcMicros: Long): ByteBuffer = sei(byteArrayOf(0x4E, 0x01), utcMicros)
+  @JvmOverloads
+  fun h265Sei(utcMicros: Long, locked: Boolean = false): ByteBuffer =
+      sei(byteArrayOf(0x4E, 0x01), utcMicros, locked)
 
-  private fun sei(header: ByteArray, utcMicros: Long): ByteBuffer {
+  private fun sei(header: ByteArray, utcMicros: Long, locked: Boolean): ByteBuffer {
     val payload = ByteArrayOutputStream()
     payload.write(MISP_TIME_UUID)
-    payload.write(TIME_STATUS)
+    payload.write(if (locked) TIME_STATUS_LOCKED else TIME_STATUS_UNKNOWN)
     // 8-byte time in four 2-byte groups, each but the last followed by
     // 0xFF so the timestamp alone can never form a start code.
     for (group in 0 until 4) {
@@ -90,16 +119,21 @@ object FrameTiming {
    * Maps the encoder's frame timestamps onto UTC. The offset is taken from
    * the first frame and kept, so frame-to-frame spacing is the encoder's
    * own; it is taken again if the two clocks drift a second apart (encoder
-   * restart, clock change).
+   * restart, clock change) or when GNSS time appears or goes.
    */
-  class Clock {
+  class Clock(private val source: () -> Time = ::now) {
+    /** Whether the last [utcMicros] is locked to GNSS time. */
+    var locked = false
+      private set
     private var offsetMicros = Long.MIN_VALUE
 
     fun utcMicros(frameMicros: Long): Long {
-      val now = System.currentTimeMillis() * 1000L
-      if (offsetMicros == Long.MIN_VALUE
+      val time = source()
+      val now = time.millis * 1000L
+      if (offsetMicros == Long.MIN_VALUE || time.locked != locked
           || Math.abs(frameMicros + offsetMicros - now) > 1_000_000L) {
         offsetMicros = now - frameMicros
+        locked = time.locked
       }
       return frameMicros + offsetMicros
     }

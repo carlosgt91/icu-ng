@@ -51,6 +51,18 @@ public final class Footprint {
     }
 
     /**
+     * Heading of a camera looking straight down or up, where the axis has
+     * none: the one the top of the picture points to (the bottom, looking
+     * up), so that the picture is not twisted relative to it.
+     *
+     * @return degrees from north, in (-180, 180]
+     */
+    public static double verticalHeading(double[] axis, double[] up) {
+        double s = axis[2] < 0 ? 1 : -1;
+        return Math.toDegrees(Math.atan2(s * up[0], s * up[1]));
+    }
+
+    /**
      * Twist of the picture about the camera axis, for ST 0601 tag 20: 0 with
      * the image's right edge level, positive turning clockwise as seen from
      * behind the camera (the right edge dips). Measured against the level

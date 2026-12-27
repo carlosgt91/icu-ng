@@ -98,6 +98,16 @@ public class FootprintTest {
         assertEquals(Double.NaN, Footprint.roll(new double[] { 0, 0, -1 }, new double[] { 1, 0, 0 }), 0);
     }
 
+    @Test
+    public void straightDownTakesTheHeadingOfThePictureTop() {
+        double[] down = { 0, 0, -1 };
+        assertEquals(90, Footprint.verticalHeading(down, new double[] { 1, 0, 0 }), 1e-9);
+        assertEquals(0, Footprint.verticalHeading(down, new double[] { 0, 1, 0 }), 1e-9);
+        // looking up, the bottom of the picture is ahead
+        assertEquals(180, Math.abs(Footprint.verticalHeading(new double[] { 0, 0, 1 },
+                new double[] { 0, 1, 0 })), 1e-9);
+    }
+
     private static void assertCorner(double[] c, double azimuth, double distance) {
         assertEquals(azimuth, (c[0] + 360) % 360, 1e-6);
         assertEquals(distance, c[1], 1e-6);

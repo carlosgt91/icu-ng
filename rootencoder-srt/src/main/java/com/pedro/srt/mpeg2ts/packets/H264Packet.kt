@@ -74,7 +74,7 @@ class H264Packet(
     // ICU NG: MISB ST 0604 time stamp before the first slice, see FrameTiming
     if (FrameTiming.precisionTimeStamps) {
       val firstSlice = nals.indexOfFirst { (it.get(it.position()).toInt() and 0x1F) in 1..5 }
-      if (firstSlice >= 0) nals.add(firstSlice, FrameTiming.h264Sei(clock.utcMicros(mediaFrame.info.timestamp)))
+      if (firstSlice >= 0) nals.add(firstSlice, FrameTiming.h264Sei(clock.utcMicros(mediaFrame.info.timestamp), clock.locked))
     }
 
     val payload = nals.getPayload {

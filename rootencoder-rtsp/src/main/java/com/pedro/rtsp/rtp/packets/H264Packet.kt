@@ -80,7 +80,7 @@ class H264Packet(track: Int): BasePacket(
       // before the first slice: after any VPS/SPS/PPS, as an access unit orders them
       val firstSlice = nals.indexOfFirst { (it.get(it.position()).toInt() and 0x1F) in 1..5 }
       if (firstSlice >= 0) {
-        nals.add(firstSlice, FrameTiming.h264Sei(clock.utcMicros(mediaFrame.info.timestamp)))
+        nals.add(firstSlice, FrameTiming.h264Sei(clock.utcMicros(mediaFrame.info.timestamp), clock.locked))
       }
     }
     nals.forEachIndexed { index, data ->

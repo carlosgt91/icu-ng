@@ -19,6 +19,7 @@ import com.atakmap.android.maps.MapView;
 import com.atakmap.coremap.maps.conversion.EGM96;
 import com.atakmap.coremap.maps.coords.GeoPoint;
 import com.atakmap.map.elevation.ElevationManager;
+import com.pedro.rtsp.rtsp.klv.FrameTiming;
 import com.pedro.rtsp.rtsp.klv.KlvMetadata;
 
 /**
@@ -67,8 +68,8 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
     }
 
     // MISB ST 1402 allows at most 0.7 s between metadata time stamps; the margin
-    // is for a busy main thread.
-    private static final long INTERVAL_MS = 400;
+    // is for a busy main thread and a late video frame (400 ms once gave 0.8 s).
+    private static final long INTERVAL_MS = 300;
     private static final double DEFAULT_HFOV = 60;
     private static final double DEFAULT_VFOV = 45;
     // Camera height above the ground when terrain data can't tell: a phone
@@ -121,7 +122,7 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
             updateSnapshot();
             KlvEncoder.Telemetry t = snapshot;
             if (sink != null && t != null) {
-                t.timeMicros = System.currentTimeMillis() * 1000L;
+                t.timeMicros = FrameTiming.now().millis * 1000L;
                 sink.onKlvPacket(KlvEncoder.encode(t));
             }
             if (pointingListener != null && t != null && !Double.isNaN(t.azimuthDeg)
@@ -248,7 +249,7 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
         KlvEncoder.Telemetry t = snapshot;
         if (t == null || now - lastSentMs < INTERVAL_MS) return null;
         lastSentMs = now;
-        t.timeMicros = now * 1000L;
+        t.timeMicros = FrameTiming.now().millis * 1000L;
         return KlvEncoder.encode(t);
     }
 
@@ -268,10 +269,14 @@ public class KlvTelemetry implements SensorEventListener, KlvMetadata.KlvSupplie
         worldRight = toWorld(imageRight);
         worldUp = toWorld(imageUp);
         // Twist of the picture about the camera axis (see Footprint.roll).
-        // Within a degree of straight down it is undefined: keep the last
-        // value, the phone has not been turned in a split second.
+        // Within a degree of vertical the axis has no heading of its own: take
+        // the picture's, which makes the twist zero.
         double r = Footprint.roll(worldAxis, worldRight);
-        if (!Double.isNaN(r)) roll = r;
+        if (Double.isNaN(r)) {
+            magneticAzimuth = Footprint.verticalHeading(worldAxis, worldUp);
+            r = 0;
+        }
+        roll = r;
     }
 
     // Row-major rotation matrix: a device axis in the world frame is the
