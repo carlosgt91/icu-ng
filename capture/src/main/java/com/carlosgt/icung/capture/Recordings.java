@@ -22,7 +22,7 @@ import java.util.Locale;
 import java.util.TimeZone;
 
 /**
- * Local MP4 copies of the stream. RootEncoder writes each one to a private
+ * Local copies of the stream: MP4, or MPEG-TS when the KLV is on. RootEncoder writes each one to a private
  * temporary file while live (MediaMuxer needs a seekable file); once it is
  * closed it is moved to the phone's shared Movies/ICU NG folder, where the
  * gallery, file managers and USB see it.
@@ -45,6 +45,17 @@ final class Recordings {
         String who = callsign == null ? "" : callsign.replaceAll("[^A-Za-z0-9_-]+", "-");
         who = who.replaceAll("^-+|-+$", "");
         return "ICUNG_" + (who.isEmpty() ? "" : who + "_") + f.format(new Date(timeMs)) + "Z.mp4";
+    }
+
+    /** The same name for a recording that carries KLV. */
+    static String transportStreamName(String name) {
+        return name.replaceFirst("\\.mp4$", ".ts");
+    }
+
+    private static String mimeType(File f) {
+        // "video/mp2ts" is what Android maps .ts to: any other type and
+        // MediaStore appends a second extension.
+        return f.getName().endsWith(".ts") ? "video/mp2ts" : "video/mp4";
     }
 
     static File tempFile(Context context, String name) {
@@ -98,13 +109,13 @@ final class Recordings {
             throw e;
         }
         MediaScannerConnection.scanFile(context, new String[] { dest.getAbsolutePath() },
-                new String[] { "video/mp4" }, null);
+                new String[] { mimeType(temp) }, null);
     }
 
     private static void publishMediaStore(ContentResolver resolver, File temp) throws IOException {
         ContentValues v = new ContentValues();
         v.put(MediaStore.Video.Media.DISPLAY_NAME, temp.getName());
-        v.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
+        v.put(MediaStore.Video.Media.MIME_TYPE, mimeType(temp));
         v.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/" + FOLDER + "/");
         v.put(MediaStore.Video.Media.IS_PENDING, 1);
         Uri uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, v);

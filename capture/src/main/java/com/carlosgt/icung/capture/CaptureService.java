@@ -31,6 +31,7 @@ import com.pedro.library.srt.SrtStream;
 import com.pedro.library.util.BitrateAdapter;
 import com.pedro.library.util.streamclient.RtspStreamClient;
 import com.pedro.library.util.streamclient.SrtStreamClient;
+import com.pedro.library.util.AndroidMuxerRecordController;
 import com.pedro.rtsp.rtsp.klv.FrameTiming;
 import com.pedro.rtsp.rtsp.klv.KlvMetadata;
 import com.pedro.srt.srt.packets.control.handshake.EncryptionType;
@@ -129,6 +130,8 @@ public class CaptureService extends Service implements ConnectChecker {
     // stopStream() reports must not reschedule it.
     private boolean awaitingStreamRetry;
     private File recordingFile;
+    // Set while the recording is MPEG-TS with KLV (KLV marking on).
+    private volatile KlvTsRecordController klvRecorder;
 
     // Hands the plugin's latest packet to the RTSP sender once. Called on
     // the sender thread.
@@ -379,8 +382,14 @@ public class CaptureService extends Service implements ConnectChecker {
         if (name == null || name.isEmpty()) {
             name = Recordings.fileName(null, System.currentTimeMillis());
         }
+        boolean klv = config.getBooleanExtra(CaptureContract.EXTRA_KLV, false);
+        if (klv) name = Recordings.transportStreamName(name);
         File f = Recordings.tempFile(this, name);
         try {
+            // MP4 cannot carry the KLV in a standard way: MPEG-TS with it.
+            KlvTsRecordController ts = klv ? new KlvTsRecordController() : null;
+            stream.setRecordController(ts != null ? ts : new AndroidMuxerRecordController());
+            klvRecorder = ts;
             stream.startRecord(f.getAbsolutePath(), status -> Log.i(TAG, "grabacion: " + status));
             recordingFile = f;
             // A rebuild after a camera failure starts a new file.
@@ -394,6 +403,7 @@ public class CaptureService extends Service implements ConnectChecker {
     private void stopRecording() {
         File f = recordingFile;
         recordingFile = null;
+        klvRecorder = null;
         if (f == null) return;
         try {
             if (stream != null && stream.isRecording()) stream.stopRecord();
@@ -664,6 +674,8 @@ public class CaptureService extends Service implements ConnectChecker {
             checkCaller();
             klvPacketAt = System.currentTimeMillis();
             klvPacket = packet;
+            KlvTsRecordController ts = klvRecorder;
+            if (ts != null && packet != null) ts.klv(packet);
         }
     };
 

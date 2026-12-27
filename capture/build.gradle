@@ -4,6 +4,7 @@
 // its user interface - see CaptureContract for the interface between them.
 plugins {
     id("com.android.application")
+    id("org.jetbrains.kotlin.android")
 }
 
 // Inherit version from the plugin (app/build.gradle) so ICU NG Capture
@@ -49,6 +50,10 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
     // Release signing key: kept out of the repository. Its properties file
     // (storeFile, storePassword, keyAlias, keyPassword) is
     // ~/.config/atak-plugins/keys/icung-capture.properties, or the path in
@@ -88,6 +93,8 @@ android {
 
 dependencies {
     implementation 'com.github.pedroSG94.RootEncoder:library:2.8.1'
+    // MPEG-TS classes used by KlvTsRecordController
+    implementation project(':rootencoder-srt')
     // USB (UVC) cameras
     implementation 'com.herohan:UVCAndroid:1.0.13'
 }
