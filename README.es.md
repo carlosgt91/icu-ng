@@ -127,7 +127,6 @@ Diseñado desde el inicio para despliegues militares y redes corporativas de alt
 
 Próximos cambios previstos (el orden puede cambiar según el feedback):
 
-- **Foto georreferenciada:** un toque captura un fotograma y lo deja en el mapa como marcador con la imagen, para compartirlo con el equipo.
 - **Perfil de bajo ancho de banda:** ajuste de un toque (baja resolución y fps, sin audio) para enlaces de radio o satélite débiles.
 
 ### 💬 Se agradecen comentarios y sugerencias
