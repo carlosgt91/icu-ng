@@ -69,7 +69,7 @@ class SrtClient(private val connectChecker: ConnectChecker) {
 
   private val TAG = "SrtClient"
 
-  private val validSchemes = arrayOf("srt")
+  private val validSchemes = arrayOf("srt", "udp")
 
   private val commandsManager = CommandsManager()
   private val srtSender = SrtSender(connectChecker, commandsManager)
@@ -215,6 +215,22 @@ class SrtClient(private val connectChecker: ConnectChecker) {
 
         val host = urlParser.host
         val port = urlParser.port ?: 8888
+        // ICU NG: udp:// sends the same MPEG-TS with no handshake
+        if (url.startsWith("udp://")) {
+          val error = runCatching {
+            commandsManager.loadStartTs()
+            commandsManager.openUdp(host, port, urlParser.getQuery("ttl")?.toIntOrNull() ?: 16)
+          }.exceptionOrNull()
+          if (error != null) {
+            isStreaming = false
+            onMainThread { connectChecker.onConnectionFailed("Error configure stream, ${error.validMessage()}") }
+          } else {
+            onMainThread { connectChecker.onConnectionSuccess() }
+            srtSender.socket = null
+            srtSender.start()
+          }
+          return@launch
+        }
         val path = urlParser.getQuery("streamid") ?: urlParser.path.ifEmpty {
           if (urlParser.query == null) urlParser.getFullPath() else ""
         }
@@ -301,6 +317,7 @@ class SrtClient(private val connectChecker: ConnectChecker) {
       }
     }
     socket?.close()
+    commandsManager.closeUdp()
     if (clear) {
       reTries = numRetry
       doingRetry = false

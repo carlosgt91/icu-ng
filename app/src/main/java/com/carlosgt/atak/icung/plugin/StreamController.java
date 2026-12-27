@@ -833,6 +833,11 @@ public class StreamController implements ConnectChecker {
         return credentials < 0 ? rest : rest.substring(0, credentials);
     }
 
+    /** IPv4 224.0.0.0/4, without a name lookup. */
+    static boolean isMulticast(String host) {
+        return host != null && host.matches("(22[4-9]|23[0-9])(\\.\\d{1,3}){3}");
+    }
+
     private ConnectionEntry buildConnectionEntry(StreamSettings settings) {
         return buildConnectionEntry(settings, pluginContext.getPackageName(), streamAlias());
     }
@@ -850,6 +855,19 @@ public class StreamController implements ConnectChecker {
         ConnectionEntry.Protocol cotProtocol = srt
                 ? ConnectionEntry.Protocol.SRT
                 : ConnectionEntry.Protocol.RTSP;
+
+        if ("udp".equals(uri.getScheme())) {
+            // Only a multicast group is something other ATAKs can open.
+            if (!isMulticast(uri.getHost()) || uri.getPort() <= 0) return null;
+            return new ConnectionEntry.Builder()
+                    .setUID(packageName + "." + System.currentTimeMillis())
+                    .setAlias(alias)
+                    .setAddress(uri.getHost())
+                    .setPort(uri.getPort())
+                    .setProtocol(ConnectionEntry.Protocol.UDP)
+                    .setSource(ConnectionEntry.Source.EXTERNAL)
+                    .build();
+        }
 
         String path = null;
         if (uri.getRawQuery() != null) {

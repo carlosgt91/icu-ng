@@ -78,7 +78,8 @@ public class SelfVideoDetailHandler implements ICotDetailHandler2 {
     public static String buildPlaybackUrl(ConnectionEntry entry) {
         if (entry == null)
             return "";
-        String scheme = (entry.getProtocol() == ConnectionEntry.Protocol.SRT) ? "srt://" : "rtsp://";
+        String scheme = entry.getProtocol() == ConnectionEntry.Protocol.SRT ? "srt://"
+                : entry.getProtocol() == ConnectionEntry.Protocol.UDP ? "udp://" : "rtsp://";
         String host = entry.getAddress() != null ? entry.getAddress() : "";
         int port = entry.getPort();
         String path = entry.getPath() != null ? entry.getPath() : "";
