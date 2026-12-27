@@ -126,8 +126,6 @@ Concebido para as exigências rigorosas de redes militares e governamentais:
 
 Próximos itens planeados (a ordem pode mudar consoante o feedback):
 
-- **Ecrã principal mais limpo:** protocolo, URL, QR e marcação KLV passam para um botão de *Configurações*, libertando espaço para a pré-visualização em direto.
-- **KLV na gravação local:** os ficheiros MP4 mantêm a telemetria MISB ST 0601, para análise STANAG 4609 após a missão.
 - **Captura georreferenciada:** um toque captura um fotograma e coloca-o no mapa como marcador com a imagem, partilhável com a equipa.
 - **Perfil de baixa largura de banda:** predefinição de um toque (baixa resolução e taxa de fotogramas, sem áudio) para ligações de rádio ou satélite fracas.
 

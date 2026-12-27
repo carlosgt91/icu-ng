@@ -127,8 +127,6 @@ Diseñado desde el inicio para despliegues militares y redes corporativas de alt
 
 Próximos cambios previstos (el orden puede cambiar según el feedback):
 
-- **Pantalla principal más limpia:** protocolo, URL, QR y marcado KLV pasan a un botón de *Configuración*, para dejar sitio a la vista previa.
-- **KLV en la grabación local:** los MP4 conservan la telemetría MISB ST 0601, para analizarlos con herramientas STANAG 4609 tras la misión.
 - **Foto georreferenciada:** un toque captura un fotograma y lo deja en el mapa como marcador con la imagen, para compartirlo con el equipo.
 - **Perfil de bajo ancho de banda:** ajuste de un toque (baja resolución y fps, sin audio) para enlaces de radio o satélite débiles.
 

@@ -208,9 +208,10 @@ du serveur.
 #tak-slide[
 = Enregistrement, gestionnaire de flux vidéo et configuration par fichier
 - *Enregistrer aussi sur le téléphone* (dans _Qualité_, uniquement avec ICU NG Capture installée) :
-  chaque diffusion est également enregistrée au format MP4 dans _Movies/ICU NG_, visible dans la galerie et via USB.
+  chaque diffusion est également enregistrée dans _Movies/ICU NG_, accessible via USB et depuis un gestionnaire de fichiers.
   L'enregistrement ne s'interrompt pas en cas de perte de réseau : seule l'émission se
-  reconnecte. Le fichier MP4 ne contient pas le KLV.
+  reconnecte. Avec les _métadonnées KLV_ activées, le fichier est un MPEG-TS (`.ts`) qui transporte le KLV,
+  pour les outils STANAG 4609 et le lecteur vidéo d'ATAK ; lorsqu'elles sont désactivées, c'est un MP4.
 - *Publier dans le gestionnaire de flux vidéo du TAK Server* (dans _Qualité_, activé par
   défaut) : pendant la diffusion, votre vidéo apparaît dans le gestionnaire de flux
   vidéo du serveur, permettant au poste de commandement de centraliser tous les flux

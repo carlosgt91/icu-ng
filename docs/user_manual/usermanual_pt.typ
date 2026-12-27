@@ -206,8 +206,9 @@ câmara: o vídeo surge no seu próprio marcador e na lista de vídeos do servid
 #tak-slide[
 = Gravação, gestor de vídeo e configuração por ficheiro
 - *Gravar também no telemóvel* (em _Qualidade_, apenas com o ICU NG Capture instalado):
-  cada transmissão é também guardada em MP4 em _Movies/ICU NG_, visível na galeria e por USB. A gravação não é interrompida
-  se a rede falhar: apenas o envio se volta a ligar. O ficheiro MP4 não inclui o KLV.
+  cada transmissão é também guardada em _Movies/ICU NG_, acessível por USB e a partir de um gestor de ficheiros. A gravação não é interrompida
+  se a rede falhar: apenas o envio se volta a ligar. Com os _metadados KLV_ ativados, o ficheiro é um MPEG-TS
+  (`.ts`) que transporta o KLV, para ferramentas STANAG 4609 e o leitor de vídeo do ATAK; se estiverem desativados, um MP4.
 - *Publicar no gestor de vídeo do TAK Server* (em _Qualidade_, ativado por
   omissão): enquanto transmite, o seu vídeo surge no gestor de vídeo do servidor,
   para que o posto de comando veja todas as transmissões em direto num único local.

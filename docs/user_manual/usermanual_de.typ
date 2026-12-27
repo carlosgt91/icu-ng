@@ -208,9 +208,9 @@ Servers.
 #tak-slide[
 = Aufnahme, Video-Feed-Manager und Konfiguration per Datei
 - *Auch auf dem Telefon aufnehmen* (in _Qualität_, nur mit installiertem ICU NG Capture):
-  Jeder Stream wird zusätzlich als MP4 in _Movies/ICU NG_ gespeichert, sichtbar in der Galerie und über USB. Die Aufnahme läuft
-  weiter, wenn das Netzwerk ausfällt: Nur die Übertragung verbindet sich neu. Das MP4
-  enthält kein KLV.
+  Jeder Stream wird zusätzlich in _Movies/ICU NG_ gespeichert, erreichbar über USB und über einen Dateimanager. Die Aufnahme läuft
+  weiter, wenn das Netzwerk ausfällt: Nur die Übertragung verbindet sich neu. Mit aktivierten _KLV-Metadaten_ ist die Datei ein MPEG-TS
+  (`.ts`) mit KLV, für STANAG 4609-Tools und den Video-Player von ATAK; ohne sie ein MP4.
 - *Im Video-Feed-Manager des TAK Servers auflisten* (in _Qualität_, standardmäßig
   aktiviert): Während des Streamens erscheint Ihr Video im Video-Feed-Manager des
   Servers, sodass der Gefechtsstand alle Live-Feeds an einem Ort sieht. Beim Beenden
