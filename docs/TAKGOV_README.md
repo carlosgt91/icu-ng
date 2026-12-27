@@ -32,7 +32,7 @@ connection manager, so the rest of the team can watch it from ATAK.
   30 s) until the operator stops.
 - Settings can be provisioned with an ATAK .pref file (Import Manager, data
   package or MDM) and apply without restarting ATAK; keys in docs/PREF_FILE.md.
-- Optional local MP4 recording of every stream (shared Movies/ICU NG folder),
+- Optional local recording of every stream, MPEG-TS with KLV or MP4 (shared Movies/ICU NG folder),
   done by the ICU NG Capture companion app; it keeps running through dropped
   connections.
 - Optional listing of the live stream in the connected TAK Server's Video Feed
@@ -58,9 +58,9 @@ the plugin streams by itself, in the foreground only.
 _________________________________________________________________
 STATUS
 
-Version 1.2.9. It adds KLV inside the SRT MPEG-TS (MISB ST 1402); checked
-with an open-source STANAG 4609 verifier in laboratory, timing still to be
-measured on a phone with the signed build. Not formally certified.
+Version 1.2.10. KLV fixes (sensor roll looking straight down, 300 ms period,
+GNSS time stamps) and local recording as MPEG-TS with the KLV inside; checked
+with an open-source STANAG 4609 verifier. Not formally certified.
 
 Prepared for tak.gov third-party submission.
 

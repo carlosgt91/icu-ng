@@ -25,6 +25,19 @@ next version exists. A resubmission is always a new version.
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
 | 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
+## 1.2.10 — not yet submitted
+
+- The sensor roll (tag 20) is sent with the camera looking straight down or up:
+  the heading is then the one the top of the picture points to, and the roll 0.
+- KLV every 300 ms (was 400), after a 0.8 s gap seen with 1.2.9.
+- The time stamps of the video (ST 0604) and of the KLV come from GNSS time when
+  Android has it (10 and later), and only then report the clock as locked.
+- ICU NG Capture records MPEG-TS (`.ts`) with the KLV inside (ST 1402) when the
+  KLV is on; MP4 as before when it is off.
+- Checked on an emulator only: the recorded file parses with no KLV errors; its
+  frame rate there is too unsteady to judge the ST 1402 timing. To be measured on
+  a phone, outdoors, with the signed build.
+
 ## 1.2.9 (102095080 / 102095090) — signed 2026-12-26
 
 Signed by tak.gov for ATAK 5.8 and 5.9. Checked on a Galaxy S21 with ATAK 5.9:
