@@ -531,6 +531,10 @@ public class StreamController implements ConnectChecker {
         return true;
     }
 
+    boolean isPreviewPaused() {
+        return previewPaused;
+    }
+
     public void resumePreview() {
         if (previewPaused && previewSurface != null
                 && previewSurface.getHolder().getSurface().isValid()) {

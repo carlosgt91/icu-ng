@@ -72,4 +72,9 @@
     <string name="source_url_hint">Fuente de red: rtsp://gafas:8554/hdzero</string>
     <string name="mode_network">Emite el plugin · fuente de red</string>
     <string name="status_preview_paused">Vista previa en pausa · toca la imagen</string>
+    <string name="snapshot_button">Foto</string>
+    <string name="snapshot_name">Foto</string>
+    <string name="snapshot_done">%1$s en el mapa</string>
+    <string name="snapshot_no_position">Sin posición: no se puede georreferenciar</string>
+    <string name="snapshot_no_frame">Aún no hay imagen: pruebe otra vez</string>
 </resources>

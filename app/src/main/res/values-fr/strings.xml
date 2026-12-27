@@ -72,4 +72,9 @@
     <string name="source_url_hint">Source réseau : rtsp://lunettes:8554/hdzero</string>
     <string name="mode_network">Diffusion via le plugin · source réseau</string>
     <string name="status_preview_paused">Aperçu en pause · touchez l’image</string>
+    <string name="snapshot_button">Photo</string>
+    <string name="snapshot_name">Photo</string>
+    <string name="snapshot_done">%1$s placée sur la carte</string>
+    <string name="snapshot_no_position">Aucune position : impossible de géolocaliser</string>
+    <string name="snapshot_no_frame">Pas encore d\'image : réessayez</string>
 </resources>

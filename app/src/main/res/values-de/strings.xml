@@ -71,4 +71,9 @@
     <string name="source_url_hint">Netzwerkquelle: rtsp://brille:8554/hdzero</string>
     <string name="mode_network">Stream über Plugin · Netzwerkquelle</string>
     <string name="status_preview_paused">Vorschau angehalten · Bild antippen</string>
+    <string name="snapshot_button">Foto</string>
+    <string name="snapshot_name">Foto</string>
+    <string name="snapshot_done">%1$s auf der Karte platziert</string>
+    <string name="snapshot_no_position">Keine Position: kein Geotag möglich</string>
+    <string name="snapshot_no_frame">Noch kein Bild: erneut versuchen</string>
 </resources>
