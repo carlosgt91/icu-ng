@@ -152,6 +152,9 @@ class SrtSender(
       val error = runCatching {
         consumeFrame { mediaFrame ->
           getMpegTsPackets(mediaFrame) { mpegTsPackets ->
+            // ICU NG: stop() has already reset the muxer; sending now would
+            // put tables with a restarted continuity counter on the wire
+            if (!running) return@getMpegTsPackets
             val isKey = mpegTsPackets[0].isKey
             val psiPackets = psiManager.checkSendInfo(isKey, mpegTsPacketizer, chunkSize, mediaFrame?.info?.timestamp ?: 0)
             val bytesPsi = sendPackets(psiPackets, MpegType.PSI)
