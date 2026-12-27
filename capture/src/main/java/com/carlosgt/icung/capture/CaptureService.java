@@ -328,6 +328,13 @@ public class CaptureService extends Service implements ConnectChecker {
                     config.getBooleanExtra(CaptureContract.EXTRA_ADAPTIVE_BITRATE, true),
                     config.getBooleanExtra(CaptureContract.EXTRA_MUTED, false));
             setState(State.CONNECTING, null);
+            // Before startStream(): the encoders report their formats as soon
+            // as they start, and only to the record controller there then.
+            KlvTsRecordController ts = klv
+                    && config.getBooleanExtra(CaptureContract.EXTRA_RECORD, false)
+                    ? new KlvTsRecordController() : null;
+            stream.setRecordController(ts != null ? ts : new AndroidMuxerRecordController());
+            klvRecorder = ts;
             stream.startStream(config.getStringExtra(CaptureContract.EXTRA_URL));
             startRecording();
         } catch (RuntimeException e) {
@@ -382,14 +389,9 @@ public class CaptureService extends Service implements ConnectChecker {
         if (name == null || name.isEmpty()) {
             name = Recordings.fileName(null, System.currentTimeMillis());
         }
-        boolean klv = config.getBooleanExtra(CaptureContract.EXTRA_KLV, false);
-        if (klv) name = Recordings.transportStreamName(name);
+        if (klvRecorder != null) name = Recordings.transportStreamName(name);
         File f = Recordings.tempFile(this, name);
         try {
-            // MP4 cannot carry the KLV in a standard way: MPEG-TS with it.
-            KlvTsRecordController ts = klv ? new KlvTsRecordController() : null;
-            stream.setRecordController(ts != null ? ts : new AndroidMuxerRecordController());
-            klvRecorder = ts;
             stream.startRecord(f.getAbsolutePath(), status -> Log.i(TAG, "grabacion: " + status));
             recordingFile = f;
             // A rebuild after a camera failure starts a new file.
@@ -405,8 +407,10 @@ public class CaptureService extends Service implements ConnectChecker {
         recordingFile = null;
         klvRecorder = null;
         if (f == null) return;
+        // Not only if isRecording(): before the first key frame it says no,
+        // and the file would stay open.
         try {
-            if (stream != null && stream.isRecording()) stream.stopRecord();
+            if (stream != null) stream.stopRecord();
         } catch (RuntimeException e) {
             Log.e(TAG, "error cerrando la grabacion", e);
         }

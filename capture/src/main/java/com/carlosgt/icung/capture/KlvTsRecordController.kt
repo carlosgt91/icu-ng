@@ -51,6 +51,11 @@ class KlvTsRecordController : AsyncBaseRecordController() {
     private val audioPacket = AacPacket(LIMIT, psiManager)
     private var output: OutputStream? = null
     private var videoReady = false
+    private var audioReady = false
+    @Volatile private var videoFormat: MediaFormat? = null
+    @Volatile private var audioFormat: MediaFormat? = null
+    // The writer runs before open() has finished: it waits for this.
+    @Volatile private var opened = false
     private var lastVideoUs = -1L
 
     /** The latest KLV packet: written with the next video frame. Any thread. */
@@ -76,6 +81,7 @@ class KlvTsRecordController : AsyncBaseRecordController() {
             else -> throw IOException("unsupported video codec ${getVideoCodec()}")
         }
         videoReady = false
+        audioReady = false
         lastVideoUs = -1
         pendingKlv.set(null)
         service.clear()
@@ -89,9 +95,11 @@ class KlvTsRecordController : AsyncBaseRecordController() {
         psiManager.updateService(service)
         val psi = listOfNotNull(psiManager.getPat(), psiManager.getPmt(), psiManager.getSdt())
         packetizer.write(psi).forEach { output?.write(it) }
+        opened = true
     }
 
     override fun stopRecordImp() {
+        opened = false
         psiManager.reset()
         packetizer.reset()
         videoPacket.reset(false)
@@ -104,23 +112,28 @@ class KlvTsRecordController : AsyncBaseRecordController() {
     }
 
     override suspend fun onWriteFrame(frame: MediaFrame) {
+        if (!opened) return
         val video = frame.type == MediaFrame.Type.VIDEO
-        if (video && recordStatus == RecordController.Status.STARTED
-            && (frame.info.isKeyFrame || isKeyFrame(frame.data))) {
+        var info = frame.info
+        if (video && recordStatus == RecordController.Status.STARTED) {
+            if (!info.isKeyFrame && !isKeyFrame(frame.data)) return
+            if (!videoReady) applyVideoFormat()
             if (!videoReady) {
-                // No video format seen: the key frame carries SPS and PPS.
                 requestKeyFrame()
                 return
             }
+            // The packetizer adds SPS and PPS to what is marked as a key frame.
+            info = info.copy(isKeyFrame = true)
             recordStatus = RecordController.Status.RECORDING
             listener?.onStatusChange(recordStatus)
         }
         if (recordStatus != RecordController.Status.RECORDING) return
         val packet = if (video) videoPacket else {
             if (psiManager.getAudioPid() == 0.toShort()) return
+            if (!audioReady) applyAudioFormat()
+            if (!audioReady) return
             audioPacket
         }
-        var info = frame.info
         if (video) {
             // The first frames can come with the same time, and STANAG 4609
             // wants every picture's time stamp to move forward.
@@ -144,7 +157,23 @@ class KlvTsRecordController : AsyncBaseRecordController() {
         myRequestKeyFrame?.onRequestKeyFrame()
     }
 
+    // The encoder threads can report their formats before, during or after
+    // startRecord: they are only kept here, and applied by the writer.
     override fun setVideoFormat(format: MediaFormat) {
+        videoFormat = format
+    }
+
+    override fun setAudioFormat(format: MediaFormat) {
+        audioFormat = format
+    }
+
+    override fun resetFormats() {
+        videoFormat = null
+        audioFormat = null
+    }
+
+    private fun applyVideoFormat() {
+        val format = videoFormat ?: return
         val first = format.getByteBuffer("csd-0")?.duplicate() ?: return
         val packet = videoPacket
         if (packet is H264Packet) {
@@ -159,13 +188,11 @@ class KlvTsRecordController : AsyncBaseRecordController() {
         }
     }
 
-    override fun setAudioFormat(format: MediaFormat) {
+    private fun applyAudioFormat() {
+        val format = audioFormat ?: return
         audioPacket.sendAudioInfo(format.getInteger(MediaFormat.KEY_SAMPLE_RATE),
             format.getInteger(MediaFormat.KEY_CHANNEL_COUNT) > 1, getAudioCodec())
-    }
-
-    override fun resetFormats() {
-        videoReady = false
+        audioReady = true
     }
 
     private companion object {

@@ -8,7 +8,6 @@ import android.os.Build
 import android.os.SystemClock
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
-import java.time.DateTimeException
 
 /**
  * Per-frame timing of the video, set by the app before the stream starts
@@ -56,8 +55,8 @@ object FrameTiming {
     if (Build.VERSION.SDK_INT >= 29) {
       try {
         return Time(SystemClock.currentGnssTimeClock().millis(), true)
-      } catch (e: DateTimeException) {
-        // no fix yet
+      } catch (e: RuntimeException) {
+        // DateTimeException (API 26) while there is no fix yet
       }
     }
     return Time(System.currentTimeMillis(), false)
