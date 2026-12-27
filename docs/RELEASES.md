@@ -25,7 +25,9 @@ next version exists. A resubmission is always a new version.
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
 | 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
-## 1.2.10 — not yet submitted
+## 1.2.10 (102105080 / 102105090) — signed 2026-12-27, not yet published
+
+Signed by tak.gov for ATAK 5.8 and 5.9. Publication waits for an outdoor test.
 
 - The sensor roll (tag 20) is sent with the camera looking straight down or up:
   the heading is then the one the top of the picture points to, and the roll 0.
