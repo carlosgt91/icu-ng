@@ -99,8 +99,11 @@ echo
 echo "== streams"
 ffprobe -hide_banner -loglevel error -show_entries stream=index,codec_type,codec_name,profile,width,height,avg_frame_rate \
   -of compact=p=0 "$capture" || true
-if ! ffprobe -hide_banner -loglevel error -select_streams d -show_entries stream=codec_name \
-    -of csv=p=0 "$capture" | grep -q klv; then
+# Not piped into grep -q: it closes the pipe early and, under pipefail, the
+# ffprobe that dies of it reads as "no KLV".
+data_codecs=$(ffprobe -hide_banner -loglevel error -select_streams d -show_entries stream=codec_name \
+    -of csv=p=0 "$capture" || true)
+if [[ "$data_codecs" != *klv* ]]; then
   echo "no KLV data stream in the capture" >&2
   exit 2
 fi
