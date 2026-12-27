@@ -126,7 +126,6 @@ Conçu pour les exigences strictes des réseaux militaires et gouvernementaux :
 
 Prochaines évolutions prévues (l'ordre peut changer selon les retours) :
 
-- **Instantané géoréférencé :** un simple appui capture une image et la place sur la carte sous forme de marqueur avec la photo, partageable avec l'équipe.
 - **Profil faible bande passante :** préréglage en un appui (faible résolution et fréquence d'images, sans audio) pour les liaisons radio ou satellite limitées.
 
 ### 💬 Retours bienvenus

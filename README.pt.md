@@ -126,7 +126,6 @@ Concebido para as exigências rigorosas de redes militares e governamentais:
 
 Próximos itens planeados (a ordem pode mudar consoante o feedback):
 
-- **Captura georreferenciada:** um toque captura um fotograma e coloca-o no mapa como marcador com a imagem, partilhável com a equipa.
 - **Perfil de baixa largura de banda:** predefinição de um toque (baixa resolução e taxa de fotogramas, sem áudio) para ligações de rádio ou satélite fracas.
 
 ### 💬 Feedback bem-vindo
