@@ -80,6 +80,7 @@ aa4dada180c25c1bda952b537fe36cad38b761eccf789de58658ba3d3e755bc7  ICU-NG-Capture
 
 ### 2. NATO / STANAG 4609 & MISB KLV Compliance
 * **Over SRT:** an MPEG-TS with synchronous KLV (MISB ST 1402), ST 0604 time stamps and MPEG-2 AAC, checked with the open-source [stanag4609](https://pypi.org/project/stanag4609/) verifier (`tools/klv-check/`). Not formally certified.
+* **Over plain UDP** (next version, `udp://host:port` with SRT selected, unicast or multicast): the same MPEG-TS, sent directly by the phone with no server. Unencrypted: only for networks that are already protected.
 * **Over RTSP/RTSPS:** the KLV is a separate RTP track (RFC 6597), not MPEG-TS; what a video server remuxes from it is not ST 1402 conformant. Use SRT where STANAG 4609 matters.
 * **MISB ST 0601 & ST 0902:** KLV metadata packets more than twice per second:
   * Platform Position & Ellipsoid Altitude (Tags 13, 14, 15).
@@ -101,7 +102,8 @@ aa4dada180c25c1bda952b537fe36cad38b761eccf789de58658ba3d3e755bc7  ICU-NG-Capture
 * Keep streaming while the screen is locked, preserving battery life and operational discipline during covert operations.
 
 ### 5. Multi-Protocol & High-Performance Encoding
-* Protocols supported: **RTSP** (RFC 2326), **RTSPS** (TLS encrypted), and **SRT** (Secure Reliable Transport with AES encryption and passphrase).
+* Protocols supported: **RTSP** (RFC 2326), **RTSPS** (TLS encrypted), and **SRT** (Secure Reliable Transport with AES encryption and passphrase); plain MPEG-TS over **UDP** in the next version.
+* **Geotagged snapshot** (next version): one tap puts the current frame on the map as a marker with the picture.
 * Codecs: **H.264 (AVC) Main Profile** and **H.265 (HEVC)**.
 * Constant Frame Rate (CFR) clock generator and configurable adaptive bitrate.
 * Full compatibility with internal lenses and external **USB UVC / OTG** bodycams or scope optics.
@@ -119,6 +121,7 @@ Designed from the ground up for strict military and enterprise IT environments:
 | **RTSP** | `8554` | Outbound only | Clear TCP | Legacy video ingest |
 | **RTSPS** | `8555` | Outbound only | TLS over TCP | Secure enterprise streaming |
 | **SRT** | `8890` | Outbound only | UDP / AES-128/256 | Resilient, low-latency delivery |
+| **UDP** (next version) | chosen by user | Outbound only | **None** | Direct MPEG-TS on protected networks, multicast |
 
 * **Zero Inbound Ports:** No listening sockets or open network attack vectors on the mobile EUD.
 * **Zero Telemetry / Air-Gapped:** Zero cloud dependencies, zero external tracking, zero unauthorized network calls.
@@ -130,7 +133,6 @@ Designed from the ground up for strict military and enterprise IT environments:
 
 Next planned items (order may change with feedback):
 
-- **Geotagged snapshot:** one tap grabs a frame and drops it on the map as a marker with the image, shareable with the team.
 - **Low-bandwidth profile:** one-tap preset (low resolution and frame rate, no audio) for weak radio or satellite links.
 
 ### 💬 Feedback welcome

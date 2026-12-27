@@ -23,7 +23,7 @@ delete the entries you do not want to set. In XML, write `&` in a URL as `&amp;`
 | Key | Class | Values | Default |
 |---|---|---|---|
 | `icung.protocol` | Integer | 0 RTSP, 1 RTSPS, 2 SRT | 0 |
-| `icung.url` | String | `rtsp://`, `rtsps://` or `srt://` URL, matching the protocol. RTSP credentials go in the URL (`rtsp://user:password@host/path`) | empty |
+| `icung.url` | String | `rtsp://`, `rtsps://` or `srt://` URL, matching the protocol; with SRT also `udp://host:port` (plain MPEG-TS, unencrypted, no passphrase). RTSP credentials go in the URL (`rtsp://user:password@host/path`) | empty |
 | `icung.trust_all_certs` | Boolean | RTSPS: accept any server certificate | false |
 | `icung.srt_passphrase` | String | SRT: 10–79 characters, empty for no encryption | empty |
 | `icung.srt_encryption` | Integer | 0 AES-128, 1 AES-192, 2 AES-256 | 0 |

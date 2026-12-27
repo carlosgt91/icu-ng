@@ -3,7 +3,7 @@
 
 #show: userguide.with(
    plugin-name: "ICU NG",
-   plugin-version: "1.2.8",
+   plugin-version: "1.2.10",
    platform: "ATAK",
    platform-version: "5.9.0",
 )
@@ -76,6 +76,7 @@ s'éteint.
   met en pause après une minute ; touchez l’image pour le reprendre.
 - *État* et qui diffuse (ICU NG Capture ou le plugin).
 - *Caméra* : arrière, avant, USB ou *Réseau (RTSP)*. Peut être changée en cours de diffusion, sans coupure.
+- *Photo* (sur l'aperçu) : place l'image actuelle sur la carte, sous forme de marqueur à votre position avec la photo jointe. Ouvrez le marqueur pour la voir ou l'envoyer.
 - *Qualité* : résolution, fps, débit, microphone, enregistrement.
 - *Paramètres* : connexion au serveur et KLV.
 - *Diffuser / Arrêter*.
@@ -90,7 +91,7 @@ Tout est enregistré instantanément : le bouton REC diffuse avec ce que contien
   #image("3b.png", width: 100%)
 ][
 Le bouton *Paramètres* ouvre :
-- *Protocole et URL* du serveur : `rtsp://`, `rtsps://` ou `srt://`.
+- *Protocole et URL* du serveur : `rtsp://`, `rtsps://` ou `srt://`. Avec SRT sélectionné, `udp://host:port` envoie sans serveur, *non chiffré*.
 - *QR* : lit l'URL du serveur à partir d'un code QR.
 - *KLV* : envoie la télémétrie avec la vidéo. En dessous : classification, pays (trois lettres, p. ex. FRA) et ID de mission (laissé vide, c'est votre callsign suivi de la date UTC, p. ex. ALFA-1-20261031), inclus dans chaque paquet.
 
@@ -149,6 +150,7 @@ reprend automatiquement la diffusion dès le rétablissement de la connexion.
   lui-même) l'affichent en surimpression sur la vidéo et sur la carte, et peuvent
   projeter la vidéo sur la carte.
 - Par SRT, le KLV voyage dans le MPEG-TS, synchronisé avec la vidéo (MISB ST 1402). Par RTSP/RTSPS, il voyage comme une piste RTP distincte (RFC 6597).
+- *UDP simple* (`udp://`, unicast ou multicast, `?ttl=` 16 par défaut) transporte le même MPEG-TS que SRT, sans retransmission. La vidéo n'est proposée aux autres utilisateurs d'ATAK que lorsque l'adresse est multicast.
 - Avec une *caméra USB* ou la *source réseau*, le KLV n'est pas envoyé : on ne sait pas vers où elle pointe.
 - *STANAG 4609* : le KLV contient l'ensemble minimal complet de métadonnées MISB ST 0902, dont le marquage de sécurité (MISB ST 0102 : classification et pays), l'ID de mission et un identifiant stable de la caméra et du téléphone (MISB ST 1204), et chaque image vidéo porte son heure UTC (MISB ST 0604), pour que les récepteurs puissent associer image et télémétrie.
 ]

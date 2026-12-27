@@ -297,3 +297,14 @@ ST 1402 allows neither as asynchronous (0xBD, no PTS) nor as synchronous
 (0x15) carriage, and flags its AAC as MPEG-4 ADTS under stream_type 0x0F.
 A NATO-grade 4609 output needs a conformant remuxer on the server.
 
+## Next version (not submitted)
+
+- *Photo* button on the preview: the current frame goes on the map as a marker
+  at your position, with the picture attached.
+- `udp://host:port` under the SRT protocol: the same MPEG-TS, KLV included,
+  sent directly as UDP datagrams, unicast or multicast. Not encrypted; a
+  passphrase is refused. Needs the matching ICU NG Capture.
+- Checked on the ATAK 5.9 emulator: two captures, stanag4609 0.4.0 passes
+  everything but the PCR interval (6 and 1 gaps of 101-213 ms, each a stall
+  of the encoder). In the second, loaded, run the video time stamps fell far
+  behind the audio's: check both on a real phone before release.

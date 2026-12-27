@@ -3,7 +3,7 @@
 
 #show: userguide.with(
    plugin-name: "ICU NG",
-   plugin-version: "1.2.8",
+   plugin-version: "1.2.10",
    platform: "ATAK",
    platform-version: "5.9.0",
 )
@@ -76,6 +76,7 @@ Estados:
   minuto para ahorrar batería; toca la imagen para reanudarla.
 - *Estado* y quién emite (ICU NG Capture o el plugin).
 - *Cámara*: trasera, frontal, USB o *Red (RTSP)*. Se puede cambiar emitiendo, sin cortar.
+- *Foto* (en la vista previa): coloca el fotograma actual en el mapa, como un marcador en tu posición con la imagen adjunta. Abre el marcador para verla o enviarla.
 - *Calidad*: resolución, fps, bitrate, micrófono, grabación.
 - *Configuración*: conexión con el servidor y KLV.
 - *Emitir / Detener*.
@@ -90,7 +91,7 @@ Todo se guarda al momento: el botón REC emite con lo que tenga el panel.
   #image("3b.png", width: 100%)
 ][
 El botón *Configuración* abre:
-- *Protocolo y URL* del servidor: `rtsp://`, `rtsps://` o `srt://`.
+- *Protocolo y URL* del servidor: `rtsp://`, `rtsps://` o `srt://`. Con SRT seleccionado, `udp://host:port` envía sin servidor, *sin cifrar*.
 - *QR*: lee la URL del servidor de un código QR.
 - *KLV*: envía la telemetría con el vídeo. Debajo: clasificación, país (tres letras, p. ej. ESP) e ID de misión (si lo dejas vacío, es tu callsign con la fecha UTC, p. ej. ALFA-1-20261031), que van en cada paquete.
 
@@ -149,6 +150,7 @@ vuelve a emitir sola cuando hay conexión.
   ATAK, entre otros) lo muestran sobre el vídeo y en el mapa, y pueden proyectar
   ("planchar") el vídeo sobre el mapa.
 - Por SRT el KLV viaja dentro del MPEG-TS, sincronizado con el vídeo (MISB ST 1402). Por RTSP/RTSPS viaja como una pista RTP aparte (RFC 6597).
+- *UDP plano* (`udp://`, unicast o multicast, `?ttl=` por defecto 16) lleva el mismo MPEG-TS que SRT, sin retransmisión. A los demás usuarios de ATAK solo se les ofrece el vídeo cuando la dirección es multicast.
 - Con *cámara USB* o con la *fuente de red* no se envía KLV: no se sabe hacia dónde apunta.
 - *STANAG 4609*: el KLV incluye el conjunto mínimo de metadatos MISB ST 0902 completo, con el marcado de seguridad (MISB ST 0102: clasificación y país), el ID de misión y un identificador estable de la cámara y del teléfono (MISB ST 1204), y cada fotograma lleva su hora UTC (MISB ST 0604), para que los receptores puedan sincronizar imagen y telemetría.
 ]
