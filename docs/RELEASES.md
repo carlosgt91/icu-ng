@@ -25,7 +25,13 @@ next version exists. A resubmission is always a new version.
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
 | 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
-## 1.2.9 — prepared 2026-12-26, not yet submitted
+## 1.2.9 (102095080 / 102095090) — signed 2026-12-26
+
+Signed by tak.gov for ATAK 5.8 and 5.9. Checked on a Galaxy S21 with ATAK 5.9:
+SRT stream with the phone upright passes the `tools/klv-check` verifier
+(0 errors); lying flat, camera straight down, tag 20 (sensor roll) is not sent,
+and one KLV gap of 0.8 s was seen (limit 0.7 s). The 5.8 build has not been run
+on a device. Fortify findings: [FORTIFY.md](FORTIFY.md).
 
 - KLV is now sent over SRT, inside the MPEG-TS as synchronous metadata
   (MISB ST 1402): new module `rootencoder-srt/`, a modified copy of
