@@ -58,9 +58,8 @@ the plugin streams by itself, in the foreground only.
 _________________________________________________________________
 STATUS
 
-Version 1.2.10. KLV fixes (sensor roll looking straight down, 300 ms period,
-GNSS time stamps) and local recording as MPEG-TS with the KLV inside; checked
-with an open-source STANAG 4609 verifier. Not formally certified.
+Version 1.2.11. Fixes KLV loss when publishing over SRT to a MediaMTX-based
+server: all but one packet in 256 were dropped. Not formally certified.
 
 Prepared for tak.gov third-party submission.
 

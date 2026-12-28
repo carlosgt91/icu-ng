@@ -68,7 +68,7 @@ class SrtSender(
   private var audioPacket: BasePacket = AacPacket(limitSize, psiManager)
   private var videoPacket: BasePacket = H264Packet(limitSize, psiManager)
   // ICU NG: KLV metadata, fed by the same supplier as the RTSP client
-  private val klvPacket = KlvPacket(psiManager)
+  private val klvPacket = KlvPacket(psiManager, restartSequence = true)
   private var klvEnabled = false
   var socket: SrtSocket? = null
 
