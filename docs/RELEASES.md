@@ -25,6 +25,16 @@ next version exists. A resubmission is always a new version.
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
 | 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
+## 1.2.12 (102125080 / 102125090) — prepared 2026-12-28, not yet signed
+
+- Over SRT, the KLV sequence_number is held at 0 only when publishing to
+  MediaMTX (`publish:` stream id). Any other receiver gets the incrementing
+  number that H.222.0 asks for.
+- Checked on a Galaxy S21 (ATAK 5.9) with ICU NG Capture sending straight to an
+  SRT receiver: 112 s, 351 KLV packets, `stanag4609-verify` 0.4.0 PASS with no
+  errors. Position set by hand. Not tried with a NATO receiver. Publishing to
+  MediaMTX still delivers the KLV.
+
 ## 1.2.11 (102115080 / 102115090) — signed 2026-12-28
 
 - Over SRT, the KLV metadata_AU_cell_header now carries sequence_number 0.

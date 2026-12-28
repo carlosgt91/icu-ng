@@ -58,8 +58,9 @@ the plugin streams by itself, in the foreground only.
 _________________________________________________________________
 STATUS
 
-Version 1.2.11. Fixes KLV loss when publishing over SRT to a MediaMTX-based
-server: all but one packet in 256 were dropped. Not formally certified.
+Version 1.2.12. Over SRT, the KLV sequence number now increments for every
+receiver except a MediaMTX-based server. Checked with an open-source STANAG
+4609 verifier. Not formally certified.
 
 Prepared for tak.gov third-party submission.
 
