@@ -100,7 +100,7 @@ echo "== streams"
 ffprobe -hide_banner -loglevel error -show_entries stream=index,codec_type,codec_name,profile,width,height,avg_frame_rate \
   -of compact=p=0 "$capture" || true
 if ! ffprobe -hide_banner -loglevel error -select_streams d -show_entries stream=codec_name \
-    -of csv=p=0 "$capture" | grep -q klv; then
+    -of csv=p=0 "$capture" | grep klv >/dev/null; then
   echo "no KLV data stream in the capture" >&2
   exit 2
 fi

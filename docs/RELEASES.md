@@ -25,7 +25,7 @@ next version exists. A resubmission is always a new version.
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
 | 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
-## 1.2.11 (102115080 / 102115090) — prepared 2026-12-28, not yet signed
+## 1.2.11 (102115080 / 102115090) — signed 2026-12-28
 
 - Over SRT, the KLV metadata_AU_cell_header now carries sequence_number 0.
   MediaMTX (seen with 1.22.1) discards a cell whose number is not 0 inside its
@@ -35,10 +35,14 @@ next version exists. A resubmission is always a new version.
 - Checked on a Galaxy S21 with ICU NG Capture through MediaMTX: 187 packets in
   60 s with the screen on, 180 with it off. The same stream, as re-muxed by the
   server, still fails the STANAG 4609 verifier.
+- Signed 5.9 build on the same phone: 186 packets in 60 s with the screen on,
+  180 with it off, no parse errors. The 5.8 build has not been run on a device.
+- `tools/klv-check`: no longer reports "no KLV data stream" on a capture that
+  has one.
 
 ## 1.2.10 (102105080 / 102105090) — signed 2026-12-27, not published
 
-Signed by tak.gov for ATAK 5.8 and 5.9. Publication waits for an outdoor test.
+Signed by tak.gov for ATAK 5.8 and 5.9. Not published: its changes ship in 1.2.11.
 
 - The sensor roll (tag 20) is sent with the camera looking straight down or up:
   the heading is then the one the top of the picture points to, and the roll 0.
