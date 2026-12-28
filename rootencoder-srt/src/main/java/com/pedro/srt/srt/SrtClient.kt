@@ -272,6 +272,7 @@ class SrtClient(private val connectChecker: ConnectChecker) {
               connectChecker.onConnectionSuccess()
             }
             srtSender.socket = socket
+            srtSender.setStreamId(path)
             srtSender.start()
             handleServerPackets()
           }

@@ -25,7 +25,7 @@ class KlvPacket(
   // PES and drops every cell that does not start at 0, so 255 of 256 packets
   // were lost when publishing. H.222.0 wants it to increment: the local
   // recording keeps doing that.
-  private val restartSequence: Boolean = false
+  var restartSequence: Boolean = false
 ) {
 
   private var sequence = 0

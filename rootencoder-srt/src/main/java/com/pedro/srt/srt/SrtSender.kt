@@ -68,7 +68,12 @@ class SrtSender(
   private var audioPacket: BasePacket = AacPacket(limitSize, psiManager)
   private var videoPacket: BasePacket = H264Packet(limitSize, psiManager)
   // ICU NG: KLV metadata, fed by the same supplier as the RTSP client
-  private val klvPacket = KlvPacket(psiManager, restartSequence = true)
+  private val klvPacket = KlvPacket(psiManager)
+  // ICU NG: the workaround is for MediaMTX only; any other receiver gets the
+  // sequence number that H.222.0 asks for
+  fun setStreamId(streamId: String) {
+    klvPacket.restartSequence = isMediaMtxPublish(streamId)
+  }
   private var klvEnabled = false
   var socket: SrtSocket? = null
 
@@ -212,3 +217,7 @@ class SrtSender(
     }
   }
 }
+
+/** The two stream id syntaxes MediaMTX publishes with. */
+internal fun isMediaMtxPublish(streamId: String): Boolean =
+  streamId.startsWith("publish:") || (streamId.startsWith("#!::") && "m=publish" in streamId)
