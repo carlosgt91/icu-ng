@@ -25,8 +25,14 @@ next version exists. A resubmission is always a new version.
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
 | 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
-## Next version — not prepared
+## 1.2.14 (102145080 / 102145090) — prepared 2026-12-30, not yet signed
 
+- Includes everything prepared for 1.2.13, which is signed and not published:
+  its two faults below were found on a phone.
+- Switching SRT → RTSP → SRT no longer corrupts a URL written as
+  `srt://host:port/publish:path:user:pass`.
+- A stream started with the microphone off carries no audio track; in 1.2.13
+  it sent a silent one at about 64 kbps.
 - RTSPS now checks that the certificate belongs to the server in the URL, not
   only that a trusted authority signed it. A server reached by an address its
   certificate does not name needs "trust all certificates".

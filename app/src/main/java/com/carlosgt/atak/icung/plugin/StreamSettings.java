@@ -356,7 +356,10 @@ public final class StreamSettings {
         try {
             java.net.URI uri = new java.net.URI(url);
             String path = uri.getRawPath() == null ? "" : uri.getRawPath().replaceAll("^/+", "");
-            if (uri.getHost() == null || path.isEmpty() || uri.getRawQuery() != null) return null;
+            // "publish:..." is an SRT streamid that was left behind an rtsp scheme,
+            // not an RTSP path: wrapping it again would corrupt it.
+            if (uri.getHost() == null || path.isEmpty() || uri.getRawQuery() != null
+                    || path.startsWith("publish:") || path.startsWith("read:")) return null;
             String streamId = "publish:" + path;
             String userInfo = uri.getRawUserInfo();
             if (userInfo != null) {
@@ -374,11 +377,12 @@ public final class StreamSettings {
         }
     }
 
-    // The way back. Null for any other kind of streamid.
+    // The way back, from either form of the streamid: ?streamid=publish:... or
+    // srt://host:port/publish:... Null for any other kind of streamid.
     private static String srtToRtsp(String url, String scheme) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile(
-                "srt://(\\[[^\\]]+\\]|[^:/?@]+)(?::[0-9]+)?/?\\?streamid=(?:publish|read):"
-                        + "([^:&]+)(?::([^:&]*):([^:&]*))?(?:&.*)?").matcher(url);
+                "srt://(\\[[^\\]]+\\]|[^:/?@]+)(?::[0-9]+)?(?:/?\\?streamid=|/)(?:publish|read):"
+                        + "([^:&?]+)(?::([^:&?]*):([^:&?]*))?(?:[&?].*)?").matcher(url);
         if (!m.matches()) return null;
         String userInfo = m.group(3) == null ? ""
                 : encodeUserInfo(m.group(3)) + ":" + encodeUserInfo(m.group(4)) + "@";

@@ -109,6 +109,8 @@ public class StreamController implements ConnectChecker {
     // Resolution and fps the stream's encoder was built with.
     private String streamEncoderKey;
     private MicrophoneSource microphone;
+    // False when the stream started muted: no audio track was announced.
+    private boolean audioAnnounced;
     private BitrateAdapter bitrateAdapter;
     private volatile boolean adaptiveBitrate;
     private boolean previewPaused;
@@ -277,6 +279,13 @@ public class StreamController implements ConnectChecker {
         }
 
         activeSettings = settings;
+        // Muted from the start: leave the audio track out.
+        audioAnnounced = settings.microphone;
+        if (settings.protocol == StreamSettings.PROTOCOL_SRT) {
+            ((SrtStreamClient) stream.getStreamClient()).setOnlyVideo(!audioAnnounced);
+        } else {
+            ((RtspStreamClient) stream.getStreamClient()).setOnlyVideo(!audioAnnounced);
+        }
         // Before startStream(): the RTSP client decides whether to announce
         // the KLV track when it connects, from whether a supplier is set.
         startKlv(settings.camera);
@@ -634,6 +643,12 @@ public class StreamController implements ConnectChecker {
         if (remoteLive) {
             captureLink.setLiveOptions(s.videoBitrate(), s.adaptiveBitrate, !s.microphone);
         } else if (stream != null && stream.isStreaming()) {
+            if (s.microphone && !audioAnnounced) {
+                // The audio track can only be added by connecting again.
+                stopStreamOnly();
+                startStream(s);
+                return;
+            }
             applyLocalLiveOptions(s);
         }
     }

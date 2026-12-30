@@ -113,6 +113,8 @@ public class CaptureService extends Service implements ConnectChecker {
 
     private StreamBase stream;
     private MicrophoneSource microphone;
+    // False when the stream started muted: no audio track was announced.
+    private boolean audioAnnounced;
     private BitrateAdapter bitrateAdapter;
     private volatile boolean adaptiveBitrate;
     private Intent config;
@@ -314,6 +316,14 @@ public class CaptureService extends Service implements ConnectChecker {
                             .setPassphrase(passphrase, SRT_ENCRYPTION_TYPES[enc]);
                 }
             }
+            // Muted from the start: leave the audio track out, a silent one
+            // still costs about 64 kbps.
+            audioAnnounced = !config.getBooleanExtra(CaptureContract.EXTRA_MUTED, false);
+            if (protocol == 2) {
+                ((SrtStreamClient) stream.getStreamClient()).setOnlyVideo(!audioAnnounced);
+            } else {
+                ((RtspStreamClient) stream.getStreamClient()).setOnlyVideo(!audioAnnounced);
+            }
             // Before startStream(): the RTSP client decides whether to
             // announce the KLV track when it connects, from whether a
             // supplier is set. The SRT muxer does the same for its PMT.
@@ -361,6 +371,10 @@ public class CaptureService extends Service implements ConnectChecker {
                     .putExtra(CaptureContract.EXTRA_MUTED, muted);
         }
         if (stream == null) return;
+        if (!muted && !audioAnnounced && stream.isStreaming()) {
+            connect(); // the audio track can only be added by connecting again
+            return;
+        }
         Log.i(TAG, "opciones: " + bitrate / 1024 + " kbps, adaptativo " + adaptive
                 + ", microfono " + (muted ? "silenciado" : "activo"));
         if (muted) microphone.mute();

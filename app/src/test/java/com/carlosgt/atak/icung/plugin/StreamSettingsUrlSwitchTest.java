@@ -30,6 +30,20 @@ public class StreamSettingsUrlSwitchTest {
     }
 
     @Test
+    public void streamIdInThePathConvertsAndSurvivesTheRoundTrip() {
+        String rtsp = to("srt://host:8890/publish:cam:user:key", StreamSettings.PROTOCOL_RTSP);
+        assertEquals("rtsp://user:key@host:8554/cam", rtsp);
+        assertEquals("srt://host:8890?streamid=publish:cam:user:key",
+                to(rtsp, StreamSettings.PROTOCOL_SRT));
+    }
+
+    @Test
+    public void aLeftoverStreamIdIsNotWrappedAgain() {
+        assertEquals("srt://host:8890/publish:cam",
+                to("rtsp://host:8890/publish:cam", StreamSettings.PROTOCOL_SRT));
+    }
+
+    @Test
     public void sameProtocolChangesNothing() {
         String srt = "srt://host:8890?streamid=publish:cam";
         assertEquals(srt, to(srt, StreamSettings.PROTOCOL_SRT));
