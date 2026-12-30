@@ -837,7 +837,7 @@ public class StreamController implements ConnectChecker {
         return credentials < 0 ? rest : rest.substring(0, credentials);
     }
 
-    /** IPv4 224.0.0.0/4, without a name lookup. */
+    /** IPv4 multicast (first octet 224 to 239), without a name lookup. */
     static boolean isMulticast(String host) {
         return host != null && host.matches("(22[4-9]|23[0-9])(\\.\\d{1,3}){3}");
     }

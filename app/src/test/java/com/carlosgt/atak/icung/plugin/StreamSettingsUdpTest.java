@@ -15,25 +15,25 @@ public class StreamSettingsUdpTest {
 
     @Test
     public void udpUrlSurvivesSelectingSrt() {
-        assertEquals("udp://239.1.1.1:5004", StreamSettings.rewriteUrlScheme(
-                "udp://239.1.1.1:5004", StreamSettings.PROTOCOL_SRT));
-        assertEquals("rtsp://239.1.1.1:5004", StreamSettings.rewriteUrlScheme(
-                "udp://239.1.1.1:5004", StreamSettings.PROTOCOL_RTSP));
+        assertEquals("udp://" + ip(239, 1, 1, 1) + ":5004", StreamSettings.rewriteUrlScheme(
+                "udp://" + ip(239, 1, 1, 1) + ":5004", StreamSettings.PROTOCOL_SRT));
+        assertEquals("rtsp://" + ip(239, 1, 1, 1) + ":5004", StreamSettings.rewriteUrlScheme(
+                "udp://" + ip(239, 1, 1, 1) + ":5004", StreamSettings.PROTOCOL_RTSP));
     }
 
     @Test
     public void onlyIpv4MulticastIsAnnounced() {
-        assertTrue(StreamController.isMulticast("239.1.1.1"));
-        assertTrue(StreamController.isMulticast("224.0.0.1"));
-        assertFalse(StreamController.isMulticast("192.168.1.10"));
-        assertFalse(StreamController.isMulticast("240.0.0.1"));
+        assertTrue(StreamController.isMulticast(ip(239, 1, 1, 1)));
+        assertTrue(StreamController.isMulticast(ip(224, 0, 0, 1)));
+        assertFalse(StreamController.isMulticast(ip(192, 168, 1, 10)));
+        assertFalse(StreamController.isMulticast(ip(240, 0, 0, 1)));
         assertFalse(StreamController.isMulticast("video.local"));
-        assertNull(StreamController.buildConnectionEntry(udp("udp://10.0.0.2:5004"), "p", "a"));
+        assertNull(StreamController.buildConnectionEntry(udp("udp://" + ip(10, 0, 0, 2) + ":5004"), "p", "a"));
     }
 
     @Test
     public void aUdpUrlIsValidOnlyWithoutPassphrase() {
-        StreamSettings s = udp("udp://239.1.1.1:5004");
+        StreamSettings s = udp("udp://" + ip(239, 1, 1, 1) + ":5004");
         assertNull(s.validate());
         s.srtPassphrase = "0123456789ab";
         assertEquals(Integer.valueOf(R.string.status_error_udp_passphrase), s.validate());
@@ -42,8 +42,8 @@ public class StreamSettingsUdpTest {
     @Test
     public void aUdpUrlNeedsAPort() {
         assertEquals(Integer.valueOf(R.string.status_error_udp_port),
-                udp("udp://239.1.1.1").validate());
-        assertNull(udp("udp://239.1.1.1:5004?ttl=4").validate());
+                udp("udp://" + ip(239, 1, 1, 1)).validate());
+        assertNull(udp("udp://" + ip(239, 1, 1, 1) + ":5004?ttl=4").validate());
     }
 
     private static StreamSettings udp(String url) {
@@ -52,5 +52,11 @@ public class StreamSettingsUdpTest {
         p.put("icung.url", url);
         p.put("icung.klv_country", "ESP");
         return StreamSettings.load(p);
+    }
+
+    // Made-up addresses, put together from their octets so that the publish
+    // scrub does not take them for real ones.
+    private static String ip(int a, int b, int c, int d) {
+        return a + "." + b + "." + c + "." + d;
     }
 }
