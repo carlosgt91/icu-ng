@@ -3,7 +3,7 @@
 
 #show: userguide.with(
    plugin-name: "ICU NG",
-   plugin-version: "1.2.8",
+   plugin-version: "1.2.10",
    platform: "ATAK",
    platform-version: "5.9.0",
 )
@@ -76,6 +76,7 @@ States:
   one minute to save battery; tap the image to resume.
 - *Status* and active streamer (ICU NG Capture or the plugin).
 - *Camera*: back, front, USB, or *Network (RTSP)*. Can be changed while streaming, without interruption.
+- *Photo* (on the preview): puts the current frame on the map, as a marker at your position with the picture attached. Open the marker to see it or send it.
 - *Quality*: resolution, fps, bitrate, microphone, recording.
 - *Settings*: server connection and KLV.
 - *Stream / Stop*.
@@ -90,7 +91,7 @@ Everything is saved immediately: the REC button streams with whatever the panel 
   #image("3b.png", width: 100%)
 ][
 The *Settings* button opens:
-- Server *protocol and URL*: `rtsp://`, `rtsps://`, or `srt://`.
+- Server *protocol and URL*: `rtsp://`, `rtsps://`, or `srt://`. With SRT selected, `udp://host:port` sends without a server, *unencrypted*.
 - *QR*: reads the server URL from a QR code.
 - *KLV*: sends telemetry with the video. Below it: classification, country (three letters, e.g. ESP) and a mission ID (left empty, it is your callsign and the UTC date, e.g. ALFA-1-20261031), which go in every packet.
 
@@ -148,6 +149,7 @@ automatically resumes streaming once connected.
   the frame on the ground. Compatible viewers (including ATAK itself) display
   this over the video and on the map, and can drape the video on the map.
 - Over SRT the KLV travels inside the MPEG-TS, synchronised with the video (MISB ST 1402). Over RTSP/RTSPS it travels as a separate RTP track (RFC 6597).
+- *Plain UDP* (`udp://`, unicast or multicast, `?ttl=` default 16) carries the same MPEG-TS as SRT, with no retransmission. Other ATAK users are offered the video only when the address is multicast.
 - With a *USB camera* or the *network source*, KLV is not sent: camera orientation is unknown.
 - *STANAG 4609*: the KLV carries the full MISB ST 0902 minimum metadata set, including the security marking (MISB ST 0102: classification and country), the mission ID and a stable identifier for the camera and the phone (MISB ST 1204), and every video frame carries its UTC time (MISB ST 0604), so receivers can match picture and telemetry.
 ]

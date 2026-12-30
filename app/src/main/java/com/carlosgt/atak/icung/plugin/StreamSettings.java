@@ -284,8 +284,17 @@ public final class StreamSettings {
 
     /** @return null if valid, otherwise the string resource id of the error. */
     public Integer validate() {
-        if (!expectedScheme().equals(parseUrlScheme(url))) {
+        String scheme = parseUrlScheme(url);
+        // Plain MPEG-TS over UDP goes out through the SRT muxer.
+        boolean udp = protocol == PROTOCOL_SRT && scheme.equals("udp");
+        if (!udp && !expectedScheme().equals(scheme)) {
             return R.string.status_error_scheme_format;
+        }
+        if (udp && !url.matches("udp://[^:/?]+:[0-9]{1,5}([/?].*)?")) {
+            return R.string.status_error_udp_port;
+        }
+        if (udp && !srtPassphrase.isEmpty()) {
+            return R.string.status_error_udp_passphrase;
         }
         if (protocol == PROTOCOL_SRT && !srtPassphrase.isEmpty()
                 && (srtPassphrase.length() < 10 || srtPassphrase.length() > 79)) {
@@ -326,6 +335,7 @@ public final class StreamSettings {
     static String rewriteUrlScheme(String url, int position) {
         String scheme = position == PROTOCOL_RTSPS ? "rtsps"
                 : position == PROTOCOL_SRT ? "srt" : "rtsp";
+        if (position == PROTOCOL_SRT && url.startsWith("udp://")) return url;
         int schemeEnd = url.indexOf("://");
         String rest = schemeEnd >= 0 ? url.substring(schemeEnd + 3) : url;
         return scheme + "://" + rest;

@@ -531,6 +531,10 @@ public class StreamController implements ConnectChecker {
         return true;
     }
 
+    boolean isPreviewPaused() {
+        return previewPaused;
+    }
+
     public void resumePreview() {
         if (previewPaused && previewSurface != null
                 && previewSurface.getHolder().getSurface().isValid()) {
@@ -833,6 +837,11 @@ public class StreamController implements ConnectChecker {
         return credentials < 0 ? rest : rest.substring(0, credentials);
     }
 
+    /** IPv4 224.0.0.0/4, without a name lookup. */
+    static boolean isMulticast(String host) {
+        return host != null && host.matches("(22[4-9]|23[0-9])(\\.\\d{1,3}){3}");
+    }
+
     private ConnectionEntry buildConnectionEntry(StreamSettings settings) {
         return buildConnectionEntry(settings, pluginContext.getPackageName(), streamAlias());
     }
@@ -850,6 +859,19 @@ public class StreamController implements ConnectChecker {
         ConnectionEntry.Protocol cotProtocol = srt
                 ? ConnectionEntry.Protocol.SRT
                 : ConnectionEntry.Protocol.RTSP;
+
+        if ("udp".equals(uri.getScheme())) {
+            // Only a multicast group is something other ATAKs can open.
+            if (!isMulticast(uri.getHost()) || uri.getPort() <= 0) return null;
+            return new ConnectionEntry.Builder()
+                    .setUID(packageName + "." + System.currentTimeMillis())
+                    .setAlias(alias)
+                    .setAddress(uri.getHost())
+                    .setPort(uri.getPort())
+                    .setProtocol(ConnectionEntry.Protocol.UDP)
+                    .setSource(ConnectionEntry.Source.EXTERNAL)
+                    .build();
+        }
 
         String path = null;
         if (uri.getRawQuery() != null) {
@@ -921,9 +943,10 @@ public class StreamController implements ConnectChecker {
         ceDetail.setAttribute("address", entry.getAddress() != null ? entry.getAddress() : "");
         ceDetail.setAttribute("port", String.valueOf(entry.getPort()));
         ceDetail.setAttribute("path", entry.getPath() != null ? entry.getPath() : "");
-        String protoStr = (entry.getProtocol() == ConnectionEntry.Protocol.SRT) ? "srt" : "rtsp";
+        String protoStr = entry.getProtocol() == ConnectionEntry.Protocol.SRT ? "srt"
+                : entry.getProtocol() == ConnectionEntry.Protocol.UDP ? "udp" : "rtsp";
         ceDetail.setAttribute("protocol", protoStr);
-        ceDetail.setAttribute("rtspReliable", "1");
+        if (protoStr.equals("rtsp")) ceDetail.setAttribute("rtspReliable", "1");
         if (entry.getAlias() != null && !entry.getAlias().isEmpty()) {
             ceDetail.setAttribute("alias", entry.getAlias());
         }

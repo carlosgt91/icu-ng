@@ -17,10 +17,9 @@ Igualar el conjunto de funcionalidad de OpenTAK_ICU (protocolos, codecs, auth+ci
 
 El plugin solo captura y *publica* (RootEncoder → RTSP/RTSPS/SRT). No es responsabilidad de este subproyecto desplegar ni gestionar el servidor receptor — eso es aparte. Como referencia de qué tipo de servidor puede recibirlo: [raytheonbbn/tak-video-restreamer](https://github.com/raytheonbbn/tak-video-restreamer) (Flask + MediaMTX + FFmpeg) es un ejemplo de receptor compatible con RTSP/RTSPS/SRT/RTMP que redistribuye a ATAK/WinTAK/CloudTAK — sirve para saber contra qué protocolo/formato desarrollar el publicador, nada más.
 
-## Pendiente de definir
+## Estado
 
-- Qué funcionalidad concreta se replica primero (probablemente: RTSP/RTSPS básico con audio, antes que SRT/multicast).
-- Punto de integración exacto en el menú nativo de ATAK (extension point) — ver la skill `atak-plugin` para referencia de extension points.
+Plugin publicado: ver `docs/RELEASES.md` (envíos a tak.gov) y la hoja de ruta del `README.md`.
 
 Repositorio propio (`carlosgt91/icu-ng`), incluido como submódulo `icu-replacement/` en el monorepo `atak-plugins`: ver su `CLAUDE.md` para el entorno de build (contenedor `atak-dev`, SDK de ATAK fuera del repo).
 

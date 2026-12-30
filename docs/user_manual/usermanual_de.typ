@@ -3,7 +3,7 @@
 
 #show: userguide.with(
    plugin-name: "ICU NG",
-   plugin-version: "1.2.8",
+   plugin-version: "1.2.10",
    platform: "ATAK",
    platform-version: "5.9.0",
 )
@@ -76,6 +76,7 @@ Status:
   einer Minute; Bild antippen, um fortzufahren.
 - *Status* und wer streamt (ICU NG Capture oder das Plugin).
 - *Kamera*: Rückkamera, Frontkamera, USB oder *Netzwerk (RTSP)*. Kann während des Streamings ohne Unterbrechung gewechselt werden.
+- *Foto* (in der Vorschau): legt das aktuelle Bild auf der Karte ab, als Markierung an Ihrer Position mit angehängtem Bild. Öffnen Sie die Markierung, um es anzusehen oder zu senden.
 - *Qualität*: Auflösung, fps, Bitrate, Mikrofon, Aufnahme.
 - *Einstellungen*: Serververbindung und KLV.
 - *Streamen / Stoppen*.
@@ -90,7 +91,7 @@ Alles wird sofort gespeichert: Die REC-Schaltfläche streamt mit dem, was das Be
   #image("3b.png", width: 100%)
 ][
 Die Schaltfläche *Einstellungen* öffnet:
-- *Protokoll und URL* des Servers: `rtsp://`, `rtsps://` oder `srt://`.
+- *Protokoll und URL* des Servers: `rtsp://`, `rtsps://` oder `srt://`. Bei ausgewähltem SRT sendet `udp://host:port` ohne Server, *unverschlüsselt*.
 - *QR*: Liest die Server-URL aus einem QR-Code.
 - *KLV*: Sendet die Telemetrie mit dem Video. Darunter: Klassifizierung, Land (drei Buchstaben, z. B. DEU) und Missions-ID (falls leer: Ihr Callsign mit dem UTC-Datum, z. B. ALFA-1-20261031), die in jedem Paket stehen.
 
@@ -149,6 +150,7 @@ erneut und streamt automatisch weiter, sobald eine Verbindung besteht.
   blenden dies über dem Video und auf der Karte ein und können das Video auf die
   Karte projizieren.
 - Über SRT wird das KLV synchronisiert mit dem Video im MPEG-TS übertragen (MISB ST 1402). Über RTSP/RTSPS wird es als eigene RTP-Spur übertragen (RFC 6597).
+- *Einfaches UDP* (`udp://`, Unicast oder Multicast, `?ttl=` standardmäßig 16) überträgt dasselbe MPEG-TS wie SRT, ohne erneute Übertragung. Anderen ATAK-Benutzern wird das Video nur angeboten, wenn die Adresse Multicast ist.
 - Bei einer *USB-Kamera* oder der *Netzwerkquelle* wird kein KLV gesendet: Die Ausrichtung der Kamera ist unbekannt.
 - *STANAG 4609*: Das KLV enthält den vollständigen Mindestmetadatensatz nach MISB ST 0902, darunter die Sicherheitskennzeichnung (MISB ST 0102: Klassifizierung und Land), die Missions-ID und eine stabile Kennung für Kamera und Telefon (MISB ST 1204), und jedes Videobild trägt seine UTC-Zeit (MISB ST 0604), damit Empfänger Bild und Telemetrie zuordnen können.
 ]

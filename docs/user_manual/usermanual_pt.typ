@@ -3,7 +3,7 @@
 
 #show: userguide.with(
    plugin-name: "ICU NG",
-   plugin-version: "1.2.8",
+   plugin-version: "1.2.10",
    platform: "ATAK",
    platform-version: "5.9.0",
 )
@@ -76,6 +76,7 @@ Estados:
   pausa ao fim de um minuto; toque na imagem para retomar.
 - *Estado* e componente emissor (ICU NG Capture ou o plugin).
 - *Câmara*: traseira, frontal, USB ou *Rede (RTSP)*. Pode ser alterada durante a transmissão, sem cortes.
+- *Foto* (na pré-visualização): coloca o fotograma atual no mapa, como um marcador na sua posição com a imagem anexada. Abra o marcador para a ver ou enviar.
 - *Qualidade*: resolução, fps, taxa de bits, microfone, gravação.
 - *Definições*: ligação ao servidor e KLV.
 - *Transmitir / Parar*.
@@ -90,7 +91,7 @@ Tudo é guardado no momento: o botão REC transmite com o que o painel tiver.
   #image("3b.png", width: 100%)
 ][
 O botão *Definições* abre:
-- *Protocolo e URL* do servidor: `rtsp://`, `rtsps://` ou `srt://`.
+- *Protocolo e URL* do servidor: `rtsp://`, `rtsps://` ou `srt://`. Com SRT selecionado, `udp://host:port` envia sem servidor, *sem encriptação*.
 - *QR*: lê o URL do servidor a partir de um código QR.
 - *KLV*: envia a telemetria com o vídeo. Por baixo: classificação, país (três letras, p. ex. PRT) e ID da missão (se ficar vazio, é o seu callsign com a data UTC, p. ex. ALFA-1-20261031), incluídos em cada pacote.
 
@@ -149,6 +150,7 @@ volta a transmitir automaticamente assim que houver ligação.
   compatíveis (o próprio ATAK, entre outros) apresentam estes dados sobre o vídeo
   e no mapa, e podem projetar o vídeo no mapa.
 - Por SRT o KLV segue dentro do MPEG-TS, sincronizado com o vídeo (MISB ST 1402). Por RTSP/RTSPS segue como uma faixa RTP separada (RFC 6597).
+- *UDP simples* (`udp://`, unicast ou multicast, `?ttl=` 16 por predefinição) transporta o mesmo MPEG-TS que o SRT, sem retransmissão. O vídeo só é oferecido aos outros utilizadores do ATAK quando o endereço é multicast.
 - Com *câmara USB* ou com a *fonte de rede* não é enviado KLV: não se sabe para onde está apontada.
 - *STANAG 4609*: o KLV inclui o conjunto mínimo completo de metadados MISB ST 0902, com a marcação de segurança (MISB ST 0102: classificação e país), o ID da missão e um identificador estável da câmara e do telemóvel (MISB ST 1204), e cada fotograma contém a sua hora UTC (MISB ST 0604), para que os recetores possam associar imagem e telemetria.
 ]

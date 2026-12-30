@@ -21,3 +21,6 @@ as a synchronous metadata stream (MISB ST 1402):
 - `mpeg2ts/packets/AacPacket.kt`: ADTS headers marked MPEG-2 (MISB ST 1001).
 - `srt/SrtClient.kt`: one field assignment in the connect coroutine moved
   into a private setter (no behaviour change).
+- `srt/SrtClient.kt`, `srt/CommandsManager.kt`: a `udp://host:port` URL sends
+  the MPEG-TS as plain UDP datagrams (unicast or multicast, `?ttl=`, default
+  16), without SRT: no handshake, retransmission or encryption.

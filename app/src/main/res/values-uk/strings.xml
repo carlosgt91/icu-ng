@@ -60,6 +60,8 @@
     <string name="status_error_capture_app">Помилка: не вдалося відкрити ICU NG Capture</string>
     <string name="status_error_camera">Помилка: не вдалося відкрити камеру</string>
     <string name="status_error_scheme_format">Помилка: URL-адреса має починатися з %1$s://</string>
+    <string name="status_error_udp_port">Помилка: адреса udp:// потребує порту, напр. udp://239.1.1.1:5004</string>
+    <string name="status_error_udp_passphrase">Помилка: вихід UDP не шифрується; приберіть парольну фразу SRT</string>
     <string name="status_error_srt_passphrase_length">Помилка: парольна фраза SRT має містити від 10 до 79 символів</string>
     <string name="status_error_klv_country">Помилка: країна KLV має бути трилітерним кодом (GENC/ISO 3166, напр. UKR)</string>
     <string name="status_error_change_protocol_while_streaming">Помилка: зупиніть трансляцію перед перемиканням на/з SRT</string>
@@ -71,4 +73,9 @@
     <string name="source_url_hint">Мережеве джерело: rtsp://окуляри:8554/hdzero</string>
     <string name="mode_network">Трансляція через плагін · мережеве джерело</string>
     <string name="status_preview_paused">Перегляд призупинено · торкніться зображення</string>
+    <string name="snapshot_button">Фото</string>
+    <string name="snapshot_name">Фото</string>
+    <string name="snapshot_done">%1$s розміщено на карті</string>
+    <string name="snapshot_no_position">Немає позиції: неможливо додати геотег</string>
+    <string name="snapshot_no_frame">Ще немає зображення: спробуйте ще раз</string>
 </resources>

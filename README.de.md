@@ -126,7 +126,6 @@ Entwickelt für den Einsatz in anspruchsvollen militärischen und behördlichen 
 
 Nächste geplante Punkte (Reihenfolge kann sich durch Feedback ändern):
 
-- **Georeferenzierter Schnappschuss:** Ein Antippen erfasst ein Einzelbild und platziert es als Marker mit dem Bild auf der Karte, teilbar mit dem Team.
 - **Profil für geringe Bandbreite:** Voreinstellung per Antippen (niedrige Auflösung und Bildrate, ohne Audio) für schwache Funk- oder Satellitenverbindungen.
 
 ### 💬 Feedback willkommen

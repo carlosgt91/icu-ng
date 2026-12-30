@@ -60,6 +60,8 @@
     <string name="status_error_capture_app">Erreur : impossible d\'ouvrir ICU NG Capture</string>
     <string name="status_error_camera">Erreur : impossible d\'ouvrir la caméra</string>
     <string name="status_error_scheme_format">Erreur : l\'URL doit commencer par %1$s://</string>
+    <string name="status_error_udp_port">Erreur : une adresse udp:// exige un port, p. ex. udp://239.1.1.1:5004</string>
+    <string name="status_error_udp_passphrase">Erreur : la sortie UDP n’est pas chiffrée ; effacez la phrase de passe SRT</string>
     <string name="status_error_srt_passphrase_length">Erreur : la phrase de passe SRT doit comporter entre 10 et 79 caractères</string>
     <string name="status_error_klv_country">Erreur : le pays du KLV doit être un code à trois lettres (GENC/ISO 3166, p. ex. FRA)</string>
     <string name="status_error_change_protocol_while_streaming">Erreur : arrêtez la diffusion avant de basculer vers/depuis SRT</string>
@@ -72,4 +74,9 @@
     <string name="source_url_hint">Source réseau : rtsp://lunettes:8554/hdzero</string>
     <string name="mode_network">Diffusion via le plugin · source réseau</string>
     <string name="status_preview_paused">Aperçu en pause · touchez l’image</string>
+    <string name="snapshot_button">Photo</string>
+    <string name="snapshot_name">Photo</string>
+    <string name="snapshot_done">%1$s placée sur la carte</string>
+    <string name="snapshot_no_position">Aucune position : impossible de géolocaliser</string>
+    <string name="snapshot_no_frame">Pas encore d\'image : réessayez</string>
 </resources>

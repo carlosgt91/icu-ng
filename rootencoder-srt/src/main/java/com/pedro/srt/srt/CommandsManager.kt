@@ -36,6 +36,9 @@ import com.pedro.srt.utils.SrtSocket
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.IOException
+import java.net.DatagramPacket
+import java.net.InetSocketAddress
+import java.net.MulticastSocket
 import kotlin.random.Random
 
 /**
@@ -57,6 +60,9 @@ class CommandsManager {
   var audioDisabled = false
   var videoDisabled = false
   var host = ""
+  // ICU NG: plain MPEG-TS over UDP (udp://), no SRT around it, see NOTICE.md
+  @Volatile private var udp: MulticastSocket? = null
+  @Volatile private var udpTarget: InetSocketAddress? = null
   var latency = 120 //in millis
   //Avoid write a packet in middle of other.
   private val writeSync = Mutex(locked = false)
@@ -77,6 +83,22 @@ class CommandsManager {
   }
 
   fun encryptionEnabled() = encryptor != null
+
+  @Throws(IOException::class)
+  fun openUdp(host: String, port: Int, ttl: Int) {
+    val target = InetSocketAddress(host, port)
+    if (target.isUnresolved) throw IOException("unknown host $host")
+    val socket = MulticastSocket()
+    runCatching { socket.timeToLive = ttl.coerceIn(1, 255) }.onFailure { socket.close(); throw it }
+    closeUdp()
+    udpTarget = target // before udp: writeData() reads udp first
+    udp = socket
+  }
+
+  fun closeUdp() {
+    udp?.close()
+    udp = null
+  }
 
   fun loadStartTs() {
     startTS = TimeUtils.getCurrentTimeMicro()
@@ -114,6 +136,12 @@ class CommandsManager {
   @Throws(IOException::class)
   suspend fun writeData(packet: MpegTsPacket, socket: SrtSocket?): Int {
     writeSync.withLock {
+      udp?.let {
+        // Up to seven TS packets per datagram. The socket is not connected:
+        // a receiver that is not listening must not stop the stream.
+        it.send(DatagramPacket(packet.buffer, packet.buffer.size, udpTarget))
+        return packet.buffer.size
+      }
       if (sequenceNumber.toUInt() > 0x7FFFFFFFu) sequenceNumber = 0
       val dataPacket = DataPacket(
         encryption = if (encryptor != null) KeyBasedEncryption.PAIR_KEY else KeyBasedEncryption.NONE,
