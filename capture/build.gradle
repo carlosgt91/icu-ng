@@ -92,7 +92,7 @@ android {
 }
 
 dependencies {
-    implementation 'com.github.pedroSG94.RootEncoder:library:2.8.1'
+    implementation 'com.github.pedroSG94.RootEncoder:library:2.8.2'
     // MPEG-TS classes used by KlvTsRecordController
     implementation project(':rootencoder-srt')
     // USB (UVC) cameras

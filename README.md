@@ -129,13 +129,7 @@ Designed from the ground up for strict military and enterprise IT environments:
 
 ---
 
-## 🗺️ Roadmap
-
-Next planned items (order may change with feedback):
-
-- **Low-bandwidth profile:** one-tap preset (low resolution and frame rate, no audio) for weak radio or satellite links.
-
-### 💬 Feedback welcome
+## 💬 Feedback welcome
 
 Bug reports, field experience and suggestions are very welcome. Please open an [issue](https://github.com/carlosgt91/icu-ng/issues): include the device model, ATAK version and ICU NG version.
 

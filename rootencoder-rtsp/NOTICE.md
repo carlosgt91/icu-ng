@@ -1,7 +1,7 @@
 # rootencoder-rtsp
 
 Source copied from [RootEncoder](https://github.com/pedroSG94/RootEncoder)
-2.8.1, module `rtsp`, Copyright (C) pedroSG94, licensed under the Apache
+2.8.2, module `rtsp`, Copyright (C) pedroSG94, licensed under the Apache
 License 2.0 (`LICENSE.txt`).
 
 Modified for ICU NG to publish a MISB ST 0601 KLV metadata track

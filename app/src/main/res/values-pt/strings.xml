@@ -79,4 +79,5 @@
     <string name="snapshot_done">%1$s colocada no mapa</string>
     <string name="snapshot_no_position">Sem posição: impossível georreferenciar</string>
     <string name="snapshot_no_frame">Ainda sem imagem: tente novamente</string>
+    <string name="low_bandwidth_button">Perfil de baixa largura de banda</string>
 </resources>

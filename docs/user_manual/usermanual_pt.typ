@@ -114,6 +114,9 @@ O botão *Qualidade* abre:
 
 A resolução e os fps aplicam-se ao iniciar a transmissão. A taxa de bits, o modo adaptativo e o microfone
 mudam no momento, mesmo em plena transmissão.
+
+*Perfil de baixa largura de banda* define com um toque 480p, 15 fps, 250 kbps e sem áudio, para
+ligações de rádio ou satélite fracas (em emissão, só mudam o bitrate e o áudio).
 ]
 ]
 

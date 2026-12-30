@@ -122,13 +122,7 @@ Concebido para as exigências rigorosas de redes militares e governamentais:
 
 ---
 
-## 🗺️ Roteiro
-
-Próximos itens planeados (a ordem pode mudar consoante o feedback):
-
-- **Perfil de baixa largura de banda:** predefinição de um toque (baixa resolução e taxa de fotogramas, sem áudio) para ligações de rádio ou satélite fracas.
-
-### 💬 Feedback bem-vindo
+## 💬 Feedback bem-vindo
 
 Relatórios de erros, experiências no terreno e sugestões são muito bem-vindos. Abra um [issue](https://github.com/carlosgt91/icu-ng/issues): inclua o modelo do dispositivo, a versão do ATAK e a versão do ICU NG.
 

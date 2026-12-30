@@ -114,6 +114,9 @@ El botón *Calidad* abre:
 
 Resolución y fps se aplican al empezar a emitir. Bitrate, adaptativo y micrófono
 cambian al momento, también en plena emisión.
+
+*Perfil de poco ancho de banda* pone de un toque 480p, 15 fps, 250 kbps y sin audio, para
+enlaces débiles de radio o satélite (emitiendo, solo cambian bitrate y audio).
 ]
 ]
 

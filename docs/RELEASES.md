@@ -25,6 +25,18 @@ next version exists. A resubmission is always a new version.
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
 | 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
+## 1.2.13 (102135080 / 102135090) — prepared 2026-12-30, not yet signed
+
+- Includes everything prepared for 1.2.12, which is superseded.
+- Photo button (geotagged snapshot) and plain MPEG-TS over UDP output (udp://).
+- One-tap low-bandwidth profile (480p, 15 fps, 250 kbps, no audio).
+- Switching the protocol between RTSP and SRT now rewrites the whole URL
+  (`publish:path:user:pass`), instead of leaving an unusable one.
+- RootEncoder 2.8.2: bounded SRT retransmissions, unique SRT socket ids, a
+  sender no longer stays blocked in a socket write on disconnect.
+- Checked on an ATAK 5.9 emulator: RTSP, SRT and UDP streams carry video, audio
+  and KLV; six start/stop cycles without a crash. Not tried on a phone.
+
 ## 1.2.12 (102125080 / 102125090) — prepared 2026-12-28, not yet signed
 
 - Over SRT, the KLV sequence_number is held at 0 only when publishing to

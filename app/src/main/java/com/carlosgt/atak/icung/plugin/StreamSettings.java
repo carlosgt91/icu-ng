@@ -336,9 +336,66 @@ public final class StreamSettings {
         String scheme = position == PROTOCOL_RTSPS ? "rtsps"
                 : position == PROTOCOL_SRT ? "srt" : "rtsp";
         if (position == PROTOCOL_SRT && url.startsWith("udp://")) return url;
+        String from = parseUrlScheme(url);
+        String converted = null;
+        if (position == PROTOCOL_SRT && (from.equals("rtsp") || from.equals("rtsps"))) {
+            converted = rtspToSrt(url);
+        } else if (position != PROTOCOL_SRT && from.equals("srt")) {
+            converted = srtToRtsp(url, scheme);
+        }
+        if (converted != null) return converted;
         int schemeEnd = url.indexOf("://");
         String rest = schemeEnd >= 0 ? url.substring(schemeEnd + 3) : url;
         return scheme + "://" + rest;
+    }
+
+    // rtsp://user:pass@host:8554/path -> MediaMTX's SRT form, on its own port:
+    // srt://host:8890?streamid=publish:path:user:pass. Null when the URL has
+    // no path or something the streamid cannot carry.
+    private static String rtspToSrt(String url) {
+        try {
+            java.net.URI uri = new java.net.URI(url);
+            String path = uri.getRawPath() == null ? "" : uri.getRawPath().replaceAll("^/+", "");
+            if (uri.getHost() == null || path.isEmpty() || uri.getRawQuery() != null) return null;
+            String streamId = "publish:" + path;
+            String userInfo = uri.getRawUserInfo();
+            if (userInfo != null) {
+                int colon = userInfo.indexOf(':');
+                if (colon < 0) return null;
+                String user = decodePercent(userInfo.substring(0, colon));
+                String pass = decodePercent(userInfo.substring(colon + 1));
+                // RootEncoder sends the streamid as written: no separators in it.
+                if (!(user + pass).matches("[^:&#?\\s]*")) return null;
+                streamId += ":" + user + ":" + pass;
+            }
+            return "srt://" + uri.getHost() + ":8890?streamid=" + streamId;
+        } catch (java.net.URISyntaxException | IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    // The way back. Null for any other kind of streamid.
+    private static String srtToRtsp(String url, String scheme) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile(
+                "srt://(\\[[^\\]]+\\]|[^:/?@]+)(?::[0-9]+)?/?\\?streamid=(?:publish|read):"
+                        + "([^:&]+)(?::([^:&]*):([^:&]*))?(?:&.*)?").matcher(url);
+        if (!m.matches()) return null;
+        String userInfo = m.group(3) == null ? ""
+                : encodeUserInfo(m.group(3)) + ":" + encodeUserInfo(m.group(4)) + "@";
+        return scheme + "://" + userInfo + m.group(1)
+                + (scheme.equals("rtsps") ? ":8555/" : ":8554/") + m.group(2);
+    }
+
+    private static String decodePercent(String s) {
+        try {
+            return java.net.URLDecoder.decode(s.replace("+", "%2B"), "UTF-8");
+        } catch (java.io.UnsupportedEncodingException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static String encodeUserInfo(String s) {
+        return s.replace("%", "%25").replace("@", "%40").replace("/", "%2F");
     }
 
     // true when the URL carries a userinfo part (before the @), the only place

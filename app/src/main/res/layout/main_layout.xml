@@ -382,6 +382,14 @@
 
             </LinearLayout>
 
+            <Button
+                android:id="@+id/low_bandwidth_button"
+                style="@style/IcuNgButton.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/low_bandwidth_button" />
+
             <CheckBox
                 android:id="@+id/adaptive_bitrate_checkbox"
                 android:layout_width="match_parent"

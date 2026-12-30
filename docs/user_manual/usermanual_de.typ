@@ -114,6 +114,9 @@ Die Schaltfläche *Qualität* öffnet:
 
 Auflösung und fps werden beim Starten des Streams angewendet. Bitrate, adaptive Bitrate und Mikrofon
 ändern sich sofort, auch mitten im Stream.
+
+*Profil für geringe Bandbreite* stellt mit einem Tippen 480p, 15 fps, 250 kbps und ohne Ton ein,
+für schwache Funk- oder Satellitenverbindungen (im laufenden Stream ändern sich nur Bitrate und Ton).
 ]
 ]
 

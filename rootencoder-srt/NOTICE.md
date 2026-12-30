@@ -1,7 +1,7 @@
 # rootencoder-srt
 
 Source copied from [RootEncoder](https://github.com/pedroSG94/RootEncoder)
-2.8.1, module `srt`, Copyright (C) pedroSG94, licensed under the Apache
+2.8.2, module `srt`, Copyright (C) pedroSG94, licensed under the Apache
 License 2.0 (`LICENSE.txt`).
 
 Modified for ICU NG so the MPEG-TS sent over SRT carries MISB ST 0601 KLV

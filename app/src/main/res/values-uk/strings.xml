@@ -78,4 +78,5 @@
     <string name="snapshot_done">%1$s розміщено на карті</string>
     <string name="snapshot_no_position">Немає позиції: неможливо додати геотег</string>
     <string name="snapshot_no_frame">Ще немає зображення: спробуйте ще раз</string>
+    <string name="low_bandwidth_button">Профіль для слабкого зв’язку</string>
 </resources>

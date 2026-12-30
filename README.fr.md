@@ -122,13 +122,7 @@ Conçu pour les exigences strictes des réseaux militaires et gouvernementaux :
 
 ---
 
-## 🗺️ Feuille de route
-
-Prochaines évolutions prévues (l'ordre peut changer selon les retours) :
-
-- **Profil faible bande passante :** préréglage en un appui (faible résolution et fréquence d'images, sans audio) pour les liaisons radio ou satellite limitées.
-
-### 💬 Retours bienvenus
+## 💬 Retours bienvenus
 
 Les signalements de bugs, retours d'expérience sur le terrain et suggestions sont très bienvenus. Veuillez ouvrir une [issue](https://github.com/carlosgt91/icu-ng/issues) : indiquez le modèle de l'appareil, la version d'ATAK et la version d'ICU NG.
 

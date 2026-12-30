@@ -78,4 +78,5 @@
     <string name="snapshot_done">%1$s auf der Karte platziert</string>
     <string name="snapshot_no_position">Keine Position: kein Geotag möglich</string>
     <string name="snapshot_no_frame">Noch kein Bild: erneut versuchen</string>
+    <string name="low_bandwidth_button">Profil für geringe Bandbreite</string>
 </resources>

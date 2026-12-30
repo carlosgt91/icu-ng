@@ -88,6 +88,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
     View qualityPage;
     View settingsPage;
     Button qualityBackButton;
+    Button lowBandwidthButton;
     Spinner codecSpinner;
     Spinner resolutionSpinner;
     Spinner fpsSpinner;
@@ -509,6 +510,24 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         streamController.applyLiveOptions(settings);
     }
 
+    // One tap for a weak radio or satellite link: the lowest resolution,
+    // frame rate and bitrate on offer, and no audio.
+    private void applyLowBandwidth() {
+        if (settings == null || bitrateSpinner == null) return;
+        if (streamController.isStreaming()) {
+            // Resolution and frame rate are fixed for a running stream.
+            bitrateSpinner.setSelection(1);
+            adaptiveBitrateCheckbox.setChecked(true);
+            microphoneCheckbox.setChecked(false);
+            return;
+        }
+        resolutionSpinner.setSelection(0);
+        fpsSpinner.setSelection(0);
+        bitrateSpinner.setSelection(1);
+        adaptiveBitrateCheckbox.setChecked(true);
+        microphoneCheckbox.setChecked(false);
+    }
+
     private void onProtocolSelected(int position) {
         if (!streamController.onProtocolChanged(position)) {
             suppressProtocolListener = true;
@@ -619,6 +638,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
         qualityPage = null;
         settingsPage = null;
         qualityBackButton = null;
+        lowBandwidthButton = null;
         codecSpinner = null;
         bitrateSpinner = null;
     }
@@ -695,6 +715,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
             mainPage = paneView.findViewById(R.id.main_page);
             qualityPage = paneView.findViewById(R.id.quality_page);
             qualityBackButton = paneView.findViewById(R.id.quality_back_button);
+            lowBandwidthButton = paneView.findViewById(R.id.low_bandwidth_button);
 
             settingsPage = paneView.findViewById(R.id.settings_page);
 
@@ -703,6 +724,7 @@ public class IcuNgPlugin implements IPlugin, StreamController.Listener {
             paneView.findViewById(R.id.quality_button).setOnClickListener(v -> showPage(qualityPage));
             paneView.findViewById(R.id.settings_button).setOnClickListener(v -> showPage(settingsPage));
             qualityBackButton.setOnClickListener(v -> showPage(mainPage));
+            lowBandwidthButton.setOnClickListener(v -> applyLowBandwidth());
             paneView.findViewById(R.id.settings_back_button).setOnClickListener(v -> showPage(mainPage));
 
             codecSpinner = paneView.findViewById(R.id.codec_spinner);

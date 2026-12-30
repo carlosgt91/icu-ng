@@ -1,4 +1,4 @@
-// Copy of RootEncoder 2.8.1's `rtsp` module (pedroSG94, Apache-2.0, see
+// Copy of RootEncoder 2.8.2's `rtsp` module (pedroSG94, Apache-2.0, see
 // LICENSE.txt and NOTICE.md), modified to carry a MISB ST 0601 KLV metadata
 // track alongside video/audio. The app substitutes this project for the
 // JitPack `com.github.pedroSG94.RootEncoder:rtsp` artifact.
@@ -27,6 +27,6 @@ android {
 
 dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
-    api 'com.github.pedroSG94.RootEncoder:common:2.8.1'
+    api 'com.github.pedroSG94.RootEncoder:common:2.8.2'
     testImplementation 'junit:junit:4.13.2'
 }

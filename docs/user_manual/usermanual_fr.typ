@@ -114,6 +114,9 @@ Le bouton *Qualité* ouvre :
 
 La résolution et les fps s'appliquent au début de la diffusion. Le débit, le débit adaptatif et le microphone
 changent instantanément, même en pleine diffusion.
+
+*Profil bas débit* règle en un appui 480p, 15 images/s, 250 kbit/s et sans son, pour les liaisons
+radio ou satellite faibles (en cours de diffusion, seuls le débit et le son changent).
 ]
 ]
 

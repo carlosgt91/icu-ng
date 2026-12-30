@@ -8,7 +8,7 @@
 
 buildscript {
 
-    ext.PLUGIN_VERSION = "1.2.12"
+    ext.PLUGIN_VERSION = "1.2.13"
     ext.ATAK_VERSION = '5.9.0'
     // versionCode from PLUGIN_VERSION and the ATAK target, not from git:
     // tak.gov builds the submission zip without .git, where the SDK's
@@ -304,7 +304,7 @@ def getCommandFlavor() {
 dependencies {
     implementation fileTree(dir: 'libs', include: '*.jar')
     testImplementation 'junit:junit:4.13.2'
-    implementation 'com.github.pedroSG94.RootEncoder:library:2.8.1'
+    implementation 'com.github.pedroSG94.RootEncoder:library:2.8.2'
     // QR decoding only (core, pure Java) - the scanner UI is QrScanDialog
     implementation 'com.google.zxing:core:3.5.3'
     // USB (UVC) cameras. appcompat/legacy-support are excluded because ATAK

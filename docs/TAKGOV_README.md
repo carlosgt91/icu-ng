@@ -58,9 +58,10 @@ the plugin streams by itself, in the foreground only.
 _________________________________________________________________
 STATUS
 
-Version 1.2.12. Over SRT, the KLV sequence number now increments for every
-receiver except a MediaMTX-based server. Checked with an open-source STANAG
-4609 verifier. Not formally certified.
+Version 1.2.13. Adds a Photo button (geotagged snapshot), plain MPEG-TS over UDP
+output, a one-tap low-bandwidth profile and URL conversion when switching between
+RTSP and SRT; RootEncoder 2.8.2. Over SRT, the KLV sequence number increments for
+every receiver except a MediaMTX-based server. Not formally certified.
 
 Prepared for tak.gov third-party submission.
 
@@ -132,7 +133,7 @@ COMPILATION
 _________________________________________________________________
 DEVELOPER NOTES
 
-  - Streaming is RootEncoder 2.8.1 (pedroSG94, Apache-2.0), StreamBase API.
+  - Streaming is RootEncoder 2.8.2 (pedroSG94, Apache-2.0), StreamBase API.
     rootencoder-rtsp/ is a copy of RootEncoder's rtsp module, modified to
     announce and send a KLV track (RFC 6597, application/smpte336m) next to
     video and audio; see rootencoder-rtsp/NOTICE.md. The app substitutes it

@@ -82,4 +82,5 @@
     <string name="snapshot_done">%1$s placed on the map</string>
     <string name="snapshot_no_position">No position: nothing to geotag</string>
     <string name="snapshot_no_frame">No picture yet: try again</string>
+    <string name="low_bandwidth_button">Low-bandwidth profile</string>
 </resources>

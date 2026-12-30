@@ -114,6 +114,9 @@ The *Quality* button opens:
 
 Resolution and fps apply when streaming starts. Bitrate, adaptive bitrate, and microphone
 change immediately, even while streaming.
+
+*Low-bandwidth profile* sets 480p, 15 fps, 250 kbps and no audio in one tap, for weak radio or
+satellite links (while streaming, only bitrate and audio change).
 ]
 ]
 

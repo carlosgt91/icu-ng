@@ -79,4 +79,5 @@
     <string name="snapshot_done">%1$s placée sur la carte</string>
     <string name="snapshot_no_position">Aucune position : impossible de géolocaliser</string>
     <string name="snapshot_no_frame">Pas encore d\'image : réessayez</string>
+    <string name="low_bandwidth_button">Profil bas débit</string>
 </resources>

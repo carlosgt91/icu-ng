@@ -123,13 +123,7 @@ Diseñado desde el inicio para despliegues militares y redes corporativas de alt
 
 ---
 
-## 🗺️ Hoja de ruta
-
-Próximos cambios previstos (el orden puede cambiar según el feedback):
-
-- **Perfil de bajo ancho de banda:** ajuste de un toque (baja resolución y fps, sin audio) para enlaces de radio o satélite débiles.
-
-### 💬 Se agradecen comentarios y sugerencias
+## 💬 Se agradecen comentarios y sugerencias
 
 Los informes de fallos, la experiencia en campo y las sugerencias son muy bienvenidos. Abre un [issue](https://github.com/carlosgt91/icu-ng/issues) indicando modelo de dispositivo, versión de ATAK y versión de ICU NG.
 

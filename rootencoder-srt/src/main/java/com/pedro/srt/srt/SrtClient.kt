@@ -24,6 +24,7 @@ import com.pedro.common.ConnectionFailed
 import com.pedro.common.UrlParser
 import com.pedro.common.VideoCodec
 import com.pedro.common.frame.MediaFrame
+import com.pedro.common.TimeUtils
 import com.pedro.common.onMainThread
 import com.pedro.common.socket.base.SocketType
 import com.pedro.common.socket.base.StreamSocket
@@ -80,6 +81,7 @@ class SrtClient(private val connectChecker: ConnectChecker) {
   private var jobRetry: Job? = null
 
   private var checkServerAlive = false
+  private var serverSilenceTimeoutMs = 0L
   @Volatile
   var isStreaming = false
     private set
@@ -110,6 +112,11 @@ class SrtClient(private val connectChecker: ConnectChecker) {
     private set
   var packetsLost = 0
     private set
+  /**
+   * Unique lost sequence numbers reported by NAK. Each sequence is counted once.
+   */
+  var packetsLostUnique = 0
+    private set
   var socketType = SocketType.JAVA
   var socketTimeout = StreamSocket.DEFAULT_TIMEOUT
 
@@ -133,6 +140,14 @@ class SrtClient(private val connectChecker: ConnectChecker) {
 
   fun setLatency(latency: Int) {
     commandsManager.latency = latency
+  }
+
+  /**
+   * Max retransmit bandwidth as a percentage of the estimated media rate (libsrt SRTO_OHEADBW).
+   * Default 25. Values <= 0 disable the limit.
+   */
+  fun setRetransmitOverhead(percent: Int) {
+    commandsManager.setRetransmitOverhead(percent)
   }
 
   fun setDelay(millis: Long) {
@@ -172,6 +187,19 @@ class SrtClient(private val connectChecker: ConnectChecker) {
    */
   fun setCheckServerAlive(enabled: Boolean) {
     checkServerAlive = enabled
+  }
+
+  /**
+   * Report onConnectionFailed("No response from server") if no packet is received from the
+   * server for [millis]. While data is being published, the server acknowledges it with ACK
+   * packets (typically every 10 ms), so a long silence means the path is dead even if sending
+   * does not fail (for example, packets silently dropped by the network).
+   * Unlike [setCheckServerAlive] it needs no ICMP/Echo, which firewalls often block.
+   * Servers only acknowledge received data, so use a value well above the longest pause in
+   * which no media is sent. 0 (default) disables the check.
+   */
+  fun setServerSilenceTimeout(millis: Long) {
+    serverSilenceTimeoutMs = millis
   }
 
   fun setReTries(reTries: Int) {
@@ -337,6 +365,7 @@ class SrtClient(private val connectChecker: ConnectChecker) {
     commandsManager.reset()
     rtt = 0
     packetsLost = 0
+    packetsLostUnique = 0
     job?.cancelAndJoin()
     job = null
     scope.cancel()
@@ -359,11 +388,13 @@ class SrtClient(private val connectChecker: ConnectChecker) {
 
   @Throws(IOException::class)
   private suspend fun handleServerPackets() {
+    var lastServerPacketTs = TimeUtils.getCurrentTimeMillis()
     while (scope.isActive && isStreaming) {
       val error = runCatching {
         if (isAlive()) {
           //ignore packet after connect if tunneled to avoid spam idle
           handleMessages()
+          lastServerPacketTs = TimeUtils.getCurrentTimeMillis()
         } else {
           onMainThread {
             connectChecker.onConnectionFailed("No response from server")
@@ -372,6 +403,12 @@ class SrtClient(private val connectChecker: ConnectChecker) {
         }
       }.exceptionOrNull()
       if (error != null && ConnectionFailed.parse(error.validMessage()) != ConnectionFailed.TIMEOUT) {
+        scope.cancel()
+      } else if (error != null && serverSilenceTimeoutMs > 0 &&
+        TimeUtils.getCurrentTimeMillis() - lastServerPacketTs >= serverSilenceTimeoutMs) {
+        onMainThread {
+          connectChecker.onConnectionFailed("No response from server")
+        }
         scope.cancel()
       }
     }
@@ -408,6 +445,7 @@ class SrtClient(private val connectChecker: ConnectChecker) {
             commandsManager.updateHandlingQueue(lastPacketSequence)
             if (ackSequence != 0) {
               rtt = srtPacket.rtt
+              commandsManager.updateRtt(srtPacket.rtt, srtPacket.rttVariance)
               commandsManager.writeAck2(ackSequence, socket)
             }
           }
@@ -415,7 +453,7 @@ class SrtClient(private val connectChecker: ConnectChecker) {
             //packet lost reported, we should resend it
             val lostRanges = srtPacket.getNakRanges()
             this.packetsLost += srtPacket.getLostCount()
-            commandsManager.reSendPackets(lostRanges, socket)
+            packetsLostUnique += commandsManager.reSendPackets(lostRanges, socket)
           }
           is Shutdown -> {
             onMainThread {
