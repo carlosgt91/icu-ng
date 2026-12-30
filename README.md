@@ -5,7 +5,7 @@
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.8%20%7C%205.9-blue.svg)](https://tak.gov)
 [![Standards](https://img.shields.io/badge/Standards-MISB%20ST%200601%20%7C%20ST%200902%20%7C%20STANAG%204609-success.svg)](https://gwg.nga.mil/)
 [![Protocols](https://img.shields.io/badge/Protocols-RTSP%20%7C%20RTSPS%20%7C%20SRT-orange.svg)](#protocols-and-security)
-[![Release](https://img.shields.io/badge/Release-v1.2.11-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.11)
+[![Release](https://img.shields.io/badge/Release-v1.2.14-brightgreen.svg)](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.14)
 [![License](https://img.shields.io/badge/License-Apache%202.0-lightgrey.svg)](LICENSE)
 
 **Professional, low-latency tactical video streaming plugin for ATAK-CIV.**  
@@ -48,23 +48,23 @@ Streams are tagged with the operator's callsign and automatically announced via 
 
 ---
 
-## 🚀 Downloads (Latest Release: v1.2.11)
+## 🚀 Downloads (Latest Release: v1.2.14)
 
-Pre-built APKs are available under [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.11):
+Pre-built APKs are available under [GitHub Releases](https://github.com/carlosgt91/icu-ng/releases/tag/v1.2.14):
 
 | Package | File | Description |
 | :--- | :--- | :--- |
-| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.11--5.9.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ATAK-Plugin-IcuNg-1.2.14--5.9.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.9** |
-| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.11--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ATAK-Plugin-IcuNg-1.2.14--5.8.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.8** |
-| **Companion App** | [ICU-NG-Capture-1.2.11-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-Capture-1.2.11-release.apk) | Standalone background service for screen-off streaming |
-| **User guide (PDF)** | [EN](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_en.pdf) · [ES](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_es.pdf) · [DE](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_de.pdf) · [FR](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_fr.pdf) · [PT](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_pt.pdf) · [UK](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_uk.pdf) | The same manual the plugin carries |
+| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.14--5.9.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ATAK-Plugin-IcuNg-1.2.14--5.9.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.9** |
+| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.14--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ATAK-Plugin-IcuNg-1.2.14--5.8.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.8** |
+| **Companion App** | [ICU-NG-Capture-1.2.14-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ICU-NG-Capture-1.2.14-release.apk) | Standalone background service for screen-off streaming |
+| **User guide (PDF)** | [EN](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ICU-NG-1.2.14-guide_en.pdf) · [ES](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ICU-NG-1.2.14-guide_es.pdf) · [DE](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ICU-NG-1.2.14-guide_de.pdf) · [FR](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ICU-NG-1.2.14-guide_fr.pdf) · [PT](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ICU-NG-1.2.14-guide_pt.pdf) · [UK](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ICU-NG-1.2.14-guide_uk.pdf) | The same manual the plugin carries |
 
 ### SHA-256 Checksums
 
 ```text
-9affa5dba32ea80dbab1da6c316b0de8241ffd06ebcd91a116e5512e3e7c7864  ATAK-Plugin-IcuNg-1.2.11--5.9.0-civ-release.apk
-f0cb5d23cb8cf5133d1281081ba879cb171171fe86ff4d20a6d0d9eade51e3d5  ATAK-Plugin-IcuNg-1.2.11--5.8.0-civ-release.apk
-a95a23ae7f92c495b4e64932eb75d8a39076fbf387d031287469c072a687d3db  ICU-NG-Capture-1.2.11-release.apk
+4f777885e9e8fe4509069a7ed8bec4506e8cdc7960bf015c18d735eca7a94775  ATAK-Plugin-IcuNg-1.2.14--5.9.0-civ-release.apk
+ef8649a85e5fc449934bd29b47eb41dd7d1dbacdfea2146744337ff9fc6d9cd0  ATAK-Plugin-IcuNg-1.2.14--5.8.0-civ-release.apk
+c0d72916a923043dca672540f2fbf09ef9931029ac2b22bbfdcb76926ef1c2eb  ICU-NG-Capture-1.2.14-release.apk
 ```
 
 > Choose the file for your ATAK version: each one loads only in the version it is built for.

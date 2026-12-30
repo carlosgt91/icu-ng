@@ -25,7 +25,7 @@ next version exists. A resubmission is always a new version.
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
 | 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
-## 1.2.14 (102145080 / 102145090) — prepared 2026-12-30, not yet signed
+## 1.2.14 (102145080 / 102145090) — signed 2026-12-30
 
 - Includes everything prepared for 1.2.13, which is signed and not published:
   its two faults below were found on a phone.
@@ -36,8 +36,11 @@ next version exists. A resubmission is always a new version.
 - RTSPS now checks that the certificate belongs to the server in the URL, not
   only that a trusted authority signed it. A server reached by an address its
   certificate does not name needs "trust all certificates".
+- The signed ATAK 5.9 build was run on a Galaxy S21 with ICU NG Capture: URL
+  round trip, microphone off and re-enabled while streaming, Photo, SRT and
+  RTSP publishing. The ATAK 5.8 build and RTSPS against a server were not run.
 
-## 1.2.13 (102135080 / 102135090) — prepared 2026-12-30, not yet signed
+## 1.2.13 (102135080 / 102135090) — signed 2026-12-30, not published
 
 - Includes everything prepared for 1.2.12, which is superseded.
 - Photo button (geotagged snapshot) and plain MPEG-TS over UDP output (udp://).
@@ -49,7 +52,7 @@ next version exists. A resubmission is always a new version.
 - Checked on an ATAK 5.9 emulator: RTSP, SRT and UDP streams carry video, audio
   and KLV; six start/stop cycles without a crash. Not tried on a phone.
 
-## 1.2.12 (102125080 / 102125090) — prepared 2026-12-28, not yet signed
+## 1.2.12 (102125080 / 102125090) — prepared 2026-12-28, not published
 
 - Over SRT, the KLV sequence_number is held at 0 only when publishing to
   MediaMTX (`publish:` stream id). Any other receiver gets the incrementing
