@@ -54,8 +54,8 @@ Pre-built APKs are available under [GitHub Releases](https://github.com/carlosgt
 
 | Package | File | Description |
 | :--- | :--- | :--- |
-| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.11--5.9.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ATAK-Plugin-IcuNg-1.2.11--5.9.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.9** |
-| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.11--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ATAK-Plugin-IcuNg-1.2.11--5.8.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.8** |
+| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.11--5.9.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ATAK-Plugin-IcuNg-1.2.14--5.9.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.9** |
+| **ATAK Plugin** | [ATAK-Plugin-IcuNg-1.2.11--5.8.0-civ-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.14/ATAK-Plugin-IcuNg-1.2.14--5.8.0-civ-release.apk) | Native plugin package for **ATAK-CIV 5.8** |
 | **Companion App** | [ICU-NG-Capture-1.2.11-release.apk](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-Capture-1.2.11-release.apk) | Standalone background service for screen-off streaming |
 | **User guide (PDF)** | [EN](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_en.pdf) · [ES](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_es.pdf) · [DE](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_de.pdf) · [FR](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_fr.pdf) · [PT](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_pt.pdf) · [UK](https://github.com/carlosgt91/icu-ng/releases/download/v1.2.11/ICU-NG-1.2.11-guide_uk.pdf) | The same manual the plugin carries |
 
