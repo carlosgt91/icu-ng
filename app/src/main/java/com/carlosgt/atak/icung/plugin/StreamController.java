@@ -264,8 +264,10 @@ public class StreamController implements ConnectChecker {
         }
         applyLocalLiveOptions(settings);
         if (settings.protocol == StreamSettings.PROTOCOL_RTSPS) {
-            ((RtspStreamClient) stream.getStreamClient())
-                    .addCertificates(settings.trustAllCerts ? TRUST_ALL_CERTS : null);
+            RtspStreamClient rtsps = (RtspStreamClient) stream.getStreamClient();
+            rtsps.addCertificates(settings.trustAllCerts ? TRUST_ALL_CERTS : null);
+            // A valid chain is not enough: the certificate must be this server's.
+            rtsps.setTlsHostVerification(!settings.trustAllCerts);
         } else if (settings.protocol == StreamSettings.PROTOCOL_SRT
                 && !settings.srtPassphrase.isEmpty()) {
             // SrtClient.setPassphrase() throws on anything outside 10-79

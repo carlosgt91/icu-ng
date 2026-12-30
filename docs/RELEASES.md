@@ -25,6 +25,12 @@ next version exists. A resubmission is always a new version.
 | 1.2.6 | 102065080 | 2026-12-01 | Signed (2026-12-01) |
 | 1.2.6 (ATAK 5.9) | 102065090 | 2026-12-19 | Signed (2026-12-19) |
 
+## Next version — not prepared
+
+- RTSPS now checks that the certificate belongs to the server in the URL, not
+  only that a trusted authority signed it. A server reached by an address its
+  certificate does not name needs "trust all certificates".
+
 ## 1.2.13 (102135080 / 102135090) — prepared 2026-12-30, not yet signed
 
 - Includes everything prepared for 1.2.12, which is superseded.

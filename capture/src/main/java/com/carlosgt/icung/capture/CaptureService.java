@@ -299,9 +299,12 @@ public class CaptureService extends Service implements ConnectChecker {
             stream.prepareAudio(AUDIO_SAMPLE_RATE, true, AUDIO_BITRATE);
 
             if (protocol == 1) {
-                ((RtspStreamClient) stream.getStreamClient()).addCertificates(
-                        config.getBooleanExtra(CaptureContract.EXTRA_TRUST_ALL_CERTS, false)
-                                ? TRUST_ALL_CERTS : null);
+                boolean trustAll =
+                        config.getBooleanExtra(CaptureContract.EXTRA_TRUST_ALL_CERTS, false);
+                RtspStreamClient rtsps = (RtspStreamClient) stream.getStreamClient();
+                rtsps.addCertificates(trustAll ? TRUST_ALL_CERTS : null);
+                // A valid chain is not enough: the certificate must be this server's.
+                rtsps.setTlsHostVerification(!trustAll);
             } else if (protocol == 2) {
                 String passphrase = config.getStringExtra(CaptureContract.EXTRA_SRT_PASSPHRASE);
                 if (passphrase != null && !passphrase.isEmpty()) {
